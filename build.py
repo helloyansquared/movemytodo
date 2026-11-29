@@ -17,7 +17,7 @@ pub = root / 'public'
 esc = lambda s: H.escape(s, quote=True)
 tx = lambda s: H.escape(s, quote=False)
 U = lambda slug='': site + (slug + '/' if slug else '')
-human = lambda d: datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
+human = lambda d: (lambda x: f"{x:%B} {x.day}, {x:%Y}")(datetime.date.fromisoformat(d))  # no %-d: it fails on Windows
 upd_human = human(C.LAST_UPDATED)
 ver = hashlib.sha1((pub / 'core.js').read_bytes()).hexdigest()[:8]
 
@@ -108,7 +108,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 .log{padding-left:20px}.log li{margin:6px 0}.log time{font-weight:600}
 """
 
-def shell(title, desc, canon, h1, crumb, body_html, ldnodes, robots=None):
+def shell(title, desc, canon, h1, crumb, body_html, ldnodes, robots=None, updated=None):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -134,7 +134,7 @@ def shell(title, desc, canon, h1, crumb, body_html, ldnodes, robots=None):
 <main class="wrap">
 {body_html}
 </main>
-<footer><div class="wrap">{FOOTLINKS}MoveMyTodo is an independent tool by YanSquared. It is not affiliated with, endorsed by or connected to Microsoft, Google, Apple or Cultured Code. Microsoft To Do is a trademark of Microsoft Corporation. Questions: <a href="mailto:{C.EMAIL}">{C.EMAIL}</a> · Last updated: {upd_human}</div></footer>
+<footer><div class="wrap">{FOOTLINKS}MoveMyTodo is an independent tool by YanSquared. It is not affiliated with, endorsed by or connected to Microsoft, Google, Apple or Cultured Code. Microsoft To Do is a trademark of Microsoft Corporation. Questions: <a href="mailto:{C.EMAIL}">{C.EMAIL}</a> · Last updated: {human(updated or C.LAST_UPDATED)}</div></footer>
 </body>
 </html>
 """
@@ -148,17 +148,18 @@ PAGES = {p['slug']: p for p in C.PAGES}
 CHANGELOG_HTML = '<ul class="log">' + ''.join(f'<li><time datetime="{d}">{human(d)}</time>: {tx(t)}</li>' for d, t in C.CHANGELOG) + '</ul>'
 for p in C.PAGES:
     url = U(p['slug'])
+    pu = p.get('updated', C.LAST_UPDATED)   # each guide's own last content change
     body = (f'<p class="answer">{tx(p["answer"])}</p>\n<a class="cta" href="/#app">Scan my To Do lists</a>\n'
-            f'<p class="meta">Last updated: <time datetime="{C.LAST_UPDATED}">{upd_human}</time> · Free scan and backup · Read-only sign-in</p>\n'
+            f'<p class="meta">Last updated: <time datetime="{pu}">{human(pu)}</time> · Free scan and backup · Read-only sign-in</p>\n'
             + p['body'].replace('{FACTS}', C.facts_table()).replace('{CHANGELOG}', CHANGELOG_HTML)
             + f'\n<h2>Questions</h2>\n{faq_html(p["faq"])}\n'
             + '<aside class="related"><b>Related guides</b><ul>' + ''.join(f'<li><a href="/{s2}/">{tx(PAGES[s2]["h1"])}</a></li>' for s2 in p['links'])
             + '<li><a href="/">MoveMyTodo: move Microsoft To Do to Google Tasks or Apple Reminders</a></li></ul></aside>')
     article = {"@context": "https://schema.org", "@type": "TechArticle", "headline": p['h1'], "description": p['description'], "url": url,
-               "inLanguage": "en-US", "datePublished": C.PUBLISHED, "dateModified": C.LAST_UPDATED, "image": U() + "og.png",
+               "inLanguage": "en-US", "datePublished": C.PUBLISHED, "dateModified": pu, "image": U() + "og.png",
                "author": PERSON, "publisher": ORG, "mainEntityOfPage": url}
     out = pub / p['slug']; out.mkdir(exist_ok=True)
-    (out / 'index.html').write_text(shell(p['title'], p['description'], url, p['h1'], p['crumb'], body, [crumbs_ld(p['crumb'], url), article, faq_ld(p['faq'])]))
+    (out / 'index.html').write_text(shell(p['title'], p['description'], url, p['h1'], p['crumb'], body, [crumbs_ld(p['crumb'], url), article, faq_ld(p['faq'])], updated=pu))
 
 # ── About (who's behind the tool: a site asking for Microsoft access needs a visible person) ──
 about = f"""<p class="answer">MoveMyTodo is a small browser tool made by {C.MAKER}, an independent developer at YanSquared, for people leaving Microsoft To Do before it retires on June 30, 2027. It isn't made by or affiliated with Microsoft, Google, Apple, Cultured Code (Things) or Doist (Todoist).</p>
@@ -191,7 +192,7 @@ about = f"""<p class="answer">MoveMyTodo is a small browser tool made by {C.MAKE
 
 # ── Privacy & terms (also what Google and Microsoft show on their consent screens) ──
 priv = f"""<p class="answer">MoveMyTodo reads your Microsoft To Do tasks inside your own browser tab, and only when you ask it to. Your tasks are never sent to, stored on or seen by our servers.</p>
-<p class="meta">Effective: <time datetime="{C.PUBLISHED}">{human(C.PUBLISHED)}</time> · Last updated: {upd_human}</p>
+<p class="meta">Effective: <time datetime="{C.PUBLISHED}">{human(C.PUBLISHED)}</time> · Last updated: {human(C.PRIVACY_UPDATED)}</p>
 <h2>What you allow, and why</h2>
 <table class="facts">
 <tr><th scope="row">Microsoft</th><td><b>Tasks.Read</b> (read your tasks) plus basic sign-in (your name and email, to show which account you used). Read-only: MoveMyTodo can't change or delete anything in To Do.</td></tr>
@@ -215,7 +216,7 @@ priv = f"""<p class="answer">MoveMyTodo reads your Microsoft To Do tasks inside 
 <p>MoveMyTodo is made by YanSquared. Email <a href="mailto:{C.EMAIL}">{C.EMAIL}</a>.</p>"""
 (pub / 'privacy').mkdir(exist_ok=True)
 (pub / 'privacy/index.html').write_text(shell('Privacy Policy | MoveMyTodo', 'How MoveMyTodo handles your Microsoft To Do and Google Tasks data: read in your browser, never stored on our servers.',
-                                              U('privacy'), 'Privacy policy', 'Privacy', priv, [crumbs_ld('Privacy', U('privacy'))]))
+                                              U('privacy'), 'Privacy policy', 'Privacy', priv, [crumbs_ld('Privacy', U('privacy'))], updated=C.PRIVACY_UPDATED))
 terms = f"""<p class="answer">MoveMyTodo is a small independent tool. Use it to back up and move your own tasks. Here are the few rules.</p>
 <p class="meta">Effective: {human(C.PUBLISHED)}</p>
 <h2>The service</h2><p>MoveMyTodo reads your Microsoft To Do tasks with your permission and writes copies to files or to the app you choose. It only adds; it never deletes your tasks in To Do or in the destination app. Check the result in your new app before you stop using To Do. MoveMyTodo depends on Microsoft's and Google's services, which they can change or switch off.</p>
@@ -235,9 +236,10 @@ BOTS = ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "ChatGPT-Use
         "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckAssistBot", "meta-externalagent", "MistralAI-User"]
 (pub / 'robots.txt').write_text("# Search engines and AI answer engines are welcome to read and cite every page.\n"
     + "".join(f"User-agent: {b}\n" for b in BOTS) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n" + f"Sitemap: {site}sitemap.xml\n")
+LASTMOD = {U(p['slug']): p.get('updated', C.LAST_UPDATED) for p in C.PAGES} | {U('privacy'): C.PRIVACY_UPDATED}
 urls = [U()] + [U(p['slug']) for p in C.PAGES] + [U('about'), U('privacy'), U('terms')]
 (pub / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{u}</loc><lastmod>{C.LAST_UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    + ''.join(f'  <url><loc>{u}</loc><lastmod>{LASTMOD.get(u, C.LAST_UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 strip = lambda t: re.sub("<[^>]+>", "", t)
 (pub / 'llms.txt').write_text(f"""# MoveMyTodo
 
@@ -264,7 +266,7 @@ strip = lambda t: re.sub("<[^>]+>", "", t)
 - [Terms and refunds]({U('terms')})
 - [Source code]({C.GITHUB})
 
-Last updated: {C.LAST_UPDATED}. Contact: {C.EMAIL}
+Last updated: {max(LASTMOD.values())}. Contact: {C.EMAIL}
 """)
 missing = [k for k, v in {'Microsoft client id': a.ms, 'Google client id': a.google, 'product id': a.product}.items() if not v]
 print('built for', site, '·', len(urls), 'urls', '· core', ver, ('· not set: ' + ', '.join(missing)) if missing else '')

@@ -43,6 +43,9 @@ No. Microsoft says existing To Do tasks and lists will not migrate to Planner, a
 ### How do I export Microsoft To Do?
 Sign in to MoveMyTodo with your Microsoft account and download a free backup as CSV (opens in Excel and Google Sheets), Markdown, JSON or a printable page. Microsoft's own export isn't available yet as of 26 November 2026.
 
+### Does Microsoft have an official way to export To Do?
+Only through Outlook, for now. Microsoft's support link for exporting a To Do account opens its guide “Export your Outlook.com mailbox” (checked 29 November 2026). For Outlook.com accounts, you add the account to desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) and export the whole mailbox to a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar. The guide doesn't mention tasks, and the file opens only in Outlook, so it isn't something Google Tasks, Apple Reminders or Things can import. The separate To Do export Microsoft promised before June 30, 2027 isn't out yet.
+
 ### Can you export a Microsoft To Do list to Excel?
 Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that opens in Excel or Google Sheets, with one row per task and columns for list, title, status, due date, reminder, repeats, steps and notes.
 
@@ -114,4 +117,4 @@ The apps will be gone, and Microsoft hasn't promised how long the export or API 
 - [Terms and refunds](https://movemytodo.com/terms/)
 - [Source code](https://github.com/helloyansquared/movemytodo)
 
-Last updated: 2026-11-26. Contact: hello@yansquared.com
+Last updated: 2026-11-29. Contact: hello@yansquared.com

@@ -2,7 +2,8 @@
 # Facts about the Microsoft To Do retirement checked against Microsoft's transition notice as reported on
 # 18–25 November 2026 (Planner blog post of 18 Nov; coverage by 9to5Mac, MakeUseOf, Office Watch, LazyAdmin).
 PUBLISHED = "2026-11-26"
-LAST_UPDATED = "2026-11-26"
+LAST_UPDATED = "2026-11-26"   # home, about, terms; a guide with its own "updated" uses that
+PRIVACY_UPDATED = "2026-11-27"   # privacy text last changed (visit counter, spam guard, funnel steps)
 CHECKED = "26 November 2026"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/movemytodo"
@@ -72,6 +73,8 @@ QA = {
                 "No. Microsoft says existing To Do tasks and lists will not migrate to Planner, and personal accounts can't use Planner at all. You have to export or move them yourself before June 30, 2027."),
     "export": ("How do I export Microsoft To Do?",
                f"Sign in to MoveMyTodo with your Microsoft account and download a free backup as CSV (opens in Excel and Google Sheets), Markdown, JSON or a printable page. Microsoft's own export isn't available yet as of {CHECKED}."),
+    "official": ("Does Microsoft have an official way to export To Do?",
+                 "Only through Outlook, for now. Microsoft's support link for exporting a To Do account opens its guide “Export your Outlook.com mailbox” (checked 29 November 2026). For Outlook.com accounts, you add the account to desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) and export the whole mailbox to a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar. The guide doesn't mention tasks, and the file opens only in Outlook, so it isn't something Google Tasks, Apple Reminders or Things can import. The separate To Do export Microsoft promised before June 30, 2027 isn't out yet."),
     "excel": ("Can you export a Microsoft To Do list to Excel?",
               "Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that opens in Excel or Google Sheets, with one row per task and columns for list, title, status, due date, reminder, repeats, steps and notes."),
     "account": ("Can I move Microsoft To Do lists to another Microsoft account?",
@@ -183,12 +186,13 @@ PAGES = [
   },
   {
     "slug": "export-microsoft-to-do",
+    "updated": "2026-11-29",
     "crumb": "Export To Do",
     "title": "How to Export Microsoft To Do to Excel, CSV or PDF (Free)",
     "description": "Microsoft To Do has no export button and Microsoft's promised export isn't out yet. Download every list, step and due date as CSV, Markdown, JSON or a printable page.",
     "h1": "How to export Microsoft To Do (free)",
     "answer": f"Microsoft To Do has no export button, and the export Microsoft promised before the June 30, 2027 shutdown isn't available yet (checked {CHECKED}). MoveMyTodo reads your lists through Microsoft's official API, read-only, and downloads them for free as CSV for Excel or Google Sheets, Markdown, JSON or a printable page, including steps, notes, due dates, reminders and repeat rules.",
-    "faq": ["export", "excel", "account", "safe", "after", "work"],
+    "faq": ["export", "official", "excel", "account", "safe", "after", "work"],
     "links": ["microsoft-to-do-shutting-down", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-apple-reminders"],
     "body": """
 <h2>Steps</h2>
@@ -210,7 +214,7 @@ PAGES = [
 <h2>Other ways to export</h2>
 <table class="cmp"><thead><tr><th scope="col">Method</th><th scope="col">Gets</th><th scope="col">Good for</th></tr></thead><tbody>
 <tr><th scope="row">MoveMyTodo (this site)</th><td>Every list, step, note, date and repeat rule</td><td>Anyone; runs in the browser</td></tr>
-<tr><th scope="row">Classic Outlook for Windows → Export to .pst</th><td>Tasks folders inside a mailbox file</td><td>Windows users with classic Outlook; not a spreadsheet</td></tr>
+<tr><th scope="row">Desktop Outlook → export the mailbox to .pst</th><td>A file of the whole mailbox that only Outlook opens; <a href="https://support.microsoft.com/en-us/outlook/export-your-outlook-com-mailbox">Microsoft's guide</a> lists email, contacts and calendar</td><td>Outlook.com accounts. It's Microsoft's current route, but not a spreadsheet or a file other apps import</td></tr>
 <tr><th scope="row">Open-source command-line exporters</th><td>JSON or CSV</td><td>People comfortable registering an app and running scripts</td></tr>
 <tr><th scope="row">Microsoft's own export</th><td>Not available yet</td><td>Waiting; format unknown</td></tr>
 <tr><th scope="row">Copy or print each list</th><td>Titles only</td><td>A handful of tasks</td></tr>
