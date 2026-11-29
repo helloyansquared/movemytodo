@@ -15,7 +15,7 @@ Live: **https://movemytodo.com/**
 | Things 3 | `things:///json` links: projects, checklist items, deadlines, tags |
 | Todoist | Todoist CSV import files, one per list |
 
-Your tasks are never sent to or stored on MoveMyTodo's servers. The only server code is `functions/api/license.js`, which checks Pro license keys with Dodo Payments.
+Your tasks are never sent to or stored on MoveMyTodo's servers. The server code is two Cloudflare Pages Functions: `functions/api/license.js`, which checks Pro license keys with Dodo Payments, and `functions/api/hit.js`, which counts anonymous visits and steps through the tool (no tasks, no account details, and no IP address is stored).
 
 ## Develop
 

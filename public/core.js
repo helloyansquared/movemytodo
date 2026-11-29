@@ -1,6 +1,7 @@
 // Pure data helpers: turn Microsoft Graph To Do responses into one tidy model, and write it out
 // as backup files (JSON, CSV, Markdown, printable HTML) and import files for other apps.
-// No network and no DOM here, so it runs the same in the browser and in Node tests.
+// No network and no DOM here, so it runs the same in the browser and in Node tests
+// (googleMove is handed the page's request function instead of calling fetch itself).
 (function (root) {
 "use strict";
 
@@ -270,7 +271,8 @@ for (const L of DATA) {
 // Google Tasks: the plan the browser executes against the Tasks API.
 // Google Tasks has a single level of subtasks, plain-text notes (max 8192 chars) and due *dates* only.
 function googlePlan(m) {
-  return m.lists.map(l => ({
+  const plan = m.lists.map(l => ({
+    id: l.id,
     title: l.name.slice(0, 1024),
     tasks: l.tasks.map(t => {
       const extra = [t.reminder && !t.completed ? `Reminder: ${t.reminder.slice(0, 16).replace("T", " ")}` : null,
@@ -282,12 +284,100 @@ function googlePlan(m) {
       if (notes) body.notes = notes;
       if (t.due) body.due = t.due + "T00:00:00.000Z";
       if (t.completed && t.completedAt) body.completed = new Date(t.completedAt).toISOString();
-      return { body, steps: t.steps.map(s => ({ title: s.title.slice(0, 1024) || "(step)", status: s.done ? "completed" : "needsAction" })) };
+      return { id: t.id, body, steps: t.steps.map(s => ({ title: s.title.slice(0, 1024) || "(step)", status: s.done ? "completed" : "needsAction" })) };
     }),
   }));
+  // The To Do ids are only for remembering what was already written (googleMove below). One that is
+  // missing or repeated becomes null, so that list or task can never be mistaken for one already done.
+  const uniq = items => { const seen = new Set(); for (const x of items) x.id = typeof x.id === "string" && x.id && !seen.has(x.id) ? (seen.add(x.id), x.id) : null; };
+  uniq(plan); plan.forEach(l => uniq(l.tasks));
+  return plan;
+}
+
+// Google Tasks progress, so a move that stopped partway (expired access, lost connection, rate limit)
+// continues when the button is pressed again instead of writing a second copy of every list.
+// `prog` is a Map the page keeps in memory only: To Do list id → { gid, title, tasks }, where tasks is a
+// Map of To Do task id → { gid, steps, sprev } (Google ids, steps written so far, last step's Google id).
+// Nothing is read back from Google for this: it is only what this page wrote and was told in reply.
+//
+// What the plan needs in writes (one per task and per step), and how much of it is already in Google.
+function googleLeft(plan, prog) {
+  let total = 0, done = 0, lists = 0;
+  for (const L of plan) {
+    const st = L.id == null ? null : prog.get(L.id);
+    if (st) lists++;
+    for (const t of L.tasks) {
+      total += 1 + t.steps.length;
+      const rec = st && t.id != null ? st.tasks.get(t.id) : null;
+      if (rec) done += 1 + Math.min(rec.steps, t.steps.length);
+    }
+  }
+  return { total, done, left: total - done, lists };
+}
+// Writes what is left of the plan. `call(path, method, body)` is the page's Tasks API request (a fake in
+// the tests) and rejects with an Error carrying `.status`. It is used for three things only: listing the
+// task lists (for their names), creating a list, creating a task. Nothing in Google is updated or deleted.
+async function googleMove(plan, prog, call, on) {
+  on = on || {};
+  const enc = encodeURIComponent, total = googleLeft(plan, prog).total;
+  let done = 0, wrote = 0;
+  const page = await call("users/@me/lists?maxResults=100");
+  const existing = new Set((page.items || []).map(x => x.title));
+  // A list written earlier whose name this Google account doesn't have (deleted or renamed since, or a
+  // different account this time) is started again. Skipped when Google has more list names than one page.
+  if (!page.nextPageToken) for (const [id, st] of prog) if (!existing.has(st.title)) prog.delete(id);
+  if (on.progress) on.progress(0, total, "");
+  for (const L of plan) {
+    let st = L.id == null ? null : prog.get(L.id), resumed = !!st, restarted = false;
+    const before = done;
+    for (;;) {
+      if (!st) {
+        let title = L.title; if (existing.has(title)) title = (L.title + " (from To Do)").slice(0, 1024);
+        let n = 2; while (existing.has(title)) title = `${L.title} (from To Do ${n++})`;
+        existing.add(title);
+        const made = await call("users/@me/lists", "POST", { title });
+        st = { gid: made.id, title: made.title || title, tasks: new Map() };   // the name as Google saved it
+        if (L.id != null) prog.set(L.id, st);
+      }
+      try {
+        let prev = null;
+        for (const t of L.tasks) {
+          let rec = t.id == null ? null : st.tasks.get(t.id);
+          if (!rec) {
+            const made = await call(`lists/${enc(st.gid)}/tasks${prev ? "?previous=" + enc(prev) : ""}`, "POST", t.body);
+            rec = { gid: made.id, steps: 0, sprev: null }; wrote++;
+            if (t.id != null) st.tasks.set(t.id, rec);
+          }
+          prev = rec.gid;
+          for (let i = rec.steps; i < t.steps.length; i++) {
+            const ms = await call(`lists/${enc(st.gid)}/tasks?parent=${enc(rec.gid)}${rec.sprev ? "&previous=" + enc(rec.sprev) : ""}`, "POST", t.steps[i]);
+            rec.sprev = ms.id; rec.steps = i + 1; wrote++;
+          }
+          done += 1 + t.steps.length;
+          if (on.progress) on.progress(done, total, L.title);
+        }
+        break;
+      } catch (e) {
+        // 404 for a list remembered from an earlier attempt: it isn't in this Google account (any more).
+        // Forget it and write this list from the start, once.
+        if (!resumed || e.status !== 404) throw e;
+        prog.delete(L.id); st = null; resumed = false; restarted = true; done = before;
+      }
+    }
+    if (on.list) on.list(st.title, L.tasks.length, restarted);
+  }
+  return { total, done, wrote };
+}
+// What a Tasks API error response means: `retry` = wait and send the same request again.
+function googleError(status, j) {
+  const s = JSON.stringify(j || {});
+  if (status === 401) return { kind: "auth", retry: false };                 // access expired or withdrawn
+  if (/dailyLimitExceeded/.test(s)) return { kind: "daily", retry: false };  // the day's quota is used up; waiting seconds won't help
+  if (status === 429 || status >= 500 || (status === 403 && /rateLimitExceeded|userRateLimitExceeded|quotaExceeded|backendError/.test(s))) return { kind: "busy", retry: true };
+  return { kind: "other", retry: false };
 }
 
 const CORE = { utcDate, dueDay, moment, htmlToText, bodyText, recurrence, normTask, normList, buildModel, filterModel, stats,
-               toJSON, toCSV, toMarkdown, toHTML, todoistCSV, thingsItems, thingsChunks, remindersScript, googlePlan, esc };
+               toJSON, toCSV, toMarkdown, toHTML, todoistCSV, thingsItems, thingsChunks, remindersScript, googlePlan, googleLeft, googleMove, googleError, esc };
 if (typeof module !== "undefined" && module.exports) module.exports = CORE; else root.CORE = CORE;
 })(typeof window !== "undefined" ? window : globalThis);

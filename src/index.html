@@ -499,7 +499,7 @@ async function scan(token, account) {
 
 // ── Show what was found ──────────────────────────────────────────────────────
 function show(m) {
-  MODEL = m;
+  MODEL = m; GDONE.clear();
   const s = m.stats;
   $("stats").innerHTML = [[s.lists, "lists"], [s.tasks, "tasks"], [s.steps, "steps"], [s.open, "still open"]].map(([n, w]) => `<div><b data-n="${n}">${n.toLocaleString("en")}</b><span>${w}</span></div>`).join("")
     + `<div style="grid-column:1/-1;border-style:dashed;font-size:15px">${plural(s.done, "completed task")} · ${plural(s.due, "due date")} · ${plural(s.recurring, "repeating task")} · ${plural(s.reminders, "reminder")} · ${plural(s.notes, "task")} with notes${s.attachments ? ` · ${plural(s.attachments, "task")} with file attachments (files aren't moved; save them from To Do)` : ""}</div>`;
@@ -550,7 +550,7 @@ $("lists").addEventListener("change", refreshFree); $("withDone").addEventListen
 $("all").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = true); refreshFree(); };
 $("none").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = false); refreshFree(); };
 $("signin").onclick = signIn;
-$("signout").onclick = () => { MODEL = null; $("result").hidden = $("after").hidden = $("signout").hidden = true; status("Forgotten. Nothing from your To Do is left in this page."); };
+$("signout").onclick = () => { MODEL = null; GDONE.clear(); $("result").hidden = $("after").hidden = $("signout").hidden = true; status("Forgotten. Nothing from your To Do is left in this page."); };
 function demo() {
   const d = (s) => ({ dateTime: s + "T00:00:00.0000000", timeZone: "UTC" });
   const T = (title, o) => Object.assign({ id: Math.random().toString(36).slice(2), title, status: "notStarted", importance: "normal", isReminderOn: false, createdDateTime: "2026-10-01T09:00:00Z" }, o || {});
@@ -636,20 +636,28 @@ function googleToken() {
     c.requestAccessToken({ prompt: "consent" });
   });
 }
+// One Tasks API request. When Google is busy or the connection drops it waits and sends it again (8 tries,
+// about two minutes); anything else throws an Error with .status. These messages only say what went wrong:
+// whether pressing the button again continues is added by moveToGoogle, which knows what was written.
+const G_FAIL = { auth: "Google's permission for this move has expired or was withdrawn.",
+  daily: "Google's daily request limit for MoveMyTodo has been reached, so Google is refusing more writes for now. Please try again tomorrow." };
 async function gt(path, token, method, body) {
+  let offline = false;
   for (let attempt = 0; attempt < 8; attempt++) {
-    const r = await fetch("https://tasks.googleapis.com/tasks/v1/" + path, { method: method || "GET", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
-    if (r.status === 429 || r.status >= 500 || r.status === 403) {
-      const j = await r.clone().json().catch(() => ({}));
-      const reason = JSON.stringify(j).match(/rateLimitExceeded|userRateLimitExceeded|quotaExceeded|backendError/);
-      if (r.status !== 403 || reason) { await sleep(Math.min(32000, 1000 * 2 ** attempt) + Math.random() * 400); continue; }
-      throw new Error((j.error && j.error.message) || "Google refused (403)");
+    let r = null;
+    try { r = await fetch("https://tasks.googleapis.com/tasks/v1/" + path, { method: method || "GET", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); }
+    catch (e) { /* fetch rejects (TypeError) when offline or the connection drops */ }
+    offline = !r;
+    if (r) {
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) return j;
+      const f = CORE.googleError(r.status, j);
+      if (!f.retry) { const e = new Error(G_FAIL[f.kind] || (j.error && j.error.message) || (r.status === 403 ? "Google refused (403)" : "Google error " + r.status)); e.status = r.status; throw e; }
     }
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error((j.error && j.error.message) || "Google error " + r.status);
-    return j;
+    await sleep(Math.min(32000, 1000 * 2 ** attempt) + Math.random() * 400);
   }
-  throw new Error("Google Tasks is busy (rate limit). Wait a minute and press the button again; lists already done are kept.");
+  throw new Error(offline ? "Couldn't reach Google Tasks; tried for about two minutes. Check your internet connection."
+    : "Google Tasks is busy or over its request limit right now; tried for about two minutes. Wait a few minutes.");
 }
 // Hidden test route for recording Google's OAuth review video (?review-demo): sample data and a
 // same-tab Google sign-in (OAuth implicit redirect) instead of the pop-up. Same scope, same writes.
@@ -679,39 +687,31 @@ $("goGoogle").onclick = async () => {
   } catch (e) { status(e.message, "err", $("gStatus")); }
   finally { btn.disabled = false; }
 };
+// Only in this page's memory: which To Do list and task is already in which Google list and task
+// (CORE.googleMove fills it in). If a move stops partway, pressing the button again continues from there.
+// Never stored and never sent anywhere; a reload, a new scan or "Forget my tasks" empties it.
+const GDONE = new Map();
+// Added to a Google error: whether pressing the button again continues, and what that depends on.
+function resumeNote(plan) {
+  const p = CORE.googleLeft(plan, GDONE);
+  if (!p.done && !p.lists) return "";
+  const got = p.done ? ` ${p.done.toLocaleString("en")} of ${p.total.toLocaleString("en")} tasks and subtasks are already in Google Tasks.` : " The first list was created in Google Tasks, with no tasks in it yet.";
+  if (REVIEW_DEMO) return got + " On this test route the page reloads for Google sign-in, so pressing the button again starts from the beginning.";
+  return got + " Press the button again to continue from there (Google will ask for permission again): what's already written is skipped, not written twice, so leave it as it is in Google Tasks. This progress is only kept in this page's memory. If you reload or close the page, the next move starts from the beginning, so delete the half-moved lists in Google Tasks first or you'll have them twice.";
+}
 async function moveToGoogle(m, token) {
   const log = t => { const d = document.createElement("div"); d.textContent = t; $("gLog").prepend(d); };
-  {
-    const plan = CORE.googlePlan(m);
-    const total = plan.reduce((n, l) => n + l.tasks.reduce((k, t) => k + 1 + t.steps.length, 0), 0);
-    let done = 0;
-    const existing = new Set(((await gt("users/@me/lists?maxResults=100", token)).items || []).map(x => x.title));
-    progress(0, $("gProgress"));
-    for (const L of plan) {
-      let title = L.title; if (existing.has(title)) title = (L.title + " (from To Do)").slice(0, 1024);
-      let n = 2; while (existing.has(title)) title = `${L.title} (from To Do ${n++})`;
-      existing.add(title);
-      const list = await gt("users/@me/lists", token, "POST", { title });
-      let prev = null;
-      for (const t of L.tasks) {
-        const q = prev ? "?previous=" + encodeURIComponent(prev) : "";
-        const made = await gt(`lists/${encodeURIComponent(list.id)}/tasks${q}`, token, "POST", t.body);
-        prev = made.id; done++;
-        let sprev = null;
-        for (const s of t.steps) {
-          const sq = "?parent=" + encodeURIComponent(made.id) + (sprev ? "&previous=" + encodeURIComponent(sprev) : "");
-          const ms = await gt(`lists/${encodeURIComponent(list.id)}/tasks${sq}`, token, "POST", s);
-          sprev = ms.id; done++;
-        }
-        progress(done / total, $("gProgress"));
-        status(`Moving “${L.title}” · ${done.toLocaleString("en")} of ${total.toLocaleString("en")}`, "", $("gStatus"));
-      }
-      log(`✓ ${title}: ${plural(L.tasks.length, "task")}`);
-    }
-    status(`Done! ${plural(done, "task")} and subtasks are in Google Tasks.${freeNotice(m)}`, "ok", $("gStatus"));
-    step("moved", "google-" + (PRO ? "pro" : "free"));
-    $("gLog").insertAdjacentHTML("afterbegin", `<div><a href="https://tasks.google.com/" target="_blank" rel="noopener">Open Google Tasks →</a></div>`);
-  }
+  const plan = CORE.googlePlan(m);
+  let r;
+  try {
+    r = await CORE.googleMove(plan, GDONE, (path, method, body) => gt(path, token, method, body), {
+      progress: (done, total, title) => { progress(done / total, $("gProgress")); if (title) status(`Moving “${title}” · ${done.toLocaleString("en")} of ${total.toLocaleString("en")}`, "", $("gStatus")); },
+      list: (title, n, restarted) => log(`✓ ${title}: ${plural(n, "task")}${restarted ? " (the list from the earlier try isn't in this Google account, so it was started again)" : ""}`),
+    });
+  } catch (e) { throw new Error(e.message + resumeNote(plan)); }
+  status((r.wrote ? `Done! ${plural(r.done, "task")} and subtasks are in Google Tasks.` : "Done! Everything you selected was already moved to Google Tasks from this page, so nothing was written again.") + freeNotice(m), "ok", $("gStatus"));
+  step("moved", "google-" + (PRO ? "pro" : "free"));
+  $("gLog").insertAdjacentHTML("afterbegin", `<div><a href="https://tasks.google.com/" target="_blank" rel="noopener">Open Google Tasks →</a></div>`);
 }
 
 // ── Start ────────────────────────────────────────────────────────────────────
