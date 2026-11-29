@@ -76,7 +76,8 @@ home_ld = ld([{"@context": "https://schema.org", **ORG}, {"@context": "https://s
               {"@context": "https://schema.org", **app}, faq_ld(C.HOME_FAQ)])
 for k, v in {'<!--SEO-HEAD-->': head, '<!--LDJSON-->': home_ld, '<!--HOME-FAQ-->': faq_html(C.HOME_FAQ), '<!--FACTS-->': C.facts_table(),
              '<!--DEFINITION-->': tx(C.DEFINITION), '<!--COMPARE-->': C.compare_table(), '<!--GUIDES-->': GUIDES,
-             '<!--FOOTLINKS-->': FOOTLINKS, '<!--UPDATED-->': upd_human, '<!--PUBLISHED-->': human(C.PUBLISHED), '{EMAIL}': C.EMAIL}.items():
+             '<!--FOOTLINKS-->': FOOTLINKS, '<!--UPDATED-->': upd_human, '<!--PUBLISHED-->': human(C.PUBLISHED), '{EMAIL}': C.EMAIL,
+             '__PRICE__': C.PRICE, '__FREE_N__': str(C.FREE_N)}.items():   # same values as the JSON-LD offers above, so crawlers without JS see them
     assert k in s, k
     s = s.replace(k, v)
 (pub / 'index.html').write_text(fill_ids(s))

@@ -222,7 +222,7 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
       <div class="kicker">Step 3</div>
       <h2>Move to your new app</h2>
       <div class="free" id="freeBox">
-        <b>Try it free:</b> move up to <span class="FREE_N"></span> tasks from one list<span class="gReview"> to Apple Reminders or Things 3</span>.
+        <b>Try it free:</b> move up to <span class="FREE_N">__FREE_N__</span> tasks from one list<span class="gReview"> to Apple Reminders or Things 3</span>.
         <label for="freeList" class="sr">List for the free move</label> <select id="freeList"></select>
         <span id="freeNote"></span>
       </div>
@@ -287,7 +287,7 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
           <div class="keyrow"><label for="key" class="sr">License key</label><input type="text" id="key" placeholder="Already bought? Paste your license key" autocomplete="off"><button class="btn tape small" id="keyGo" type="button">Activate</button></div>
           <div id="keyMsg" role="status" aria-live="polite"></div>
         </div>
-        <div style="text-align:center"><div class="price">$<span class="PRICE"></span></div><a class="btn tape" id="buy" href="#" target="_blank" rel="noopener" style="margin-top:10px">Unlock Pro</a></div>
+        <div style="text-align:center"><div class="price">$<span class="PRICE">__PRICE__</span></div><a class="btn tape" id="buy" href="#" target="_blank" rel="noopener" style="margin-top:10px">Unlock Pro</a></div>
       </div>
     </section>
   </div>
@@ -321,8 +321,8 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
   <div class="kicker">Pricing</div>
   <h2>Free backup. One price to move.</h2>
   <div class="pricing">
-    <div><span>Free</span><b>$0</b><ul><li>Scan every list and task</li><li>Full backup: CSV, Markdown, JSON, printable page</li><li>Move up to <span class="FREE_N"></span> tasks from one list<span class="gReview"> to Apple Reminders or Things 3</span><span class="gDone"> to any app</span></li><li>Todoist CSV files</li></ul></div>
-    <div class="hi"><span>Pro · one-time</span><b>$<span class="PRICE"></span></b><ul><li>Move all lists and tasks</li><li>Google Tasks, Apple Reminders and Things 3</li><li>Steps, notes, due dates and completed history</li><li>Use it on 3 devices · no subscription</li><li>License key emailed to you · 14-day refund</li></ul></div>
+    <div><span>Free</span><b>$0</b><ul><li>Scan every list and task</li><li>Full backup: CSV, Markdown, JSON, printable page</li><li>Move up to <span class="FREE_N">__FREE_N__</span> tasks from one list<span class="gReview"> to Apple Reminders or Things 3</span><span class="gDone"> to any app</span></li><li>Todoist CSV files</li></ul></div>
+    <div class="hi"><span>Pro · one-time</span><b>$<span class="PRICE">__PRICE__</span></b><ul><li>Move all lists and tasks</li><li>Google Tasks, Apple Reminders and Things 3</li><li>Steps, notes, due dates and completed history</li><li>Use it on 3 devices · no subscription</li><li>License key emailed to you · 14-day refund</li></ul></div>
   </div>
 </div></section>
 
@@ -350,8 +350,8 @@ const SITE = "__SITE__";
 const MS_CLIENT_ID = "__MS_CLIENT_ID__";
 const GOOGLE_CLIENT_ID = "__GOOGLE_CLIENT_ID__";
 const PRODUCT_ID = "__PRODUCT_ID__";
-const PRICE = "6.99";
-const FREE_N = 25;
+const PRICE = "__PRICE__";     // build.py fills PRICE and FREE_N from src/content.py
+const FREE_N = __FREE_N__;
 // Until Google approves the Tasks scope (sensitive-scope verification), Google shows an
 // "unverified app" page and caps the app at 100 users ever, so Google Tasks is Pro-only.
 // After approval: set GOOGLE_REVIEW = false (also GOOGLE_REVIEW in src/content.py) and redeploy.
