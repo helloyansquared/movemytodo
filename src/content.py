@@ -3,7 +3,7 @@
 # 18–25 November 2026 (Planner blog post of 18 Nov; coverage by 9to5Mac, MakeUseOf, Office Watch, LazyAdmin).
 PUBLISHED = "2026-11-26"
 LAST_UPDATED = "2026-11-26"   # home, about, terms; a guide with its own "updated" uses that
-PRIVACY_UPDATED = "2026-11-27"   # privacy text last changed (visit counter, spam guard, funnel steps)
+PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
 CHECKED = "26 November 2026"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/movemytodo"
