@@ -18,3 +18,10 @@ https://:version.:project.pages.dev/*
 
 /logo-120.png
   Access-Control-Allow-Origin: *
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600

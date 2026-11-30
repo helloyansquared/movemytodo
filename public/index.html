@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://movemytodo.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:url" content="https://movemytodo.com/">
 <meta property="og:image" content="https://movemytodo.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -371,6 +372,7 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
 
 <script src="/core.js?v=7145e36b"></script>
 <script src="/found.js?v=7145e36b" defer></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
 <script>
 "use strict";
 const SITE = "https://movemytodo.com/";

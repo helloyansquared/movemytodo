@@ -344,6 +344,7 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
 
 <script src="/core.js?v=__V__"></script>
 <script src="/found.js?v=__V__" defer></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
 <script>
 "use strict";
 const SITE = "__SITE__";
