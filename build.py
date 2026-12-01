@@ -271,5 +271,11 @@ strip = lambda t: re.sub("<[^>]+>", "", t)
 
 Last updated: {max(LASTMOD.values())}. Contact: {C.EMAIL}
 """)
+# Cloudflare Email Obfuscation turns addresses into /cdn-cgi/l/email-protection links (a 4xx for crawlers, Bing Site
+# Scan 2026-12-01) and "[email protected]" without JS. One email_off region around each body keeps them readable.
+for f in pub.rglob('*.html'):
+    t = f.read_text()
+    if '<body' in t and '<!--email_off-->' not in t:
+        f.write_text(re.sub(r'<body[^>]*>', lambda m: m.group(0) + '<!--email_off-->', t, count=1).replace('</body>', '<!--/email_off--></body>', 1))
 missing = [k for k, v in {'Microsoft client id': a.ms, 'Google client id': a.google, 'product id': a.product}.items() if not v]
 print('built for', site, '·', len(urls), 'urls', '· core', ver, ('· not set: ' + ', '.join(missing)) if missing else '')
