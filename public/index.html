@@ -370,8 +370,8 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
 
 <footer><div class="wrap"><nav class="foot" aria-label="Guides"><a href="/microsoft-to-do-to-google-tasks/">To Do → Google Tasks</a><a href="/microsoft-to-do-to-apple-reminders/">To Do → Apple Reminders</a><a href="/export-microsoft-to-do/">Export To Do</a><a href="/microsoft-to-do-shutting-down/">To Do shutdown</a><a href="/microsoft-to-do-to-things-3/">To Do → Things 3</a><a href="/microsoft-to-do-alternatives/">To Do alternatives</a><a href="/microsoft-to-do-to-planner/">To Do → Planner</a><a href="/microsoft-to-do-to-todoist/">To Do → Todoist</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; refunds</a><a href="https://github.com/helloyansquared/movemytodo">Source code on GitHub</a><a href="mailto:hello@yansquared.com">hello@yansquared.com</a></nav>© YanSquared · Not affiliated with or endorsed by Microsoft, Google or Apple · Last updated November 26, 2026</div></footer>
 
-<script src="/core.js?v=7145e36b"></script>
-<script src="/found.js?v=7145e36b" defer></script>
+<script src="/core.js?v=f8d03042"></script>
+<script src="/found.js?v=f8d03042" defer></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
 <script>
 "use strict";
@@ -394,7 +394,7 @@ document.querySelectorAll(".FREE_N").forEach(e => e.textContent = FREE_N);
 
 // ── License (same flow as our other tools: Dodo license key → /api/license) ──
 const LKEY = "mmt-license";
-const store = { get() { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) {} } };
+const store = { get() { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) {} }, clear() { try { localStorage.removeItem(LKEY); } catch (e) {} } };
 const NO_SHOP = PRODUCT_ID.startsWith("__");
 let PRO = NO_SHOP || !!store.get();
 const BUY_URL = NO_SHOP ? "" : `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&redirect_url=${encodeURIComponent(SITE + "?unlock=1")}`;
@@ -562,7 +562,7 @@ function forMove() {
   const id = $("freeList").value;
   const l = MODEL.lists.find(x => x.id === id);
   const m = CORE.filterModel(MODEL, { lists: new Set([id]), completed: $("withDone").checked });
-  m.lists[0].tasks = m.lists[0].tasks.slice(0, FREE_N);
+  if (m.lists.length) m.lists[0].tasks = m.lists[0].tasks.slice(0, FREE_N);   // no list ticked: nothing to move
   m.stats = CORE.stats(m);
   m.partial = l && l.tasks.length > FREE_N;
   return m;
@@ -745,6 +745,21 @@ async function moveToGoogle(m, token) {
 
 // ── Start ────────────────────────────────────────────────────────────────────
 setPro(PRO);
+// A key stored in an earlier visit is checked again: refunded or disabled keys stop working, and an
+// offline user keeps the unlock instead of losing it. The tool itself never sends task data anywhere.
+const savedLic = store.get();
+if (!NO_SHOP && savedLic && savedLic.key) {
+  (async () => {
+    try {
+      const r = await (await fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "validate", license_key: savedLic.key, instance_id: savedLic.id }) })).json();
+      if (r.ok === false) {
+        store.clear(); setPro(false);
+        status("Your Pro licence is no longer active (for example after a refund), so Pro is locked on this browser. The free backups still work.", "err");
+      }
+    } catch (e) { /* offline or the licence check is down: keep the cached unlock */ }
+  })();
+}
 if (REVIEW_DEMO) {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("access_token") && h.get("state") && h.get("state") === sessionStorage.getItem("mmt-gstate")) {

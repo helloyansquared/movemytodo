@@ -13,8 +13,9 @@ const pad = n => String(n).padStart(2, "0");
 function utcDate(dt) {
   if (!dt || !dt.dateTime) return null;
   const s = dt.dateTime.replace(/(\.\d{3})\d*$/, "$1");
-  const tz = (dt.timeZone || "UTC").toUpperCase();
-  return new Date(tz === "UTC" || tz === "Z" ? s + (/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? "" : "Z") : s);
+  // Graph is asked for UTC (Prefer: outlook.timezone="UTC"), so a value with no offset is UTC.
+  // A named non-UTC zone is not parsed as browser-local time: that would silently shift a due day.
+  return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s : s + "Z");
 }
 function localDay(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
 // A due *day* (YYYY-MM-DD).
@@ -49,6 +50,9 @@ function bodyText(body) {
   return (body.contentType || "").toLowerCase() === "html" ? htmlToText(body.content) : String(body.content).replace(/\r\n?/g, "\n").trim();
 }
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Links come from Microsoft To Do; only web and mail links are turned into clickable links, so a
+// javascript: URL in a task cannot run when the exported HTML file is opened.
+const safeUrl = u => (/^(https?:\/\/|mailto:)/i.test(String(u || "")) ? String(u) : "");
 
 // ── Recurrence ───────────────────────────────────────────────────────────────
 const DAY = { sunday: "SU", monday: "MO", tuesday: "TU", wednesday: "WE", thursday: "TH", friday: "FR", saturday: "SA" };
@@ -158,7 +162,7 @@ function toMarkdown(m) {
       out.push(`- [${t.completed ? "x" : " "}] ${mdEsc(t.title)}${meta.length ? ` — ${meta.join(" · ")}` : ""}`);
       for (const s of t.steps) out.push(`    - [${s.done ? "x" : " "}] ${mdEsc(s.title)}`);
       if (t.notes) out.push(...t.notes.split("\n").map(x => "    > " + x));
-      for (const k of t.links) out.push(`    - 🔗 ${k.url ? `<${k.url}>` : mdEsc(k.name)}`);
+      for (const k of t.links) out.push(`    - 🔗 ${safeUrl(k.url) ? `<${k.url}>` : mdEsc(k.name || k.url)}`);
     }
     out.push(``);
   }
@@ -167,7 +171,7 @@ function toMarkdown(m) {
 function toHTML(m, title) {
   const sec = m.lists.map(l => `<section><h2>${esc(l.name)} <small>${l.tasks.length} task${l.tasks.length === 1 ? "" : "s"}</small></h2><ul>` + l.tasks.map(t => {
     const meta = [t.due && `Due ${esc(t.due)}`, t.reminder && `Reminder ${esc(t.reminder.slice(0, 16).replace("T", " "))}`, t.recurrence && esc(t.recurrence.text), t.important && "★ Important", t.categories.length && esc(t.categories.join(", ")), t.completed && t.completedAt && `Done ${esc(t.completedAt.slice(0, 10))}`].filter(Boolean).join(" · ");
-    return `<li class="${t.completed ? "done" : ""}"><span class="box">${t.completed ? "☑" : "☐"}</span><div><b>${esc(t.title)}</b>${meta ? `<div class="m">${meta}</div>` : ""}${t.steps.length ? "<ul class=\"st\">" + t.steps.map(s => `<li class="${s.done ? "done" : ""}">${s.done ? "☑" : "☐"} ${esc(s.title)}</li>`).join("") + "</ul>" : ""}${t.notes ? `<p class="n">${esc(t.notes).replace(/\n/g, "<br>")}</p>` : ""}${t.links.map(k => `<div class="m">🔗 ${k.url ? `<a href="${esc(k.url)}">${esc(k.name || k.url)}</a>` : esc(k.name)}</div>`).join("")}</div></li>`;
+    return `<li class="${t.completed ? "done" : ""}"><span class="box">${t.completed ? "☑" : "☐"}</span><div><b>${esc(t.title)}</b>${meta ? `<div class="m">${meta}</div>` : ""}${t.steps.length ? "<ul class=\"st\">" + t.steps.map(s => `<li class="${s.done ? "done" : ""}">${s.done ? "☑" : "☐"} ${esc(s.title)}</li>`).join("") + "</ul>" : ""}${t.notes ? `<p class="n">${esc(t.notes).replace(/\n/g, "<br>")}</p>` : ""}${t.links.map(k => { const u = safeUrl(k.url); return `<div class="m">🔗 ${u ? `<a href="${esc(u)}">${esc(k.name || u)}</a>` : esc(k.name || k.url)}</div>`; }).join("")}</div></li>`;
   }).join("") + `</ul></section>`).join("");
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title || "Microsoft To Do backup")}</title>
 <style>body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;max-width:820px;margin:32px auto;padding:0 18px;color:#1d2433}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 8px;border-bottom:2px solid #e3e7ef;padding-bottom:4px}h2 small{color:#7a8396;font-weight:400;font-size:13px}ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #eef1f6;break-inside:avoid}.box{font-size:17px;line-height:1.3}.m{color:#66708a;font-size:13px}.n{white-space:normal;margin:4px 0 0;color:#3b4459;font-size:14px}.st li{border:0;padding:1px 0;font-size:14px}li.done>div>b,.st li.done{color:#8b93a6;text-decoration:line-through}.top{color:#66708a;font-size:13px;margin-bottom:18px}@media print{body{margin:0}a{color:inherit}}</style></head>
