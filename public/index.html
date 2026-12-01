@@ -753,7 +753,9 @@ if (!NO_SHOP && savedLic && savedLic.key) {
     try {
       const r = await (await fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "validate", license_key: savedLic.key, instance_id: savedLic.id }) })).json();
-      if (r.ok === false) {
+      // Only a definitive answer locks Pro. "unreachable" / "failed" / "rate_limited" mean the check did not
+      // happen, and the cached unlock stays until the next successful check.
+      if (r.ok === false && (!r.error || r.error === "not_found" || r.error === "inactive")) {
         store.clear(); setPro(false);
         status("Your Pro licence is no longer active (for example after a refund), so Pro is locked on this browser. The free backups still work.", "err");
       }
