@@ -3,7 +3,7 @@
 // bound as DB (table hits, kept 180 days) and to the Analytics Engine dataset bound as HITS.
 const TYPES = new Set(["land", "ask", "askq"]);
 // Funnel steps from Found.step(): stored with t = "s:<step>" and the short detail word in q.
-const STEPS = new Set(["s:demo", "s:signin", "s:start", "s:scan", "s:result", "s:backup", "s:save", "s:move", "s:moved", "s:wall", "s:buy", "s:paid"]);
+const STEPS = new Set(["s:demo", "s:signin", "s:start", "s:scan", "s:result", "s:backup", "s:save", "s:move", "s:moved", "s:wall", "s:buy", "s:paid", "s:lic"]);   // s:lic: a saved licence failed the on-load check (inst-false = kept, the key itself is fine; locked)
 const ANSWERS = new Set(["ChatGPT", "Google", "Another AI", "Reddit", "Tumblr", "A friend", "Other", "dismissed", ""]);
 const KEEP_DAYS = 180;
 

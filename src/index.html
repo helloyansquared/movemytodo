@@ -720,14 +720,26 @@ setPro(PRO);
 // A key stored in an earlier visit is checked again: refunded or disabled keys stop working, and an
 // offline user keeps the unlock instead of losing it. The tool itself never sends task data anywhere.
 const savedLic = store.get();
+const validate = instance => fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify({ action: "validate", license_key: savedLic.key, instance_id: instance || "" }) }).then(x => x.json());
+// The licence check can answer before the deferred /found.js has loaded, so its count waits for the page load then.
+const stepLater = (n, d) => window.Found || document.readyState === "complete" ? step(n, d) : addEventListener("load", () => step(n, d), { once: true });
 if (!NO_SHOP && savedLic && savedLic.key) {
   (async () => {
     try {
-      const r = await (await fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ action: "validate", license_key: savedLic.key, instance_id: savedLic.id }) })).json();
+      let r = await validate(savedLic.id);
+      // This browser's activation was not confirmed (not valid, or not found). Ask about the key itself before
+      // locking, so only a refunded, disabled or unknown key locks Pro, and count each case as s:lic. (Added after
+      // our first buyer hit the free limit after paying, 2026-12-03; what caused that was not established.)
+      if (r.ok === false && (!r.error || r.error === "not_found") && savedLic.id) {
+        const k = await validate("");
+        if (k.ok === true) { stepLater("lic", "inst-" + (r.error ? "404" : "false")); return; }
+        r = k;
+      }
       // Only a definitive answer locks Pro. "unreachable" / "failed" / "rate_limited" mean the check did not
       // happen, and the cached unlock stays until the next successful check.
       if (r.ok === false && (!r.error || r.error === "not_found" || r.error === "inactive")) {
+        stepLater("lic", "locked-" + (r.error === "not_found" ? "404" : (r.error || "false")).replace(/_/g, ""));
         store.clear(); setPro(false);
         status("Your Pro licence is no longer active (for example after a refund), so Pro is locked on this browser. The free backups still work.", "err");
       }
