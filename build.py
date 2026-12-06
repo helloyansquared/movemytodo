@@ -19,6 +19,7 @@ tx = lambda s: H.escape(s, quote=False)
 U = lambda slug='': site + (slug + '/' if slug else '')
 human = lambda d: (lambda x: f"{x:%B} {x.day}, {x:%Y}")(datetime.date.fromisoformat(d))  # no %-d: it fails on Windows
 upd_human = human(C.LAST_UPDATED)
+home_upd_human = human(C.HOME_UPDATED)
 ver = hashlib.sha1((pub / 'core.js').read_bytes()).hexdigest()[:8]
 
 FONT_FACES = ''.join(f'@font-face{{font-family:"{fam}";src:url(/fonts/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}\n'
@@ -64,7 +65,7 @@ app = {"@type": "WebApplication", "@id": U() + "#app", "name": "MoveMyTodo", "ur
        "description": "Browser-based tool that reads Microsoft To Do (read-only) and exports it as CSV, Markdown or JSON, or moves lists, steps, notes and due dates to Google Tasks, Apple Reminders, Things 3 or Todoist.",
        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, iOS, Android, ChromeOS, Linux",
        "browserRequirements": "Requires JavaScript. Current Chrome, Edge, Firefox or Safari.", "image": U() + "og.png", "inLanguage": "en-US",
-       "datePublished": C.PUBLISHED, "dateModified": C.LAST_UPDATED, "publisher": {"@id": U() + "#org"}, "isAccessibleForFree": True,
+       "datePublished": C.PUBLISHED, "dateModified": C.HOME_UPDATED, "publisher": {"@id": U() + "#org"}, "isAccessibleForFree": True,
        "featureList": ["Read-only Microsoft sign-in", "Free backup as CSV, Markdown, JSON and printable page", "Move to Google Tasks with steps as subtasks",
                        "Apple Reminders import for Mac", "Things 3 import", "Todoist CSV files"],
        "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD",
@@ -76,7 +77,7 @@ home_ld = ld([{"@context": "https://schema.org", **ORG}, {"@context": "https://s
               {"@context": "https://schema.org", **app}, faq_ld(C.HOME_FAQ)])
 for k, v in {'<!--SEO-HEAD-->': head, '<!--LDJSON-->': home_ld, '<!--HOME-FAQ-->': faq_html(C.HOME_FAQ), '<!--FACTS-->': C.facts_table(),
              '<!--DEFINITION-->': tx(C.DEFINITION), '<!--COMPARE-->': C.compare_table(), '<!--GUIDES-->': GUIDES,
-             '<!--FOOTLINKS-->': FOOTLINKS, '<!--UPDATED-->': upd_human, '<!--PUBLISHED-->': human(C.PUBLISHED), '{EMAIL}': C.EMAIL,
+             '<!--FOOTLINKS-->': FOOTLINKS, '<!--UPDATED-->': home_upd_human, '<!--PUBLISHED-->': human(C.PUBLISHED), '{EMAIL}': C.EMAIL,
              '__PRICE__': C.PRICE, '__FREE_N__': str(C.FREE_N)}.items():   # same values as the JSON-LD offers above, so crawlers without JS see them
     assert k in s, k
     s = s.replace(k, v)
@@ -157,7 +158,7 @@ for p in C.PAGES:
             + '<aside class="related"><b>Related guides</b><ul>' + ''.join(f'<li><a href="/{s2}/">{tx(PAGES[s2]["h1"])}</a></li>' for s2 in p['links'])
             + '<li><a href="/">MoveMyTodo: move Microsoft To Do to Google Tasks or Apple Reminders</a></li></ul></aside>')
     article = {"@context": "https://schema.org", "@type": "TechArticle", "headline": p['h1'], "description": p['description'], "url": url,
-               "inLanguage": "en-US", "datePublished": C.PUBLISHED, "dateModified": pu, "image": U() + "og.png",
+               "inLanguage": "en-US", "datePublished": p.get('published', C.PUBLISHED), "dateModified": pu, "image": U() + "og.png",
                "author": PERSON, "publisher": ORG, "mainEntityOfPage": url}
     out = pub / p['slug']; out.mkdir(exist_ok=True)
     (out / 'index.html').write_text(shell(p['title'], p['description'], url, p['h1'], p['crumb'], body, [crumbs_ld(p['crumb'], url), article, faq_ld(p['faq'])], updated=pu))
@@ -239,7 +240,8 @@ BOTS = ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "ChatGPT-Use
         "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckAssistBot", "meta-externalagent", "MistralAI-User"]
 (pub / 'robots.txt').write_text("# Search engines and AI answer engines are welcome to read and cite every page.\n"
     + "".join(f"User-agent: {b}\n" for b in BOTS) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n" + f"Sitemap: {site}sitemap.xml\n")
-LASTMOD = {U(p['slug']): p.get('updated', C.LAST_UPDATED) for p in C.PAGES} | {U('privacy'): C.PRIVACY_UPDATED}
+LASTMOD = {U(p['slug']): p.get('updated', C.LAST_UPDATED) for p in C.PAGES} | {
+    U(): C.HOME_UPDATED, U('privacy'): C.PRIVACY_UPDATED, U('about'): C.LAST_UPDATED, U('terms'): C.LAST_UPDATED}
 urls = [U()] + [U(p['slug']) for p in C.PAGES] + [U('about'), U('privacy'), U('terms')]
 (pub / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{LASTMOD.get(u, C.LAST_UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')

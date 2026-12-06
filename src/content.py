@@ -2,7 +2,8 @@
 # Facts about the Microsoft To Do retirement checked against Microsoft's transition notice as reported on
 # 18–25 November 2026 (Planner blog post of 18 Nov; coverage by 9to5Mac, MakeUseOf, Office Watch, LazyAdmin).
 PUBLISHED = "2026-11-26"
-LAST_UPDATED = "2026-11-26"   # home, about, terms; a guide with its own "updated" uses that
+LAST_UPDATED = "2026-11-26"   # about, terms; a guide with its own "updated" uses that
+HOME_UPDATED = "2026-12-06"   # home changed when the two New Year guides were added to the guide list
 PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
 CHECKED = "26 November 2026"
 EMAIL = "hello@yansquared.com"
@@ -390,6 +391,113 @@ PAGES = [
 </ul>
 <h2>If the importer doesn't fit</h2>
 <p>If your organisation blocks the Todoist app on your work account, or you'd rather not connect Todoist to your Microsoft account, <a href="/#app">MoveMyTodo</a> makes a Todoist CSV file for each list, free. In Todoist, open a project, choose <b>Import from CSV</b> from the project menu, and pick the file.</p>
+"""
+  },
+  {
+    "slug": "new-year",
+    "crumb": "New year, new to-do app",
+    "title": "New Year, New To-Do App: Start 2027 Without Losing Your Lists",
+    "description": "Microsoft To Do retires June 30, 2027. A January reset for your lists: back up first, choose the app you'll keep, and move lists, steps and due dates without retyping.",
+    "h1": "New year, new to-do app: start 2027 without losing your lists",
+    "answer": "January is the calm month to leave Microsoft To Do: the shutdown is still six months away, you are already setting up 2027, and you can test a new app before a deadline forces you. Back up first (free CSV, Markdown or JSON), pick the app that fits your devices, then move one list and check it before moving the rest.",
+    "faq": ["when", "migrate", "best", "export", "after"],
+    "links": ["microsoft-to-do-alternatives", "microsoft-to-do-shutting-down", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-apple-reminders", "microsoft-to-do-to-things-3", "microsoft-to-do-to-todoist", "january-2027"],
+    "published": "2026-12-06",
+    "updated": "2026-12-06",
+    "body": """
+<h2>Why January is the right month to switch</h2>
+<ul>
+<li><b>Six months of buffer.</b> Microsoft To Do stops working on June 30, 2027. Moving in January leaves time to compare apps, test one list and fix anything that did not arrive, without a deadline hanging over it.</li>
+<li><b>You are already setting up 2027.</b> New calendars, goals and routines are being decided now. Put them in the app you will still have in July instead of adding them to one that is going away.</li>
+<li><b>You can run both for a while.</b> To Do keeps working until June 30, 2027, so you can move a list, use it in the new app for a week, and go back if it does not fit.</li>
+<li><b>Waiting is riskier than it looks.</b> Microsoft's own export was not available when we last checked (26 November 2026), and Microsoft has not said how long the To Do API or export will keep working after the apps retire. A free backup now takes a minute and removes that risk.</li>
+</ul>
+<h2>The 20-minute New Year reset</h2>
+<ol>
+<li><b>Back up first (2 minutes).</b> Sign in to <a href="/#app">MoveMyTodo</a> with read-only Microsoft access and download a CSV, Markdown, JSON or printable copy of every list. This is your fallback, whichever app you choose.</li>
+<li><b>Prune before you move (5 minutes).</b> Open the CSV and filter to open tasks. Most lists carry years of one-off items. Keep what is still live; completed tasks stay in the backup and do not need to be recreated.</li>
+<li><b>Choose by device, sharing and price (5 minutes).</b> The table below is the short version; the <a href="/microsoft-to-do-alternatives/">full alternatives guide</a> compares how each app receives your lists.</li>
+<li><b>Move one list and check it (5 minutes).</b> Start with a small list. Use MoveMyTodo for Google Tasks, Apple Reminders or Things 3, or the app's own importer for Todoist or TickTick. Count the tasks and open a few with steps and due dates.</li>
+<li><b>Move the rest, then run both for a week (3 minutes plus waiting).</b> When the test list looks right, move the rest. Keep To Do installed until you have used the new app for a week and nothing is missing.</li>
+</ol>
+<h2>Which app fits your 2027?</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">App</th><th scope="col">Best if you</th><th scope="col">How your To Do lists get there</th></tr></thead><tbody>
+<tr><th scope="row">Google Tasks</th><td>Use Gmail, Google Calendar or Android and want a free, simple app.</td><td>No importer; <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> creates a list for each To Do list, with steps as subtasks.</td></tr>
+<tr><th scope="row">Apple Reminders</th><td>Use iPhone, iPad and Mac and want a free app built in.</td><td>No importer; <a href="/microsoft-to-do-to-apple-reminders/">MoveMyTodo</a> makes a Mac import file. On iPhone there is also a free route through an Outlook account.</td></tr>
+<tr><th scope="row">Things 3</th><td>Are on Apple devices and want a carefully designed paid app.</td><td>No importer; <a href="/microsoft-to-do-to-things-3/">MoveMyTodo</a> turns each list into a project, steps into checklist items and due dates into deadlines.</td></tr>
+<tr><th scope="row">Todoist</th><td>Want natural-language dates, filters and apps everywhere.</td><td>Todoist's own free importer works on every plan; see the <a href="/microsoft-to-do-to-todoist/">step-by-step guide</a>.</td></tr>
+<tr><th scope="row">Microsoft Planner</th><td>Have a work or school account and your organisation uses Planner.</td><td>Existing To Do tasks are <b>not</b> copied in; they stay visible in Planner until June 30, 2027. Personal accounts cannot use Planner.</td></tr>
+</tbody></table></div>
+<p>Checked 26 November 2026. Import options change; check the app's own help before you rely on one.</p>
+<h2>What not to do in January</h2>
+<ul>
+<li>Do not delete To Do after one successful move. Keep it until you have used the new app for a week or two.</li>
+<li>Do not move shared lists and assume they stay shared. Sharing does not transfer; re-share in the new app.</li>
+<li>Do not wait for a perfect app. The best app is the one you will actually use; you can change again later, and the backup stays yours.</li>
+</ul>
+"""
+  },
+  {
+    "slug": "january-2027",
+    "crumb": "January 2027 switch plan",
+    "title": "January 2027: A Four-Week Plan to Move Off Microsoft To Do",
+    "description": "A week-by-week January plan to back up, prune and move your Microsoft To Do lists before the June 30, 2027 shutdown, with what to check after each step.",
+    "h1": "January 2027: a four-week plan to move off Microsoft To Do",
+    "answer": "You do not need to move everything on day one. Give it four short January sessions: back up and audit in week 1, choose and test one list in week 2, move the rest in week 3, and verify in week 4. That leaves months of buffer before Microsoft To Do stops working on June 30, 2027.",
+    "faq": ["when", "migrate", "export", "repeat", "deleted", "after"],
+    "links": ["new-year", "microsoft-to-do-alternatives", "microsoft-to-do-shutting-down", "export-microsoft-to-do", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-things-3"],
+    "published": "2026-12-06",
+    "updated": "2026-12-06",
+    "body": """
+<h2>The four-week plan at a glance</h2>
+<ol>
+<li><b>Week 1 — back up and audit (20–30 minutes).</b> You have a CSV or JSON copy and a shortlist of tasks that are still live.</li>
+<li><b>Week 2 — choose one destination and test one list (20 minutes).</b> The test list has the right tasks, steps and due dates.</li>
+<li><b>Week 3 — move the rest (20–40 minutes).</b> Every list you still use is in the new app.</li>
+<li><b>Week 4 — verify and update your routines (20 minutes).</b> You have used the new app for a week and nothing important is missing.</li>
+</ol>
+<h2>Week 1: back up and audit</h2>
+<ol>
+<li>Sign in to <a href="/#app">MoveMyTodo</a> with read-only Microsoft access. Download the CSV (best for filtering), plus JSON or Markdown if you want a more complete copy.</li>
+<li>Open the CSV in Excel or Google Sheets and filter out completed tasks. Mark each list as <b>keep</b>, <b>merge</b> or <b>archive</b>. Most people carry over far fewer tasks than they have.</li>
+<li>Write down the lists you share with other people, and any tasks with file attachments. Neither moves as-is: shared lists need re-sharing in the new app, and attachments have to be saved separately.</li>
+<li>Do not delete anything from To Do yet. This week is only about knowing what you have.</li>
+</ol>
+<h2>Week 2: choose one destination and test one list</h2>
+<ol>
+<li>Pick the app that fits your devices and how you share lists. The <a href="/microsoft-to-do-alternatives/">alternatives guide</a> compares Google Tasks, Apple Reminders, Things 3, Todoist, TickTick and Planner by how your lists get there.</li>
+<li>Move one small list first. For Google Tasks, Apple Reminders or Things 3, use MoveMyTodo; for Todoist or TickTick, use the app's own importer.</li>
+<li>Open the new list and check the task count, two or three tasks with steps, the due dates, notes and completed items. If something is wrong, stop and fix it on the test list before moving anything else.</li>
+<li>Keep using the test list for a few days. If the app does not fit, choose another; the free backup means you are not starting over.</li>
+</ol>
+<h2>Week 3: move the rest</h2>
+<ol>
+<li>Move the lists marked <b>keep</b>, and merge the small lists first if you are using Todoist's free plan (5 active personal projects).</li>
+<li>Move in batches and check the counts after each batch. A big account can take a few minutes; do not close the tab while it is writing.</li>
+<li>Keep To Do installed and unchanged. You are copying, not deleting; if a list does not arrive, the original is still there.</li>
+</ol>
+<h2>Week 4: verify and update your routines</h2>
+<ol>
+<li>Compare the new app with your shortlist: every live list present, open tasks counted, steps and due dates in the right places.</li>
+<li>Check the cases that need manual work: repeating tasks (the repeat rule is written into the task notes, so set it again), shared lists (re-share), attachments (save them from To Do) and completed tasks you still want to find.</li>
+<li>Update the routines around the app: phone home screen, calendar widgets, shortcuts, and any automation that pointed at To Do.</li>
+<li>Keep the backup file somewhere you will find it. Keep To Do until you have used the new app for a week or two; there is no reason to rush the last step before June 30, 2027.</li>
+</ol>
+<h2>What to check after the move</h2>
+<table class="facts"><caption>Quick verification list</caption>
+<tr><th>Lists</th><td>Every list you still use exists, with the same name or a clear “(from To Do)” suffix.</td></tr>
+<tr><th>Tasks</th><td>Open task counts match the CSV shortlist; completed tasks are either moved or still in the backup.</td></tr>
+<tr><th>Steps</th><td>A few tasks with steps show subtasks or checklist items, ticked where they were done.</td></tr>
+<tr><th>Dates and reminders</th><td>Due dates are on the right day. Reminder times may be written into notes if the new app cannot take them through an import.</td></tr>
+<tr><th>Notes and links</th><td>Open a task with a long note or a link and confirm it arrived.</td></tr>
+<tr><th>Repeating tasks</th><td>The rule text is in the notes; recreate the repeat in the new app.</td></tr>
+<tr><th>Shared lists</th><td>Re-share with the same people and check their access.</td></tr>
+<tr><th>Attachments</th><td>Files are not moved by any import; save them from To Do before June 30, 2027.</td></tr>
+</table>
+<h2>If you use a work or school account</h2>
+<p>Microsoft points work and school accounts to Planner, but existing To Do tasks are not migrated into it: they stay visible in Planner until June 30, 2027, then disappear. Back up first, then recreate the tasks you still need in Planner or move personal lists to a personal app. Some organisations block third-party sign-in; if you see an admin-approval message, ask your IT team, or use the free backup another way.</p>
+<h2>If you fall behind</h2>
+<p>Do the backup now even if you do not move anything else. Then move one list a week instead of four sessions. The deadline is June 30, 2027, not January; the January plan is only there to make the last week boring.</p>
 """
   },
 ]
