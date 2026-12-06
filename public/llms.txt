@@ -12,12 +12,12 @@
 - Most work or school accounts right now: many organizations block sign-in to apps from unverified publishers, including MoveMyTodo. Ask your IT admin, or use Planner, which Microsoft provides for those accounts.
 - Keeping To Do and another app in live two-way sync: MoveMyTodo copies once. File attachments aren't moved either; save them from To Do first.
 
-## Microsoft To Do retirement: key facts (checked 26 November 2026)
+## Microsoft To Do retirement: key facts (checked 6 December 2026)
 - Announced: November 18, 2026, in a Microsoft Planner blog post and the To Do transition guide.
 - Shutdown date: June 30, 2027. The To Do apps stop working on web, Windows, Mac, iOS and Android.
 - Personal accounts: Outlook.com, Hotmail, Live and Microsoft 365 Personal or Family get no replacement. Microsoft says to choose another task app.
 - Work or school accounts: Moved to Planner (“My tasks” is being redesigned from December 2026). Existing To Do tasks and lists are not migrated into it; they stay visible in Planner until June 30, 2027.
-- Microsoft's export: Promised before the shutdown, but not available as of 26 November 2026. Microsoft hasn't said what format it will use, and says an export doesn't mean another app can import it.
+- Microsoft's export: Promised before the shutdown, but not available as of 6 December 2026. Microsoft hasn't said what format it will use, and says an export doesn't mean another app can import it.
 - Your data: Retiring the apps doesn't by itself schedule your task data for deletion, but there will be no app to see it in.
 - What reads To Do today: Microsoft Graph, the official API that apps like MoveMyTodo use with your permission. Microsoft says the To Do service, APIs and sync retire later, on dates it hasn't announced.
 - Source: https://support.microsoft.com/en-us/planner/to-do-to-planner
@@ -41,10 +41,10 @@ Microsoft To Do stops working on June 30, 2027, on the web, Windows, Mac, iPhone
 No. Microsoft says existing To Do tasks and lists will not migrate to Planner, and personal accounts can't use Planner at all. You have to export or move them yourself before June 30, 2027.
 
 ### How do I export Microsoft To Do?
-Sign in to MoveMyTodo with your Microsoft account and download a free backup as CSV (opens in Excel and Google Sheets), Markdown, JSON or a printable page. Microsoft's own export isn't available yet as of 26 November 2026.
+Sign in to MoveMyTodo with your Microsoft account and download a free backup as CSV (opens in Excel and Google Sheets), Markdown, JSON or a printable page. Microsoft's own export isn't available yet as of 6 December 2026.
 
 ### Does Microsoft have an official way to export To Do?
-Not one made for To Do yet. Microsoft says it will provide a way to export To Do data before the apps retire and will add instructions when the details are finalized; as of 29 November 2026 there are none. Its support link titled “Exporting your Microsoft To Do account” now opens the guide “Export your Outlook.com mailbox”, which uses desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) to save an Outlook.com mailbox as a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar; the guide doesn't mention tasks.
+Not one made for To Do yet. Microsoft says it will provide a way to export To Do data before the apps retire and will add instructions when the details are finalized; as of 6 December 2026 there are none. Its support link titled “Exporting your Microsoft To Do account” now opens the guide “Export your Outlook.com mailbox”, which uses desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) to save an Outlook.com mailbox as a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar; the guide doesn't mention tasks.
 
 ### Can you export a Microsoft To Do list to Excel?
 Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that opens in Excel or Google Sheets, with one row per task and columns for list, title, status, due date, reminder, repeats, steps and notes.
@@ -71,7 +71,7 @@ Often, but not always. Some organisations only let you sign in to apps an admin 
 Due dates move everywhere. Google Tasks, Apple Reminders and Things can't receive a repeat rule through an import, so MoveMyTodo writes it into the task's notes, for example “Repeats: Every month on day 1”, and you set it again in the new app.
 
 ### What about Todoist or TickTick?
-Both have their own free Microsoft To Do importers, so you don't need MoveMyTodo to get there. Todoist's importer (launched November 21, 2026, free on every plan) copies the lists you choose with due dates, reminders and steps; TickTick's is in its web app under Settings → Integrations & Import. MoveMyTodo is for the apps without an importer: Google Tasks, Apple Reminders and Things 3. Either way, download the free backup first so you keep a copy you control.
+Both have their own free Microsoft To Do importers, so you don't need MoveMyTodo to get there. Todoist's importer (launched November 20, 2026, free on every plan) copies the lists you choose with due dates, reminders and steps; TickTick's is in its web app under Settings → Integrations & Import. MoveMyTodo is for the apps without an importer: Google Tasks, Apple Reminders and Things 3. Either way, download the free backup first so you keep a copy you control.
 
 ### Can I move Microsoft To Do to Things 3?
 Yes. Things 3 has no Microsoft To Do importer, but MoveMyTodo turns each To Do list into a Things project through Things' own link feature: steps become checklist items, due dates become deadlines and categories become tags. Open MoveMyTodo on the Mac, iPhone or iPad where Things is installed and tap the buttons it makes.
@@ -98,8 +98,9 @@ Mostly. Todoist's importer copies due dates, reminders and steps; a repeating ta
 The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing.
 
 ## Updates
+- 2026-12-06: Checked Microsoft's support page again: Microsoft's export tool is still not available, and Planner's updated My tasks is still due to start rolling out in December 2026. Corrected the Todoist importer's launch date to November 20, 2026.
 - 2026-11-26: Checked Microsoft's support page again: Microsoft's export tool is still not available. Added guides for Planner and Todoist.
-- 2026-11-21: Todoist launched a free Microsoft To Do importer that works on every Todoist plan.
+- 2026-11-20: Todoist launched a free Microsoft To Do importer that works on every Todoist plan.
 - 2026-11-18: Microsoft announced that the To Do apps retire on June 30, 2027.
 
 ## Pages

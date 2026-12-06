@@ -1,11 +1,17 @@
 # All MoveMyTodo page copy. FAQ text feeds both the visible FAQ and the FAQPage JSON-LD.
 # Facts about the Microsoft To Do retirement checked against Microsoft's transition notice as reported on
 # 18–25 November 2026 (Planner blog post of 18 Nov; coverage by 9to5Mac, MakeUseOf, Office Watch, LazyAdmin).
+# Re-checked on 6 December 2026 against Microsoft's support page, the Planner blog, the Microsoft 365 roadmap, and
+# Todoist's, TickTick's, Cultured Code's, Superlist's and Apple's own pages; snapshots are kept outside the repo
+# (站点/MoveMyTodo/事实复查-2026-12-06/).
 PUBLISHED = "2026-11-26"
 LAST_UPDATED = "2026-11-26"   # about, terms; a guide with its own "updated" uses that
-HOME_UPDATED = "2026-12-06"   # home changed when the two New Year guides were added to the guide list
+HOME_UPDATED = "2026-12-06"   # home changed when the two New Year guides were added; same day: re-checked facts (Todoist date)
 PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
-CHECKED = "26 November 2026"
+CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export status, Planner table, Todoist importer table
+# What each destination app can take through an import (compare table note, alternatives table): not re-checked on
+# 6 December 2026 (Google Tasks having no import is a claim of absence), so it keeps its own date.
+APPS_CHECKED = "26 November 2026"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/movemytodo"
 PRICE = "6.99"
@@ -20,8 +26,9 @@ MS_SOURCE = "https://support.microsoft.com/en-us/planner/to-do-to-planner"
 TODOIST_IMPORTER = "https://www.todoist.com/importer/microsoft-todo"
 # Dated log of what changed in Microsoft's guidance or on this site (newest first). Shown on the shutdown page.
 CHANGELOG = [
+    ("2026-12-06", "Checked Microsoft's support page again: Microsoft's export tool is still not available, and Planner's updated My tasks is still due to start rolling out in December 2026. Corrected the Todoist importer's launch date to November 20, 2026."),
     ("2026-11-26", "Checked Microsoft's support page again: Microsoft's export tool is still not available. Added guides for Planner and Todoist."),
-    ("2026-11-21", "Todoist launched a free Microsoft To Do importer that works on every Todoist plan."),
+    ("2026-11-20", "Todoist launched a free Microsoft To Do importer that works on every Todoist plan."),
     ("2026-11-18", "Microsoft announced that the To Do apps retire on June 30, 2027."),
 ]
 
@@ -65,7 +72,7 @@ def compare_table():
         return f"<td>{v}</td>"
     head = "".join(f'<th scope="col">{h}</th>' for h in COMPARE_HEAD)
     body = "".join(f'<tr><th scope="row">{r[0]}</th>{"".join(cell(v) for v in r[1:])}</tr>' for r in COMPARE_ROWS)
-    return f'<div style="overflow-x:auto"><table class="cmp"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><p style="font-size:14.5px;color:#5b6478">Google Tasks, Apple Reminders and Things can’t take a repeat rule through an import, so MoveMyTodo writes it into the task’s notes (for example “Repeats: Every 2 weeks on Mon”) and you set it again in two taps. Checked {CHECKED}.</p>'
+    return f'<div style="overflow-x:auto"><table class="cmp"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><p style="font-size:14.5px;color:#5b6478">Google Tasks, Apple Reminders and Things can’t take a repeat rule through an import, so MoveMyTodo writes it into the task’s notes (for example “Repeats: Every 2 weeks on Mon”) and you set it again in two taps. Checked {APPS_CHECKED}.</p>'
 
 QA = {
     "when": ("When is Microsoft To Do shutting down?",
@@ -75,7 +82,7 @@ QA = {
     "export": ("How do I export Microsoft To Do?",
                f"Sign in to MoveMyTodo with your Microsoft account and download a free backup as CSV (opens in Excel and Google Sheets), Markdown, JSON or a printable page. Microsoft's own export isn't available yet as of {CHECKED}."),
     "official": ("Does Microsoft have an official way to export To Do?",
-                 "Not one made for To Do yet. Microsoft says it will provide a way to export To Do data before the apps retire and will add instructions when the details are finalized; as of 29 November 2026 there are none. Its support link titled “Exporting your Microsoft To Do account” now opens the guide “Export your Outlook.com mailbox”, which uses desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) to save an Outlook.com mailbox as a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar; the guide doesn't mention tasks."),
+                 f"Not one made for To Do yet. Microsoft says it will provide a way to export To Do data before the apps retire and will add instructions when the details are finalized; as of {CHECKED} there are none. Its support link titled “Exporting your Microsoft To Do account” now opens the guide “Export your Outlook.com mailbox”, which uses desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) to save an Outlook.com mailbox as a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar; the guide doesn't mention tasks."),
     "excel": ("Can you export a Microsoft To Do list to Excel?",
               "Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that opens in Excel or Google Sheets, with one row per task and columns for list, title, status, due date, reminder, repeats, steps and notes."),
     "account": ("Can I move Microsoft To Do lists to another Microsoft account?",
@@ -94,7 +101,7 @@ QA = {
     "repeat": ("What happens to repeating tasks and reminders?",
                "Due dates move everywhere. Google Tasks, Apple Reminders and Things can't receive a repeat rule through an import, so MoveMyTodo writes it into the task's notes, for example “Repeats: Every month on day 1”, and you set it again in the new app."),
     "todoist": ("What about Todoist or TickTick?",
-                "Both have their own free Microsoft To Do importers, so you don't need MoveMyTodo to get there. Todoist's importer (launched November 21, 2026, free on every plan) copies the lists you choose with due dates, reminders and steps; TickTick's is in its web app under Settings → Integrations & Import. MoveMyTodo is for the apps without an importer: Google Tasks, Apple Reminders and Things 3. Either way, download the free backup first so you keep a copy you control."),
+                "Both have their own free Microsoft To Do importers, so you don't need MoveMyTodo to get there. Todoist's importer (launched November 20, 2026, free on every plan) copies the lists you choose with due dates, reminders and steps; TickTick's is in its web app under Settings → Integrations & Import. MoveMyTodo is for the apps without an importer: Google Tasks, Apple Reminders and Things 3. Either way, download the free backup first so you keep a copy you control."),
     "things": ("Can I move Microsoft To Do to Things 3?",
                "Yes. Things 3 has no Microsoft To Do importer, but MoveMyTodo turns each To Do list into a Things project through Things' own link feature: steps become checklist items, due dates become deadlines and categories become tags. Open MoveMyTodo on the Mac, iPhone or iPad where Things is installed and tap the buttons it makes."),
     "best": ("What's the best Microsoft To Do alternative?",
@@ -149,6 +156,7 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-apple-reminders",
+    "updated": "2026-12-06",
     "crumb": "To Do → Apple Reminders",
     "title": "Move Microsoft To Do to Apple Reminders (Mac & iPhone)",
     "description": "Move Microsoft To Do lists into Apple Reminders with notes, due dates and reminder times. A one-command Mac import, plus a free method for iPhone.",
@@ -178,7 +186,7 @@ PAGES = [
 <h2 id="iphone">On an iPhone or iPad, without a Mac</h2>
 <p>There's a free route that uses Apple's own Exchange support, while To Do still works:</p>
 <ol>
-<li>On the iPhone, open <b>Settings → Apps → Reminders → Reminders Accounts → Add Account</b> (on older iOS: Settings → Mail → Accounts → Add Account) and choose <b>Outlook.com</b>. Sign in with your To Do account and turn on <b>Reminders</b>.</li>
+<li>On the iPhone, open <b>Settings → Apps → Reminders → Reminders Accounts → Add Account</b> (on older iOS: Settings → Reminders → Accounts → Add Account) and choose <b>Outlook.com</b>. Sign in with your To Do account and turn on <b>Reminders</b>.</li>
 <li>Open Reminders. Your To Do lists appear under the Outlook account.</li>
 <li>Open each list, tap <b>⋯ → Select Reminders</b>, select all, tap the folder icon and move them to an <b>iCloud</b> list.</li>
 </ol>
@@ -187,7 +195,7 @@ PAGES = [
   },
   {
     "slug": "export-microsoft-to-do",
-    "updated": "2026-11-29",
+    "updated": "2026-12-06",
     "crumb": "Export To Do",
     "title": "How to Export Microsoft To Do to Excel, CSV or PDF (Free)",
     "description": "Microsoft To Do has no export button and Microsoft's promised export isn't out yet. Download every list, step and due date as CSV, Markdown, JSON or a printable page.",
@@ -226,6 +234,7 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-shutting-down",
+    "updated": "2026-12-06",
     "crumb": "To Do shutdown",
     "title": "Microsoft To Do Shutting Down June 30, 2027: What to Do",
     "description": "Microsoft To Do retires June 30, 2027 and nothing migrates automatically. Key dates, what happens to your tasks, and how to back up and move them.",
@@ -291,6 +300,7 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-alternatives",
+    "updated": "2026-12-06",
     "crumb": "To Do alternatives",
     "title": "Microsoft To Do Alternatives: Where to Go and How Your Tasks Get There",
     "description": "Microsoft To Do retires June 30, 2027. Compare Todoist, TickTick, Superlist, Google Tasks, Apple Reminders, Things 3 and Planner by how your existing lists get there.",
@@ -301,7 +311,7 @@ PAGES = [
     "body": """
 <h2>How your lists get to each app</h2>
 <div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">App</th><th scope="col">How To Do lists get there</th><th scope="col">Good fit if you</th></tr></thead><tbody>
-<tr><th scope="row">Todoist</th><td>Its own free importer (since November 21, 2026): pick lists, and due dates, reminders and steps come along. <a href="/microsoft-to-do-to-todoist/">Step by step</a>.</td><td>Want natural-language dates, filters and apps everywhere.</td></tr>
+<tr><th scope="row">Todoist</th><td>Its own free importer (since November 20, 2026): pick lists, and due dates, reminders and steps come along. <a href="/microsoft-to-do-to-todoist/">Step by step</a>.</td><td>Want natural-language dates, filters and apps everywhere.</td></tr>
 <tr><th scope="row">TickTick</th><td>Its own importer in the web app: Settings → Integrations &amp; Import → Microsoft To Do.</td><td>Want a calendar view, habits and a timer in one app.</td></tr>
 <tr><th scope="row">Superlist</th><td>A live two-way sync with To Do for the lists you choose (titles, completion and due dates).</td><td>Liked Wunderlist; it's made by Wunderlist's original team.</td></tr>
 <tr><th scope="row">Google Tasks</th><td>No importer. <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> writes your lists through Google's Tasks API.</td><td>Live in Gmail, Google Calendar or Android and want it free and simple.</td></tr>
@@ -310,7 +320,7 @@ PAGES = [
 <tr><th scope="row">Microsoft Planner</th><td>Work and school accounts only. Existing To Do tasks are not copied in; they stay visible in Planner until June 30, 2027. <a href="/microsoft-to-do-to-planner/">What moves</a>.</td><td>Have a work account and your organisation uses Planner.</td></tr>
 <tr><th scope="row">Notion, Excel, Obsidian</th><td>Import the free CSV or Markdown <a href="/export-microsoft-to-do/">backup</a>.</td><td>Want tasks inside notes or a spreadsheet.</td></tr>
 </tbody></table></div>
-<p>Checked """ + CHECKED + """. Apps change their import options; check the app's own help pages before you rely on one.</p>
+<p>Checked """ + APPS_CHECKED + """. Apps change their import options; check the app's own help pages before you rely on one.</p>
 <h2>Three questions to decide</h2>
 <ol>
 <li><b>Which devices do you use?</b> Only Apple devices: Reminders or Things. Android or Windows too: Google Tasks, Todoist or TickTick.</li>
@@ -323,6 +333,7 @@ PAGES = [
   },
 {
     "slug": "microsoft-to-do-to-planner",
+    "updated": "2026-12-06",
     "crumb": "To Do → Planner",
     "title": "Microsoft To Do to Planner: What Moves and What Doesn't (2027)",
     "description": "Microsoft points work and school To Do users to Planner, but existing tasks don't migrate. What Planner shows until June 30, 2027, what's missing, and how to keep your lists.",
@@ -339,7 +350,7 @@ PAGES = [
 <tr><th scope="row">Reminders</th><td>Planner sends due-date notifications, not To Do's per-task reminder times.</td></tr>
 <tr><th scope="row">List groups</th><td>No direct Planner equivalent.</td></tr>
 <tr><th scope="row">File attachments</th><td>Not supported on tasks in the new private Planner plan.</td></tr>
-<tr><th scope="row">Desktop apps and offline</th><td>No native Planner app for Windows or Mac is planned; Planner runs on the web and in Teams, without equivalent offline use.</td></tr>
+<tr><th scope="row">Desktop apps and offline</th><td>Microsoft says native Planner apps for Windows and Mac are not planned as replacements for To Do's desktop apps; the web and Teams versions don't offer equivalent offline use.</td></tr>
 <tr><th scope="row">Access</th><td>Depends on your organisation's subscription, your license and admin settings. If Planner is turned off, your admin has to enable it.</td></tr>
 <tr><th scope="row">Classic Outlook Tasks</th><td>A separate feature; Microsoft says it keeps working and syncing with Exchange.</td></tr>
 </table>
@@ -357,11 +368,12 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-todoist",
+    "updated": "2026-12-06",
     "crumb": "To Do → Todoist",
     "title": "How to Move Microsoft To Do to Todoist (Free Importer, 2026)",
     "description": "Todoist has a free Microsoft To Do importer on every plan. Step by step, what carries over, the 5-project limit on the free plan, and what to do if the importer doesn't fit.",
     "h1": "How to move Microsoft To Do to Todoist",
-    "answer": "Todoist has its own free Microsoft To Do importer, launched November 21, 2026, and it works on every Todoist plan, including the free Beginner plan. You sign in to Microsoft with read-only access, choose lists, and each list becomes a Todoist project with its tasks, due dates, reminders and steps. On the free plan you can have 5 active personal projects.",
+    "answer": "Todoist has its own free Microsoft To Do importer, launched November 20, 2026, and it works on every Todoist plan, including the free Beginner plan. You sign in to Microsoft with read-only access, choose lists, and each list becomes a Todoist project with its tasks, due dates, reminders and steps. On the free plan you can have 5 active personal projects.",
     "faq": ["todoist_free", "todoist_repeat", "todoist", "export"],
     "links": ["microsoft-to-do-alternatives", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
     "body": """
@@ -377,20 +389,20 @@ PAGES = [
 <table class="facts"><caption>Microsoft To Do → Todoist, according to Todoist (checked """ + CHECKED + """)</caption>
 <tr><th scope="row">Lists</th><td>A new Todoist project for each list.</td></tr>
 <tr><th scope="row">Tasks and steps</th><td>Copied as tasks, with steps.</td></tr>
-<tr><th scope="row">Due dates and reminders</th><td>Copied. Reminders over your plan's limits are skipped.</td></tr>
+<tr><th scope="row">Due dates and reminders</th><td>Due dates are copied. Reminders for a future date and time are copied within your plan's limits; past reminders don't come over.</td></tr>
 <tr><th scope="row">Repeating tasks</th><td>Copied with their schedule when Todoist can match it; otherwise as a one-time task.</td></tr>
-<tr><th scope="row">Files</th><td>Copied within your plan's file limits.</td></tr>
+<tr><th scope="row">Files</th><td>Added as comments on the task, within your plan's upload limit. Files on completed tasks don't come over.</td></tr>
 <tr><th scope="row">Shared lists</th><td>Copied, but nobody is invited to Todoist; share the project again.</td></tr>
 <tr><th scope="row">Your To Do lists</th><td>Not changed. Todoist only reads them and disconnects when the import finishes.</td></tr>
 </table>
-<p class="src">Source: <a href="https://www.todoist.com/importer/microsoft-todo">Todoist's Microsoft To Do importer page</a> and Todoist's usage-limits help page. Importing the same list twice creates duplicate tasks.</p>
+<p class="src">Source: <a href="https://www.todoist.com/importer/microsoft-todo">Todoist's Microsoft To Do importer page</a> and Todoist's usage-limits help page. If you select a list you already imported again, Todoist makes a new copy of each task.</p>
 <h2>Free plan limits to plan around</h2>
 <ul>
 <li><b>5 active personal projects</b> on the free Beginner plan (300 on Pro). With more than 5 To Do lists, merge small lists in To Do first, import your 5 most important lists, archive old projects, or upgrade.</li>
 <li><b>300 active tasks per project</b> on every plan. Completed tasks don't count toward it.</li>
 </ul>
 <h2>If the importer doesn't fit</h2>
-<p>If your organisation blocks the Todoist app on your work account, or you'd rather not connect Todoist to your Microsoft account, <a href="/#app">MoveMyTodo</a> makes a Todoist CSV file for each list, free. In Todoist, open a project, choose <b>Import from CSV</b> from the project menu, and pick the file.</p>
+<p>If your organisation blocks the Todoist app on your work account, or you'd rather not connect Todoist to your Microsoft account, <a href="/#app">MoveMyTodo</a> makes a Todoist CSV file for each list, free. In Todoist, open a project, open the project menu (⋯), choose <b>Import &amp; export → Import from CSV</b>, and pick the file.</p>
 """
   },
   {

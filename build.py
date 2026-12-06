@@ -57,7 +57,7 @@ def fill_ids(s):
 # ── Home ──────────────────────────────────────────────────────────────────────
 s = (root / 'src/index.html').read_text()
 s = s.replace('<style>\n', '<style>\n' + FONT_FACES, 1)
-head = (f'{PRELOAD}\n<link rel="canonical" href="{site}">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/logo.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
+head = (f'{PRELOAD}\n<link rel="canonical" href="{site}">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">\n<link rel="apple-touch-icon" href="/logo.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
         f'<meta property="og:url" content="{site}">\n<meta property="og:image" content="{site}og.png">\n'
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">'
         + (f'\n<meta name="msvalidate.01" content="{(root / "src/msvalidate.txt").read_text().strip()}">' if (root / 'src/msvalidate.txt').exists() else ''))
@@ -120,8 +120,9 @@ def shell(title, desc, canon, h1, crumb, body_html, ldnodes, robots=None, update
 <meta name="description" content="{esc(desc)}">
 {f'<meta name="robots" content="{robots}">' if robots else f'<link rel="canonical" href="{canon}">'}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="MoveMyTodo"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{site}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+{'' if robots else f'<meta property="og:url" content="{canon}">'}<meta property="og:image" content="{site}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 {PRELOAD}
 {ld(ldnodes) if ldnodes else ''}
 <style>{PAGE_CSS}</style>
