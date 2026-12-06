@@ -369,7 +369,8 @@ const LKEY = "mmt-license";
 const store = { get() { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) {} }, clear() { try { localStorage.removeItem(LKEY); } catch (e) {} } };
 const NO_SHOP = PRODUCT_ID.startsWith("__");
 let PRO = NO_SHOP || !!store.get();
-const BUY_URL = NO_SHOP ? "" : `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&redirect_url=${encodeURIComponent(SITE + "?unlock=1")}`;
+const BUY_URL = NO_SHOP ? "" : `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&singlePage=true&redirect_url=${encodeURIComponent(SITE + "?unlock=1")}`;
+// singlePage: Dodo one-page checkout, Apple Pay / Google Pay at the top and only country + postcode (the default two-page checkout hides them behind a details form).
 $("buy").href = BUY_URL || "#";
 $("buy").addEventListener("click", () => step("buy"));
 function setPro(v) { PRO = v; $("pay").hidden = v; $("freeBox").hidden = v; $("proBox").hidden = !v; $("gProOnly").hidden = v; $("goGoogle").textContent = GOOGLE_REVIEW && !v ? "Move to Google Tasks with Pro" : "Connect Google Tasks & move"; }
