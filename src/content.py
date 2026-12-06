@@ -2,8 +2,7 @@
 # Facts about the Microsoft To Do retirement checked against Microsoft's transition notice as reported on
 # 18–25 November 2026 (Planner blog post of 18 Nov; coverage by 9to5Mac, MakeUseOf, Office Watch, LazyAdmin).
 # Re-checked on 6 December 2026 against Microsoft's support page, the Planner blog, the Microsoft 365 roadmap, and
-# Todoist's, TickTick's, Cultured Code's, Superlist's and Apple's own pages; snapshots are kept outside the repo
-# (站点/MoveMyTodo/事实复查-2026-12-06/).
+# Todoist's, TickTick's, Cultured Code's, Superlist's and Apple's own pages.
 PUBLISHED = "2026-11-26"
 LAST_UPDATED = "2026-11-26"   # about, terms; a guide with its own "updated" uses that
 HOME_UPDATED = "2026-12-06"   # home changed when the two New Year guides were added; same day: re-checked facts (Todoist date)
@@ -156,7 +155,6 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-apple-reminders",
-    "updated": "2026-12-06",
     "crumb": "To Do → Apple Reminders",
     "title": "Move Microsoft To Do to Apple Reminders (Mac & iPhone)",
     "description": "Move Microsoft To Do lists into Apple Reminders with notes, due dates and reminder times. A one-command Mac import, plus a free method for iPhone.",
@@ -186,7 +184,7 @@ PAGES = [
 <h2 id="iphone">On an iPhone or iPad, without a Mac</h2>
 <p>There's a free route that uses Apple's own Exchange support, while To Do still works:</p>
 <ol>
-<li>On the iPhone, open <b>Settings → Apps → Reminders → Reminders Accounts → Add Account</b> (on older iOS: Settings → Reminders → Accounts → Add Account) and choose <b>Outlook.com</b>. Sign in with your To Do account and turn on <b>Reminders</b>.</li>
+<li>On the iPhone, open <b>Settings → Apps → Reminders → Reminders Accounts → Add Account</b> (on older iOS: Settings → Mail → Accounts → Add Account) and choose <b>Outlook.com</b>. Sign in with your To Do account and turn on <b>Reminders</b>.</li>
 <li>Open Reminders. Your To Do lists appear under the Outlook account.</li>
 <li>Open each list, tap <b>⋯ → Select Reminders</b>, select all, tap the folder icon and move them to an <b>iCloud</b> list.</li>
 </ol>
@@ -504,7 +502,7 @@ PAGES = [
 <tr><th>Notes and links</th><td>Open a task with a long note or a link and confirm it arrived.</td></tr>
 <tr><th>Repeating tasks</th><td>The rule text is in the notes; recreate the repeat in the new app.</td></tr>
 <tr><th>Shared lists</th><td>Re-share with the same people and check their access.</td></tr>
-<tr><th>Attachments</th><td>Files are not moved by any import; save them from To Do before June 30, 2027.</td></tr>
+<tr><th>Attachments</th><td>MoveMyTodo doesn't move files, and Todoist's importer adds them only as task comments, within your plan's limits. Save the files you need from To Do before June 30, 2027.</td></tr>
 </table>
 <h2>If you use a work or school account</h2>
 <p>Microsoft points work and school accounts to Planner, but existing To Do tasks are not migrated into it: they stay visible in Planner until June 30, 2027, then disappear. Back up first, then recreate the tasks you still need in Planner or move personal lists to a personal app. Some organisations block third-party sign-in; if you see an admin-approval message, ask your IT team, or use the free backup another way.</p>
