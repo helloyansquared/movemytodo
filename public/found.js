@@ -26,10 +26,24 @@
     var h = ""; try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
     if (!h) return "direct";
     if (h === SITE || h.endsWith("." + SITE)) return null; // moving between our own pages
+    if (/(^|\.)dodopayments\.com$/.test(h)) return null;   // back from our own checkout, not a new visit
     for (var j = 0; j < AI.length; j++) if (AI[j][1].test(h)) return AI[j][0];
     return h.slice(0, 60);
   }
+  // Checkout opens in a new tab, so the return to ?unlock=1 starts a fresh tab session. The source of the
+  // visit that bought rides along as ?from=<label> (a source label like "google", never a URL or an ID); the
+  // return is never counted as a new landing. (On the home page its inline script reads this before it
+  // clears the address bar and does the same; this covers any page that still has the parameters.)
+  function checkoutReturn() {
+    var q = new URLSearchParams(location.search);
+    if (!q.has("unlock") && !q.has("license_key")) return false;
+    var f = String(q.get("from") || "").toLowerCase();
+    if (/^[a-z0-9:._-]{1,60}$/.test(f) && !ss("found-src")) ss("found-src", f);
+    ss("found-landed", "1");
+    return true;
+  }
   function land() {
+    if (checkoutReturn()) return;
     if (ss("found-landed")) return;
     var s = source(); if (s === null) return;
     ss("found-landed", "1"); ss("found-src", s);

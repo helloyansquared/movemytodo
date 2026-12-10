@@ -28,7 +28,10 @@ How to test without a Microsoft account or payment:
 2. Scroll to "Move everything with Pro", paste the reviewer license key REVIEW_KEY_HERE into "Already bought? Paste your license key" and click Activate. (Google Tasks is a paid destination, $6.99 one-time; this key unlocks it for review.)
 3. Open the Google Tasks tab, click "Connect Google Tasks & move", sign in and allow access.
 4. Check https://tasks.google.com/ for the new lists.
-The only server request MoveMyTodo makes is the license-key check with our payment provider (Dodo Payments); it contains no Google user data.
+MoveMyTodo's server side is two Cloudflare Pages Functions: /api/license, which checks a license key with our payment provider (Dodo Payments), and /api/hit, which counts anonymous visits and steps through the tool (the referring site's name, the page, a step name with a short fixed detail word, the country, and the optional "how did you find us?" answer; no tasks, account details, IDs or IP addresses are stored). Neither receives any Google user data.
+
+<!-- 2026-12-10: the paragraph above is the corrected local draft, to reuse in any follow-up email to Google's reviewers. The already-submitted form said "The only server request MoveMyTodo makes is the license-key check…", which left out /api/hit; the submitted form was not changed. -->
+
 
 ## Demo video script (English UI, 1–2 minutes, upload to YouTube as Unlisted)
 

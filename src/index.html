@@ -249,13 +249,13 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
       <div class="tabpanel" role="tabpanel" id="t-things" aria-labelledby="tab-things" hidden>
         <h3>To Things 3</h3>
         <p style="margin:0">Open this page on the Mac, iPhone or iPad where Things is installed, then tap each button. Each To Do list becomes a Things project (big lists come in parts of 40).</p>
-        <ul class="keeps"><li>Lists → projects</li><li>Steps → checklist items</li><li>Notes and links</li><li>Due dates → deadlines</li><li>Reminders → “when” with time</li><li>Categories → tags</li></ul>
+        <ul class="keeps"><li>Lists → projects</li><li>Steps → checklist items</li><li>Notes and links</li><li>Due dates → deadlines</li><li>Reminders → “when” with time</li><li>Important and categories → notes, and tags if those tags already exist in Things</li></ul>
         <div class="row"><button class="btn" id="goThings" type="button">Make my Things buttons</button></div>
         <div class="things row" id="thingsLinks"></div>
       </div>
       <div class="tabpanel" role="tabpanel" id="t-google" aria-labelledby="tab-google" hidden>
         <h3>To Google Tasks</h3>
-        <p style="margin:0">Creates a new Google Tasks list for each To Do list and adds your tasks in the same order. Works on Android, iPhone, Gmail and Google Calendar.</p>
+        <p style="margin:0">Creates a new Google Tasks list for each To Do list and adds your open tasks first (oldest first), then completed ones. Microsoft's API doesn't share the order you dragged tasks into in To Do. Works on Android, iPhone, Gmail and Google Calendar.</p>
         <ul class="keeps"><li>Lists</li><li>Steps → subtasks</li><li>Notes and links</li><li>Due dates</li><li>Completed tasks (marked done)</li><li class="no">Repeat rules and reminder times are written into the notes (Google's API can't set them)</li></ul>
         <div class="note gReview" id="gNote">
           <p><b>Before you connect:</b> Google's review of MoveMyTodo isn't finished yet, so Google shows an extra warning screen (<i>“Google hasn't verified this app”</i>) before you can allow access. If you're happy to continue, choose <b>Advanced</b> on that screen.</p>
@@ -276,6 +276,7 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
           <li><b>Obsidian or any notes app</b>: use the free Markdown backup.</li>
         </ul>
         <div class="row"><button class="btn plain" id="goTodoist" type="button">Download Todoist CSV files (free)</button></div>
+        <p style="font-size:15px;color:var(--soft);margin:10px 0 0">Open tasks only. A list with more than 300 tasks and steps is split into several files (“…-part-1”, “…-part-2”); import each part into its own Todoist project, because Todoist allows 300 active tasks per project.</p>
       </div>
 
       <div class="pay" id="pay">
@@ -369,10 +370,18 @@ const LKEY = "mmt-license";
 const store = { get() { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) {} }, clear() { try { localStorage.removeItem(LKEY); } catch (e) {} } };
 const NO_SHOP = PRODUCT_ID.startsWith("__");
 let PRO = NO_SHOP || !!store.get();
-const BUY_URL = NO_SHOP ? "" : `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&singlePage=true&redirect_url=${encodeURIComponent(SITE + "?unlock=1")}`;
+// Checkout opens in a new tab, which starts a new tab session on return. The anonymous source label of this
+// visit (from /found.js, e.g. "google") goes along as ?from= so the paid step keeps it; the address bar is
+// cleared on return. Never a URL, an ID or anything about the buyer.
+const srcLabel = () => { try { const s = String(sessionStorage.getItem("found-src") || "").toLowerCase(); return /^[a-z0-9:._-]{1,60}$/.test(s) ? s : ""; } catch (e) { return ""; } };
 // singlePage: Dodo one-page checkout, Apple Pay / Google Pay at the top and only country + postcode (the default two-page checkout hides them behind a details form).
-$("buy").href = BUY_URL || "#";
-$("buy").addEventListener("click", () => step("buy"));
+const buyUrl = () => { const src = srcLabel();
+  return NO_SHOP ? "" : `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&singlePage=true&redirect_url=${encodeURIComponent(SITE + "?unlock=1" + (src ? "&from=" + encodeURIComponent(src) : ""))}`; };
+const setBuy = () => { $("buy").href = buyUrl() || "#"; };
+setBuy(); addEventListener("load", setBuy);   // /found.js (deferred) sets the source label before the load event
+// mousedown / touchstart / focus: also right for middle-click, "open in new tab" and keyboard Enter.
+["mousedown", "touchstart", "focus"].forEach(ev => $("buy").addEventListener(ev, setBuy, { passive: true }));
+$("buy").addEventListener("click", () => { setBuy(); step("buy"); });
 function setPro(v) { PRO = v; $("pay").hidden = v; $("freeBox").hidden = v; $("proBox").hidden = !v; $("gProOnly").hidden = v; $("goGoogle").textContent = GOOGLE_REVIEW && !v ? "Move to Google Tasks with Pro" : "Connect Google Tasks & move"; }
 async function activate(key, where) {
   where.textContent = "Checking your key…"; where.className = "";
@@ -384,8 +393,19 @@ async function activate(key, where) {
   } catch (e) { where.textContent = "Couldn't reach the license check. Are you online?"; where.className = "err"; }
   return false;
 }
-$("keyGo").onclick = () => { const k = $("key").value.trim(); if (k) activate(k, $("keyMsg")); };
+$("keyGo").onclick = () => {
+  const k = $("key").value.trim(); if (!k) return;
+  // Already unlocked with this exact key: don't activate again, which would use up another of its 3 browsers.
+  const saved = store.get();
+  if (saved && saved.key === k) { setPro(true); refreshFree(); $("keyMsg").textContent = "Pro is already unlocked on this browser."; $("keyMsg").className = "ok"; return; }
+  activate(k, $("keyMsg"));
+};
+// Unlocked in another tab (for example the checkout return): this tab follows. The storage event covers
+// most browsers; returning to the tab covers the ones where it didn't arrive.
+const syncPro = () => { if (!PRO && store.get()) { setPro(true); refreshFree(); } };
 window.addEventListener("storage", e => { if (e.key === LKEY && e.newValue) { setPro(true); refreshFree(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncPro(); });
+window.addEventListener("focus", syncPro);
 
 // ── UI helpers ────────────────────────────────────────────────────────────────
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -430,7 +450,9 @@ async function finishSignIn(qs) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.access_token) { status("Microsoft didn't give access: " + (j.error_description || j.error || r.status).toString().split("\r")[0], "err"); return; }
   let account = null;
-  try { const p = JSON.parse(atob(j.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); account = { name: p.name || "", email: p.preferred_username || p.email || "" }; } catch (e) {}
+  // The token's payload is UTF-8: decode the bytes as UTF-8 so accented or CJK names stay readable.
+  try { const b = atob(j.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"));
+    const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); account = { name: p.name || "", email: p.preferred_username || p.email || "" }; } catch (e) {}
   await scan(j.access_token, account);
 }
 function explainAuthError(code, desc) {
@@ -443,15 +465,31 @@ function explainAuthError(code, desc) {
 
 // ── Read To Do through Microsoft Graph ───────────────────────────────────────
 const GRAPH = "https://graph.microsoft.com/v1.0";
+// One Graph request. Throttling (429) and brief server trouble (500, 502, 503, 504) are waited out and sent again;
+// a dropped connection is retried a few times only, then reported with .offline (the whole scan stops: every
+// other request would fail the same way). Anything else throws an Error with .status.
+const GRAPH_RETRY = new Set([429, 500, 502, 503, 504]);
 async function graph(url, token) {
+  let net = 0, last = 0;
   for (let attempt = 0; attempt < 7; attempt++) {
-    const r = await fetch(url.startsWith("http") ? url : GRAPH + url, { headers: { authorization: "Bearer " + token, prefer: 'outlook.timezone="UTC"' } });
-    if (r.status === 429 || r.status === 503 || r.status === 504) { await sleep((+r.headers.get("retry-after") || 2 ** attempt) * 1000); continue; }
+    let r = null;
+    try { r = await fetch(url.startsWith("http") ? url : GRAPH + url, { headers: { authorization: "Bearer " + token, prefer: 'outlook.timezone="UTC"' } }); }
+    catch (e) {   // fetch rejects (TypeError) when offline or the connection drops
+      if (++net > 3) { const x = new Error("Couldn't reach Microsoft. Check your internet connection, then sign in again."); x.offline = true; throw x; }
+      await sleep(1000 * 2 ** (net - 1)); attempt--; continue;
+    }
+    if (GRAPH_RETRY.has(r.status)) {
+      last = r.status;
+      if (attempt < 6) { const ra = +r.headers.get("retry-after"); await sleep(Math.min(60, ra > 0 ? ra : 2 ** attempt) * 1000); }
+      continue;
+    }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { const e = new Error((j.error && j.error.message) || "HTTP " + r.status); e.status = r.status; e.code = j.error && j.error.code; throw e; }
     return j;
   }
-  throw new Error("Microsoft is busy right now (too many requests). Please try again in a minute.");
+  const e = new Error(last === 429 ? "Microsoft is busy right now (too many requests). Please try again in a minute."
+    : `Microsoft's servers had a problem (HTTP ${last}) and kept having it after several tries. Please try again in a few minutes.`);
+  e.status = last; throw e;
 }
 async function all(url, token, onPage) {
   const out = [];
@@ -461,40 +499,69 @@ async function all(url, token, onPage) {
 let EXPAND = "checklistItems,linkedResources";
 async function readTasks(listId, token, onPage) {
   const base = `/me/todo/lists/${encodeURIComponent(listId)}/tasks?$top=100`;
-  if (EXPAND) {
-    try { return await all(base + "&$expand=" + EXPAND, token, onPage); }
-    catch (e) { if (e.status !== 400) throw e; EXPAND = EXPAND === "checklistItems,linkedResources" ? "checklistItems" : ""; return readTasks(listId, token, onPage); }
+  const used = EXPAND;
+  if (used) {
+    let tasks;
+    try { tasks = await all(base + "&$expand=" + used, token, onPage); }
+    catch (e) {
+      if (e.status !== 400) throw e;
+      // Step down once per refusal: another list's reader may already have stepped down while this one waited.
+      if (EXPAND === used) EXPAND = used === "checklistItems,linkedResources" ? "checklistItems" : "";
+      return readTasks(listId, token, onPage);
+    }
+    // A task's steps come in pages as well: fetch the rest, so tasks with many steps aren't cut short.
+    for (const t of tasks) {
+      const more = t["checklistItems@odata.nextLink"];
+      if (more) t.checklistItems = (t.checklistItems || []).concat(await all(more, token));
+    }
+    return tasks;
   }
+  // No $expand: each task's steps are read on their own, one task at a time per list reader (3 readers in all).
   const tasks = await all(base, token, onPage);
-  for (let i = 0; i < tasks.length; i += 4) await Promise.all(tasks.slice(i, i + 4).map(async t => {
-    t.checklistItems = (await graph(`/me/todo/lists/${encodeURIComponent(listId)}/tasks/${encodeURIComponent(t.id)}/checklistItems`, token)).value || [];
-  }));
+  for (const t of tasks) t.checklistItems = await all(`/me/todo/lists/${encodeURIComponent(listId)}/tasks/${encodeURIComponent(t.id)}/checklistItems`, token);
   return tasks;
 }
 let MODEL = null;
 async function scan(token, account) {
+  // Set when the scan can't go on (access expired, no connection): the other list readers stop at once and
+  // never write to the status line or progress bar again.
+  let aborted = false;
   try {
     progress(0.02);
     status("Reading your lists…");
     const lists = await all("/me/todo/lists?$top=100", token);
     if (!lists.length) { status("This Microsoft account has no To Do lists. If you use To Do with another account, sign in with that one.", "err"); progress(null); return; }
-    const results = new Array(lists.length); let done = 0, count = 0;
+    const results = new Array(lists.length), failed = []; let done = 0, count = 0, firstErr = null;
     let next = 0;
     async function worker() {
-      while (next < lists.length) {
+      while (!aborted && next < lists.length) {
         const i = next++, l = lists[i]; let seen = 0;
-        const tasks = await readTasks(l.id, token, n => { count += n - seen; seen = n; status(`Reading “${l.displayName || "Tasks"}” · ${plural(count, "task")} so far`); });
-        results[i] = { list: l, tasks }; done++; progress(0.05 + 0.95 * done / lists.length);
+        try {
+          const tasks = await readTasks(l.id, token, n => { if (aborted) return; count += n - seen; seen = n; status(`Reading “${l.displayName || "Tasks"}” · ${plural(count, "task")} so far`); });
+          if (aborted) return;
+          results[i] = { list: l, tasks };
+        } catch (e) {
+          if (aborted) return;
+          if (e.status === 401 || e.offline) { aborted = true; throw e; }
+          // One list that can't be read (a broken shared list, say) doesn't cost the backup of all the others.
+          failed.push(i); count -= seen; if (!firstErr) firstErr = e;
+        }
+        done++; progress(0.05 + 0.95 * done / lists.length);
       }
     }
     await Promise.all([worker(), worker(), worker()]);
-    const m = CORE.buildModel(results, account);
+    const ok = results.filter(Boolean);
+    if (!ok.length) throw firstErr;   // not one list could be read: say why
+    const m = CORE.buildModel(ok, account);
     show(m);
     const n = m.stats.tasks; step("scan", !n ? "empty" : n <= 25 ? "upto25" : n <= 100 ? "upto100" : n <= 500 ? "upto500" : "over500");
     const who = account && account.email ? account.email : "this Microsoft account";
-    if (!m.stats.tasks) status(`Signed in as ${who}, but its To Do lists are empty. If you keep your tasks in another Microsoft account (for example a work one, or another outlook.com address), click “Sign in with Microsoft” again and pick that account.`, "err");
-    else status(`Done. Signed in as ${who}. Your tasks are only in this tab; close it and they're gone.`, "ok");
+    const names = failed.sort((a, b) => a - b).map(i => `“${CORE.normList(lists[i], []).name}”`);
+    const gap = !failed.length ? "" : ` ${failed.length === 1 ? "One list" : failed.length + " lists"} couldn't be read from Microsoft (${names.slice(0, 5).join(", ")}${names.length > 5 ? ` and ${names.length - 5} more` : ""}), so ${failed.length === 1 ? "it isn't" : "they aren't"} included; everything else is ready to back up or move. Sign in again later to try ${failed.length === 1 ? "it" : "them"} again.`;
+    if (!m.stats.tasks) status(`Signed in as ${who}, but its To Do lists are empty. If you keep your tasks in another Microsoft account (for example a work one, or another outlook.com address), click “Sign in with Microsoft” again and pick that account.${gap}`, "err");
+    else status(`Done. Signed in as ${who}. Your tasks are only in this tab; close it and they're gone.${gap}`, gap ? "err" : "ok");
   } catch (e) {
+    aborted = true;
     status(e.status === 401 || e.status === 403 ? "Microsoft refused access to To Do for this account (" + (e.code || e.status) + "). If it's a work or school account, your admin may have blocked To Do access." : "Couldn't read your tasks: " + e.message, "err");
   } finally { setTimeout(() => progress(null), 600); }
 }
@@ -542,8 +609,9 @@ function forMove() {
 }
 function refreshFree() {
   if (!MODEL) return;
-  const sel = selection();
+  const sel = selection(), was = $("freeList").value;
   $("freeList").innerHTML = sel.lists.map(l => `<option value="${CORE.esc(l.id)}">${CORE.esc(l.name)} (${l.tasks.length})</option>`).join("") || `<option value="">Pick at least one list above</option>`;
+  if (was && sel.lists.some(l => l.id === was)) $("freeList").value = was;   // keep the list you picked while it's still ticked
   const total = sel.stats.tasks;
   $("freeNote").textContent = total > FREE_N ? ` Pro moves all ${total.toLocaleString("en")} selected tasks for $${PRICE}.` : "";
   setPro(PRO);
@@ -552,7 +620,13 @@ $("lists").addEventListener("change", refreshFree); $("withDone").addEventListen
 $("all").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = true); refreshFree(); };
 $("none").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = false); refreshFree(); };
 $("signin").onclick = signIn;
-$("signout").onclick = () => { MODEL = null; GDONE.clear(); $("result").hidden = $("after").hidden = $("signout").hidden = true; status("Forgotten. Nothing from your To Do is left in this page."); };
+$("signout").onclick = () => {
+  MODEL = null; GDONE.clear(); $("result").hidden = $("after").hidden = $("signout").hidden = true;
+  // Empty everything that showed your tasks or list names, not just hide it.
+  ["stats", "lists", "freeList", "thingsLinks", "gLog"].forEach(id => $(id).innerHTML = "");
+  $("gStatus").textContent = ""; progress(null, $("gProgress"));
+  status("Forgotten. Nothing from your To Do is left in this page.");
+};
 function demo() {
   const d = (s) => ({ dateTime: s + "T00:00:00.0000000", timeZone: "UTC" });
   const T = (title, o) => Object.assign({ id: Math.random().toString(36).slice(2), title, status: "notStarted", importance: "normal", isReminderOn: false, createdDateTime: "2026-10-01T09:00:00Z" }, o || {});
@@ -615,10 +689,13 @@ $("goTodoist").onclick = async () => {
   const m = selection();
   step("backup", "todoist");
   for (const l of m.lists) {
-    const open = l.tasks.filter(t => !t.completed);
-    if (!open.length) continue;
-    download(`todoist-${l.name.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "list"}.csv`, CORE.todoistCSV(l), "text/csv;charset=utf-8");
-    await sleep(400);
+    // Todoist takes up to 300 tasks per file and per project, so a longer list comes as several files.
+    const parts = CORE.todoistChunks(l, 300);
+    const name = l.name.replace(/[^\p{L}\p{N}\- ]+/gu, "").trim().replace(/\s+/g, "-").toLowerCase() || "list";
+    for (let i = 0; i < parts.length; i++) {
+      download(`todoist-${name}${parts.length > 1 ? `-part-${i + 1}` : ""}.csv`, parts[i], "text/csv;charset=utf-8");
+      await sleep(400);
+    }
   }
 };
 
@@ -757,12 +834,29 @@ if (REVIEW_DEMO) {
   } else if (h.get("error")) { history.replaceState(null, "", location.pathname + "?review-demo"); demo(); status("Google: " + h.get("error"), "err", $("gStatus")); }
 }
 const qs = new URLSearchParams(location.search);
+// Back from checkout (it opened in a new tab, so this is a new tab session). This script runs before the
+// deferred /found.js and clears the address bar below, so it hands over the visit's source label (?from=, see
+// buyUrl) and marks the session as already landed: the paid step keeps the real source, and the return
+// from checkout isn't counted as a new visit.
+if (qs.has("unlock") || qs.has("license_key")) {
+  try {
+    const f = String(qs.get("from") || "").toLowerCase();
+    if (/^[a-z0-9:._-]{1,60}$/.test(f) && !sessionStorage.getItem("found-src")) sessionStorage.setItem("found-src", f);
+    sessionStorage.setItem("found-landed", "1");
+  } catch (e) {}
+}
 if (qs.get("license_key")) {
   const key = qs.get("license_key").split(",")[0];
   history.replaceState(null, "", location.pathname);
   $("paidBanner").hidden = false; $("paidText").textContent = "Payment received — unlocking Pro…";
   activate(key, $("paidText")).then(ok => { if (ok) $("paidText").innerHTML = `Pro is unlocked. If your tasks are open in another tab, it has unlocked there too. Your key (also emailed to you): <code>${CORE.esc(key)}</code>`; });
-} else if (qs.get("unlock")) history.replaceState(null, "", location.pathname);
+} else if (qs.get("unlock")) {
+  // Back from checkout without a key: either the payment didn't go through, or the key comes by email.
+  history.replaceState(null, "", location.pathname);
+  $("paidBanner").hidden = false;
+  if (["failed", "cancelled"].includes(qs.get("status"))) { $("paidText").textContent = "The payment wasn't completed, so nothing was charged. You can try again with “Unlock Pro” whenever you like."; $("paidText").className = "err"; }
+  else $("paidText").textContent = "If your payment went through, Dodo Payments emails you a license key. Scan your lists (or use the sample data), then paste the key into “Already bought? Paste your license key” and click Activate.";
+}
 else if (qs.get("code") && qs.get("state")) { location.hash = "#app"; finishSignIn(qs).catch(e => status("Sign-in failed: " + e.message, "err")); }
 else if (qs.get("error")) { history.replaceState(null, "", location.pathname + "#app"); status(explainAuthError(qs.get("error"), qs.get("error_description")), "err"); }
 

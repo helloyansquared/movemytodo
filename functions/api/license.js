@@ -20,7 +20,9 @@ async function isReviewKey(key) {
 export async function onRequestPost({ request }) {
   let input;
   try { input = await request.json(); } catch { return json({ ok: false, error: "bad_request" }, 400); }
-  const action = input && input.action;
+  // JSON that isn't an object (null, a string, a number, an array) is a bad request, not a crash.
+  if (!input || typeof input !== "object" || Array.isArray(input)) return json({ ok: false, error: "bad_request" }, 400);
+  const action = input.action;
   const key = typeof input.license_key === "string" ? input.license_key.trim() : "";
   if (!["activate", "validate"].includes(action) || !key || key.length > 200) return json({ ok: false, error: "bad_request" }, 400);
 
@@ -42,7 +44,14 @@ export async function onRequestPost({ request }) {
     if (r.status === 422) return json({ ok: false, error: "limit" }, 422);
     if (!r.ok) return json({ ok: false, error: "failed" }, 502);
     const product = data.product && data.product.product_id;
-    if (product !== PRODUCT_ID) return json({ ok: false, error: "wrong_product" }, 403);
+    if (product !== PRODUCT_ID) {
+      // A key for another of our products was just activated by Dodo: give that activation back, so pasting
+      // it here doesn't use up one of that product's browser slots. Best effort; the answer is the same either way.
+      if (data.id) {
+        try { await fetch(DODO + "deactivate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ license_key: key, license_key_instance_id: data.id }) }); } catch {}
+      }
+      return json({ ok: false, error: "wrong_product" }, 403);
+    }
     return json({ ok: true, id: data.id });
   }
   // validate

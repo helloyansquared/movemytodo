@@ -29,9 +29,9 @@
 - Due dates: Google Tasks: Kept (date only); Apple Reminders (Mac): Kept; Things 3: Deadline; Free CSV / Markdown: Kept
 - Reminder times: Google Tasks: Written into notes; Apple Reminders (Mac): Kept; Things 3: “When” + time; Free CSV / Markdown: Kept
 - Repeating tasks: Google Tasks: Written into notes; Apple Reminders (Mac): Written into notes; Things 3: Written into notes; Free CSV / Markdown: Kept as text + rule
-- Important / flagged: Google Tasks: Noted with ★; Apple Reminders (Mac): Flag + priority; Things 3: “Important” tag; Free CSV / Markdown: Kept
+- Important / flagged: Google Tasks: Noted with ★; Apple Reminders (Mac): Flag + priority; Things 3: Noted with ★ (+ tag if it exists in Things); Free CSV / Markdown: Kept
 - Completed tasks: Google Tasks: Marked done; Apple Reminders (Mac): Marked done; Things 3: Logged; Free CSV / Markdown: Kept with date
-- File attachments: Google Tasks: Not moved; Apple Reminders (Mac): Not moved; Things 3: Not moved; Free CSV / Markdown: Listed only
+- File attachments: Google Tasks: Not moved; Apple Reminders (Mac): Not moved; Things 3: Not moved; Free CSV / Markdown: Marked in the CSV (Has attachments)
 
 ## Questions and answers
 ### When is Microsoft To Do shutting down?
@@ -53,7 +53,7 @@ Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that ope
 It wouldn't help for long: Microsoft To Do retires on June 30, 2027 for every account, so a second Microsoft account loses it on the same day. Download a free CSV backup of your lists and take them to the app you'll use next.
 
 ### Can I move Microsoft To Do to Google Tasks?
-Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own. Until Google finishes reviewing MoveMyTodo, Google shows an extra “Google hasn't verified this app” screen first; choose Advanced there to continue.
+Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own. Google Tasks is part of MoveMyTodo Pro while Google reviews the app, because Google limits unverified apps to 100 users. Until Google finishes reviewing MoveMyTodo, Google shows an extra “Google hasn't verified this app” screen first; choose Advanced there to continue.
 
 ### Can I move Microsoft To Do to Apple Reminders?
 Yes, on a Mac: MoveMyTodo makes an import file that adds a Reminders list for each To Do list, with notes, due dates, reminder times and flags, and iCloud syncs it to your iPhone. Without a Mac, see the free iPhone method in our Apple Reminders guide.
@@ -74,7 +74,13 @@ Due dates move everywhere. Google Tasks, Apple Reminders and Things can't receiv
 Both have their own free Microsoft To Do importers, so you don't need MoveMyTodo to get there. Todoist's importer (launched November 20, 2026, free on every plan) copies the lists you choose with due dates, reminders and steps; TickTick's is in its web app under Settings → Integrations & Import. MoveMyTodo is for the apps without an importer: Google Tasks, Apple Reminders and Things 3. Either way, download the free backup first so you keep a copy you control.
 
 ### Can I move Microsoft To Do to Things 3?
-Yes. Things 3 has no Microsoft To Do importer, but MoveMyTodo turns each To Do list into a Things project through Things' own link feature: steps become checklist items, due dates become deadlines and categories become tags. Open MoveMyTodo on the Mac, iPhone or iPad where Things is installed and tap the buttons it makes.
+Yes. Things 3 has no Microsoft To Do importer, but MoveMyTodo turns each To Do list into a Things project through Things' own link feature: steps become checklist items and due dates become deadlines. Important and categories are written into each to-do's notes, and also added as tags when tags with those names already exist in Things (Things skips tags it doesn't have). Open MoveMyTodo on the Mac, iPhone or iPad where Things is installed and tap the buttons it makes.
+
+### Can Zapier or IFTTT move my existing Microsoft To Do lists to Google Tasks?
+Not as a one-time move. Automation services such as Zapier and IFTTT run when a trigger fires, for example when a new task is created after you switch the automation on. That suits keeping two apps in step from then on, but it doesn't copy the lists, steps and notes you already have. To bring existing lists across once, use a tool that reads every list, such as MoveMyTodo, and keep the free backup either way.
+
+### What happens if I run MoveMyTodo twice?
+Nothing is overwritten. For Google Tasks, if a move stops partway, pressing the button again on the same open page continues where it left off and doesn't write anything twice. A fresh move (after a reload or a new scan) adds new lists: in Google Tasks a list whose name is already taken is called “… (from To Do)”, and in Apple Reminders “… (To Do)”. Things 3 adds a new project each time, even with the same name. Nothing already in the new app is changed or deleted, so delete any extra copy you don't want.
 
 ### What's the best Microsoft To Do alternative?
 It depends on what you need and how much moving you want to do. Todoist and TickTick have their own free importers; Superlist keeps a live sync with To Do; Google Tasks, Apple Reminders and Things 3 are simpler or Apple-only apps without an importer, which is where MoveMyTodo helps. Work and school accounts are pointed to Planner, but tasks aren't copied into it.
@@ -120,4 +126,4 @@ The apps will be gone, and Microsoft hasn't promised how long the export or API 
 - [Terms and refunds](https://movemytodo.com/terms/)
 - [Source code](https://github.com/helloyansquared/movemytodo)
 
-Last updated: 2026-12-06. Contact: hello@yansquared.com
+Last updated: 2026-12-10. Contact: hello@yansquared.com

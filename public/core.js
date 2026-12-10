@@ -37,12 +37,24 @@ function moment(dt) {
 function isoOrNull(s) { return typeof s === "string" && s ? s.replace(/(\.\d{3})\d*Z$/, "$1Z") : null; }
 
 // ── Text ─────────────────────────────────────────────────────────────────────
+// A numeric character reference (&#8217; or &#x27;) as text. Anything that isn't a real character
+// (0, a lone surrogate half, beyond U+10FFFF) is dropped instead of throwing.
+function charRef(dec, hex) {
+  const n = hex != null ? parseInt(hex, 16) : parseInt(dec, 10);
+  if (!(n > 0) || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) return "";
+  return String.fromCodePoint(n);
+}
 function htmlToText(h) {
   if (!h) return "";
   return String(h)
+    // Notes pasted from Outlook or a web page carry a <head>, style sheets, scripts and comments: none of it is text.
+    .replace(/<!--[\s\S]*?(-->|$)/g, "").replace(/<head\b[\s\S]*?<\/head\s*>/gi, "")
+    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, "").replace(/<script\b[\s\S]*?<\/script\s*>/gi, "")
     .replace(/<\s*br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h\d|tr)>/gi, "\n").replace(/<li[^>]*>/gi, "• ")
     .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&apos;/g, "'")
+    .replace(/&#(?:([0-9]{1,7})|[xX]([0-9a-fA-F]{1,6}));/g, (_, d, x) => charRef(d, x))
+    .replace(/&amp;/g, "&")
     .replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 function bodyText(body) {
@@ -143,11 +155,13 @@ function toJSON(m) {
 }
 const csvCell = v => { const s = v == null ? "" : String(v); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? '"' + (/^[=+\-@]/.test(s) ? "'" : "") + s.replace(/"/g, '""') + '"' : s; };
 function toCSV(m) {
-  const head = ["List", "Title", "Status", "Due date", "Reminder", "Repeats", "Important", "My Day / start", "Steps", "Steps done", "Notes", "Categories", "Links", "Has attachments", "Created", "Completed"];
+  const head = ["List", "Title", "Status", "Due date", "Reminder", "Repeats", "Important", "Start date", "Steps", "Steps done", "Notes", "Categories", "Links", "Has attachments", "Created", "Completed"];
   const rows = [head];
   for (const l of m.lists) for (const t of l.tasks) rows.push([
     l.name, t.title, t.completed ? "Completed" : "Open", t.due || "", t.reminder || "", t.recurrence ? t.recurrence.text : "", t.important ? "Yes" : "",
-    t.start || "", t.steps.map(s => (s.done ? "[x] " : "[ ] ") + s.title).join("\n"), t.steps.filter(s => s.done).length + "/" + t.steps.length,
+    t.start || "", t.steps.map(s => (s.done ? "[x] " : "[ ] ") + s.title).join("\n"),
+    // "2 of 5", not "2/5": Excel and Sheets turn "2/5" into a date (5 Feb / Feb 2).
+    t.steps.length ? `${t.steps.filter(s => s.done).length} of ${t.steps.length}` : "",
     t.notes, t.categories.join(", "), t.links.map(x => x.url || x.name).join("\n"), t.hasAttachments ? "Yes" : "", t.created || "", t.completedAt || ""]);
   return "﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
@@ -184,7 +198,12 @@ function toHTML(m, title) {
 function thingsItems(l) {
   return l.tasks.map(t => {
     const a = { title: t.title.slice(0, 4000) };
-    const notes = [t.notes, t.recurrence && `Repeats: ${t.recurrence.text} (set this again in Things)`, ...t.links.map(k => k.url || k.name)].filter(Boolean).join("\n\n");
+    // Things only applies tags that already exist in the user's Things, so Important and the categories
+    // are also written into the notes (as for Google Tasks) and can't be lost.
+    const extra = [t.recurrence && `Repeats: ${t.recurrence.text} (set this again in Things)`,
+                   t.important ? "★ Important" : null, t.categories.length ? "Categories: " + t.categories.join(", ") : null,
+                   ...t.links.map(k => k.url || k.name)].filter(Boolean);
+    const notes = [t.notes, extra.join("\n")].filter(Boolean).join("\n\n");
     if (notes) a.notes = notes.slice(0, 9500);
     if (t.due) a.deadline = t.due;
     if (t.reminder && !t.completed) a.when = t.reminder.slice(0, 16).replace("T", "@").replace(/@(\d\d):(\d\d)$/, "@$1:$2");
@@ -208,16 +227,29 @@ function thingsChunks(l, size) {
 
 // Todoist: its CSV import template, one file per project (Todoist imports up to 300 tasks per file).
 // PRIORITY 1 is Todoist's p1 (urgent), 4 is p4 (normal). INDENT 2 makes a sub-task of the task above.
-function todoistCSV(l) {
-  const head = ["TYPE", "CONTENT", "DESCRIPTION", "PRIORITY", "INDENT", "AUTHOR", "RESPONSIBLE", "DATE", "DATE_LANG", "TIMEZONE", "DURATION", "DURATION_UNIT", "DEADLINE", "DEADLINE_LANG"];
-  const rows = [head];
+const TODOIST_HEAD = ["TYPE", "CONTENT", "DESCRIPTION", "PRIORITY", "INDENT", "AUTHOR", "RESPONSIBLE", "DATE", "DATE_LANG", "TIMEZONE", "DURATION", "DURATION_UNIT", "DEADLINE", "DEADLINE_LANG"];
+// The rows for each open task: the task itself, then its open steps as sub-tasks (they must stay together).
+function todoistGroups(l) {
   const clean = s => String(s).replace(/\r?\n/g, " ").replace(/^[*!#]+/, "").trim();
-  for (const t of l.tasks.filter(x => !x.completed)) {
+  return l.tasks.filter(x => !x.completed).map(t => {
     const desc = [t.notes, t.recurrence && `Repeats: ${t.recurrence.text}`, t.reminder && `Reminder: ${t.reminder.slice(0, 16).replace("T", " ")}`, ...t.links.map(k => k.url || k.name)].filter(Boolean).join("\n");
-    rows.push(["task", clean(t.title), desc, t.important ? 1 : 4, 1, "", "", t.due || "", t.due ? "en" : "", "", "", "", "", ""]);
-    for (const s of t.steps.filter(x => !x.done)) rows.push(["task", clean(s.title) || "(step)", "", 4, 2, "", "", "", "", "", "", "", "", ""]);
+    return [["task", clean(t.title), desc, t.important ? 1 : 4, 1, "", "", t.due || "", t.due ? "en" : "", "", "", "", "", ""],
+            ...t.steps.filter(x => !x.done).map(s => ["task", clean(s.title) || "(step)", "", 4, 2, "", "", "", "", "", "", "", "", ""])];
+  });
+}
+const todoistFile = rows => [TODOIST_HEAD, ...rows].map(r => r.map(v => { const s = v == null ? "" : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(",")).join("\r\n") + "\r\n";
+function todoistCSV(l) { return todoistFile(todoistGroups(l).flat()); }
+// One CSV per part of at most maxRows task rows, never separating a task from its steps (a task with more
+// steps than that gets a part of its own). No open tasks: no files.
+function todoistChunks(l, maxRows) {
+  maxRows = maxRows || 300;
+  const out = []; let cur = [];
+  for (const g of todoistGroups(l)) {
+    if (cur.length && cur.length + g.length > maxRows) { out.push(cur); cur = []; }
+    cur.push(...g);
   }
-  return rows.map(r => r.map(v => { const s = v == null ? "" : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(",")).join("\r\n") + "\r\n";
+  if (cur.length) out.push(cur);
+  return out.map(todoistFile);
 }
 
 // Apple Reminders on a Mac: a JavaScript for Automation script run with `osascript -l JavaScript`.
@@ -382,6 +414,6 @@ function googleError(status, j) {
 }
 
 const CORE = { utcDate, dueDay, moment, htmlToText, bodyText, recurrence, normTask, normList, buildModel, filterModel, stats,
-               toJSON, toCSV, toMarkdown, toHTML, todoistCSV, thingsItems, thingsChunks, remindersScript, googlePlan, googleLeft, googleMove, googleError, esc };
+               toJSON, toCSV, toMarkdown, toHTML, todoistCSV, todoistChunks, thingsItems, thingsChunks, remindersScript, googlePlan, googleLeft, googleMove, googleError, esc };
 if (typeof module !== "undefined" && module.exports) module.exports = CORE; else root.CORE = CORE;
 })(typeof window !== "undefined" ? window : globalThis);

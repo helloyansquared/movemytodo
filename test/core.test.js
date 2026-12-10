@@ -60,6 +60,64 @@ assert.strictEqual(data[0].attributes.items[0].attributes.deadline, "2026-12-01"
 assert.strictEqual(data[0].attributes.items[0].attributes["checklist-items"].length, 2);
 assert.strictEqual(data[0].attributes.items[1].attributes.completed, true);
 
+// ── Rich HTML notes ──────────────────────────────────────────────────────────
+assert.strictEqual(C.htmlToText('<html><head><title>T</title><style>p{color:red}</style></head><body><!-- x --><p>Hi</p><script>alert(1)</script></body></html>'), "Hi");
+assert.strictEqual(C.htmlToText("<header>Top</header><p>a</p></head>"), "Topa", "<head\\b> does not eat <header>");
+assert.strictEqual(C.htmlToText("<STYLE type=x>.a{}</STYLE >ok"), "ok");
+assert.strictEqual(C.htmlToText("it&apos;s it&#8217;s it&#x27;s it&#X2019;s"), "it's it’s it's it’s");
+assert.strictEqual(C.htmlToText("&#128512;a&#0;b&#xD800;c&#x110000;d&#9999999;e"), "😀abcde"); // invalid code points dropped, no throw
+assert.strictEqual(C.htmlToText("x&#99999999;"), "x&#99999999;", "too long to be a reference: left as text");
+assert.strictEqual(C.htmlToText("&amp;#39; &amp;lt;"), "&#39; &lt;", "&amp; decoded last, only once");
+assert.strictEqual(C.htmlToText("a<!-- never closed"), "a");
+
+// ── CSV backup ───────────────────────────────────────────────────────────────
+const csvHead = csv.slice(1).split("\r\n")[0].split(",");
+assert.ok(csvHead.includes("Start date") && !csv.includes("My Day"));
+const csvRow = (title) => csv.split("\r\n").find(r => r.includes(title));
+assert.ok(csvRow("Buy milk").includes(",1 of 2,"), "steps done as '1 of 2', not '1/2' (Excel reads that as a date)");
+assert.ok(!/,\d+\/\d+,/.test(csv));
+{ const cells = csvRow("Old thing").split(","); assert.strictEqual(cells[9], "", "no steps: empty count, not '0/0'"); }
+
+// ── Things: Important and categories kept in the notes, tags too ─────────────
+{
+  const it = C.thingsItems(m.lists[0])[0].attributes;
+  assert.ok(it.notes.includes("★ Important"));
+  assert.ok(it.notes.includes("Categories: Errands"));
+  assert.ok(it.notes.includes("Repeats: Every 2 weeks on Mon, Wed (set this again in Things)"));
+  assert.ok(it.notes.startsWith("2% & oat"), "the task's own note comes first");
+  assert.deepStrictEqual(it.tags, ["Errands", "Important"]);
+  const plain = C.thingsItems(m.lists[1])[0].attributes;
+  assert.ok(!("tags" in plain) && !plain.notes.includes("Important"));
+}
+
+// ── Todoist: split into files of at most N rows, a task never apart from its steps ──
+{
+  const T = (i, steps) => ({ id: "x" + i, title: "Task " + i, status: "notStarted", createdDateTime: `2026-01-01T00:00:${String(i % 60).padStart(2, "0")}Z`,
+    checklistItems: Array.from({ length: steps }, (_, k) => ({ displayName: `S${i}.${k}`, isChecked: false })) });
+  const big = C.buildModel([{ list: { id: "B", displayName: "Big" }, tasks: Array.from({ length: 250 }, (_, i) => T(i, i % 3)) }]).lists[0]; // 250 tasks + 249 steps
+  const parts = C.todoistChunks(big, 300);
+  const rowsOf = p => p.trim().split("\r\n").slice(1);
+  assert.ok(parts.length >= 2);
+  assert.strictEqual(parts.reduce((n, p) => n + rowsOf(p).length, 0), 250 + 249, "every row once");
+  for (const p of parts) {
+    assert.ok(p.startsWith("TYPE,CONTENT,"), "each part has the header");
+    const rows = rowsOf(p);
+    assert.ok(rows.length <= 300);
+    assert.ok(rows[0].split(",")[4] === "1", "a part starts with a task, never with a step");
+  }
+  // One file when it fits, identical to todoistCSV.
+  assert.deepStrictEqual(C.todoistChunks(m.lists[0], 300), [C.todoistCSV(m.lists[0])]);
+  // A single task with more steps than fit in one file keeps them all, in a part of its own.
+  const huge = C.buildModel([{ list: { id: "H", displayName: "H" }, tasks: [T(1, 1), T(2, 10), T(3, 0)] }]).lists[0];
+  const hp = C.todoistChunks(huge, 5).map(rowsOf);
+  assert.deepStrictEqual(hp.map(r => r.length), [2, 11, 1]);
+  assert.ok(hp[1][0].startsWith("task,Task 2,") && hp[1].slice(1).every(r => r.split(",")[4] === "2"));
+  // Nothing open: no files.
+  const doneOnly = C.buildModel([{ list: { id: "D", displayName: "D" }, tasks: [{ id: "d", title: "x", status: "completed" }] }]).lists[0];
+  assert.deepStrictEqual(C.todoistChunks(doneOnly, 300), []);
+  assert.deepStrictEqual(C.todoistChunks(C.buildModel([{ list: { id: "E", displayName: "E" }, tasks: [] }]).lists[0]), []);
+}
+
 const js = C.remindersScript(m);
 assert.ok(js.includes('Application("Reminders")'));
 new Function(js.replace('ObjC.import("stdlib");', "")); // syntax check

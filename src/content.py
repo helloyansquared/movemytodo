@@ -5,7 +5,7 @@
 # Todoist's, TickTick's, Cultured Code's, Superlist's and Apple's own pages.
 PUBLISHED = "2026-11-26"
 LAST_UPDATED = "2026-11-26"   # about, terms; a guide with its own "updated" uses that
-HOME_UPDATED = "2026-12-06"   # home changed when the two New Year guides were added; same day: re-checked facts (Todoist date)
+HOME_UPDATED = "2026-12-10"   # 12-10: Things / Google order / Todoist split copy, compare table, Google FAQ note (12-06: New Year guides, Todoist date)
 PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
 CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export status, Planner table, Todoist importer table
 # What each destination app can take through an import (compare table note, alternatives table): not re-checked on
@@ -59,9 +59,9 @@ COMPARE_ROWS = [
     ("Due dates", "y:Kept (date only)", "y:Kept", "y:Deadline", "y:Kept"),
     ("Reminder times", "Written into notes", "y:Kept", "y:“When” + time", "y:Kept"),
     ("Repeating tasks", "Written into notes", "Written into notes", "Written into notes", "y:Kept as text + rule"),
-    ("Important / flagged", "Noted with ★", "y:Flag + priority", "y:“Important” tag", "y:Kept"),
+    ("Important / flagged", "Noted with ★", "y:Flag + priority", "Noted with ★ (+ tag if it exists in Things)", "y:Kept"),
     ("Completed tasks", "y:Marked done", "y:Marked done", "y:Logged", "y:Kept with date"),
-    ("File attachments", "n:Not moved", "n:Not moved", "n:Not moved", "n:Listed only"),
+    ("File attachments", "n:Not moved", "n:Not moved", "n:Not moved", "n:Marked in the CSV (Has attachments)"),
 ]
 
 def compare_table():
@@ -87,7 +87,7 @@ QA = {
     "account": ("Can I move Microsoft To Do lists to another Microsoft account?",
                 "It wouldn't help for long: Microsoft To Do retires on June 30, 2027 for every account, so a second Microsoft account loses it on the same day. Download a free CSV backup of your lists and take them to the app you'll use next."),
     "google": ("Can I move Microsoft To Do to Google Tasks?",
-               "Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own." + (" Until Google finishes reviewing MoveMyTodo, Google shows an extra “Google hasn't verified this app” screen first; choose Advanced there to continue." if GOOGLE_REVIEW else "")),
+               "Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own." + (f" {GOOGLE_NOTE} Until Google finishes reviewing MoveMyTodo, Google shows an extra “Google hasn't verified this app” screen first; choose Advanced there to continue." if GOOGLE_REVIEW else "")),
     "apple": ("Can I move Microsoft To Do to Apple Reminders?",
               "Yes, on a Mac: MoveMyTodo makes an import file that adds a Reminders list for each To Do list, with notes, due dates, reminder times and flags, and iCloud syncs it to your iPhone. Without a Mac, see the free iPhone method in our Apple Reminders guide."),
     "safe": ("Is it safe to sign in? What can MoveMyTodo see?",
@@ -102,7 +102,11 @@ QA = {
     "todoist": ("What about Todoist or TickTick?",
                 "Both have their own free Microsoft To Do importers, so you don't need MoveMyTodo to get there. Todoist's importer (launched November 20, 2026, free on every plan) copies the lists you choose with due dates, reminders and steps; TickTick's is in its web app under Settings → Integrations & Import. MoveMyTodo is for the apps without an importer: Google Tasks, Apple Reminders and Things 3. Either way, download the free backup first so you keep a copy you control."),
     "things": ("Can I move Microsoft To Do to Things 3?",
-               "Yes. Things 3 has no Microsoft To Do importer, but MoveMyTodo turns each To Do list into a Things project through Things' own link feature: steps become checklist items, due dates become deadlines and categories become tags. Open MoveMyTodo on the Mac, iPhone or iPad where Things is installed and tap the buttons it makes."),
+               "Yes. Things 3 has no Microsoft To Do importer, but MoveMyTodo turns each To Do list into a Things project through Things' own link feature: steps become checklist items and due dates become deadlines. Important and categories are written into each to-do's notes, and also added as tags when tags with those names already exist in Things (Things skips tags it doesn't have). Open MoveMyTodo on the Mac, iPhone or iPad where Things is installed and tap the buttons it makes."),
+    "zapier": ("Can Zapier or IFTTT move my existing Microsoft To Do lists to Google Tasks?",
+               "Not as a one-time move. Automation services such as Zapier and IFTTT run when a trigger fires, for example when a new task is created after you switch the automation on. That suits keeping two apps in step from then on, but it doesn't copy the lists, steps and notes you already have. To bring existing lists across once, use a tool that reads every list, such as MoveMyTodo, and keep the free backup either way."),
+    "duplicates": ("What happens if I run MoveMyTodo twice?",
+                   "Nothing is overwritten. For Google Tasks, if a move stops partway, pressing the button again on the same open page continues where it left off and doesn't write anything twice. A fresh move (after a reload or a new scan) adds new lists: in Google Tasks a list whose name is already taken is called “… (from To Do)”, and in Apple Reminders “… (To Do)”. Things 3 adds a new project each time, even with the same name. Nothing already in the new app is changed or deleted, so delete any extra copy you don't want."),
     "best": ("What's the best Microsoft To Do alternative?",
              "It depends on what you need and how much moving you want to do. Todoist and TickTick have their own free importers; Superlist keeps a live sync with To Do; Google Tasks, Apple Reminders and Things 3 are simpler or Apple-only apps without an importer, which is where MoveMyTodo helps. Work and school accounts are pointed to Planner, but tasks aren't copied into it."),
     "deleted": ("Will moving delete anything from To Do?",
@@ -123,19 +127,20 @@ HOME_FAQ = ["when", "migrate", "export", "google", "apple", "safe", "cost", "wor
 PAGES = [
   {
     "slug": "microsoft-to-do-to-google-tasks",
+    "updated": "2026-12-10",
     "crumb": "To Do → Google Tasks",
     "title": "Move Microsoft To Do to Google Tasks (Lists, Steps, Dates)",
     "description": "Google Tasks has no import button. Move every Microsoft To Do list to Google Tasks with steps as subtasks, notes and due dates, in about two minutes.",
     "h1": "How to move Microsoft To Do to Google Tasks",
     "answer": "Google Tasks has no import feature, so the only ways across are retyping or a tool that writes through Google's Tasks API. With MoveMyTodo you sign in to Microsoft (read-only), pick your lists, then connect Google Tasks: each To Do list becomes a Google Tasks list, steps become subtasks, and notes, due dates and completed tasks come along.",
-    "faq": ["google", "repeat", "safe", "cost"],
+    "faq": ["google", "zapier", "duplicates", "repeat", "safe", "cost"],
     "links": ["microsoft-to-do-to-apple-reminders", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
     "body": """
 <h2>Steps</h2>
 <ol>
 <li>On <a href="/#app">MoveMyTodo</a>, click <b>Sign in with Microsoft</b> and use the account you use for To Do. Microsoft asks you to allow <i>read</i> access to your tasks.</li>
 <li>Check the numbers (lists, tasks, steps) and untick any lists you don't want. Download the free CSV backup while you're there.</li>
-<li>In <b>Move to your new app</b>, choose <b>Google Tasks</b> and click <b>Connect Google Tasks &amp; move</b>.</li>
+<li>In <b>Move to your new app</b>, choose <b>Google Tasks</b> and click <b>Connect Google Tasks &amp; move</b>.""" + (f""" {GOOGLE_NOTE} Until you unlock Pro, the button reads <b>Move to Google Tasks with Pro</b>; after you unlock it, it reads <b>Connect Google Tasks &amp; move</b>.""" if GOOGLE_REVIEW else "") + """</li>
 <li>Pick your Google account and allow access to Google Tasks. """ + ("""While Google's review of MoveMyTodo isn't finished, Google first shows an extra screen saying “Google hasn't verified this app”; choose <b>Advanced</b> there to continue. """ if GOOGLE_REVIEW else "") + """The lists appear in Google Tasks as they're written; a big account takes a few minutes.</li>
 <li>Open <a href="https://tasks.google.com/">tasks.google.com</a>, Gmail's side panel or the Google Tasks app to check them.</li>
 </ol>
@@ -147,7 +152,7 @@ PAGES = [
 <tr><th scope="row">Due dates</th><td>Copied. Google Tasks stores a date, not a time.</td></tr>
 <tr><th scope="row">Reminders and repeats</th><td>Written into the notes (“Reminder: 2026-12-03 09:00”, “Repeats: Every month on day 1”). Google's Tasks API can't set them, so add them again for the tasks that need them.</td></tr>
 <tr><th scope="row">Completed tasks</th><td>Optional. Moved as completed, under “Completed” in each list.</td></tr>
-<tr><th scope="row">Order</th><td>Kept: open tasks first, in To Do's order.</td></tr>
+<tr><th scope="row">Order</th><td>Open tasks first (oldest first), then completed tasks. Microsoft's API doesn't share the order you dragged tasks into in To Do, so that custom order isn't kept.</td></tr>
 </table>
 <h2>Without a tool</h2>
 <p>For a few tasks, retyping is fine. For more, there's no file you can upload to Google Tasks: it has no import menu, and Google Calendar's import creates events, not tasks. Automation services such as Zapier only copy <i>new</i> tasks as they're created, not the ones you already have.</p>
@@ -193,7 +198,7 @@ PAGES = [
   },
   {
     "slug": "export-microsoft-to-do",
-    "updated": "2026-12-06",
+    "updated": "2026-12-10",
     "crumb": "Export To Do",
     "title": "How to Export Microsoft To Do to Excel, CSV or PDF (Free)",
     "description": "Microsoft To Do has no export button and Microsoft's promised export isn't out yet. Download every list, step and due date as CSV, Markdown, JSON or a printable page.",
@@ -213,7 +218,7 @@ PAGES = [
 <table class="facts"><caption>Columns in the CSV</caption>
 <tr><th scope="row">List, Title, Status</th><td>One row per task, open or completed.</td></tr>
 <tr><th scope="row">Due date, Reminder, Repeats</th><td>Due day, reminder time with your time zone, and the repeat rule in words (the JSON also has it as an iCalendar RRULE).</td></tr>
-<tr><th scope="row">Steps</th><td>All steps in one cell, ticked or not, plus a “2/5 done” count.</td></tr>
+<tr><th scope="row">Steps</th><td>All steps in one cell, ticked or not, plus a “2 of 5” count (formatted so Excel doesn't turn it into a date).</td></tr>
 <tr><th scope="row">Notes, Categories, Links</th><td>As in To Do. Formatting is turned into plain text.</td></tr>
 <tr><th scope="row">Created, Completed</th><td>Dates for your own records.</td></tr>
 </table>
@@ -259,11 +264,12 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-things-3",
+    "updated": "2026-12-10",
     "crumb": "To Do → Things 3",
     "title": "How to Move Microsoft To Do to Things 3 (Lists, Steps, Due Dates)",
     "description": "Things 3 can't import Microsoft To Do. Move each To Do list into a Things project with steps as checklist items, due dates as deadlines and notes intact, on Mac, iPhone or iPad.",
     "h1": "How to move Microsoft To Do to Things 3",
-    "answer": "Things 3 has no Microsoft To Do importer. MoveMyTodo reads your To Do lists (read-only) and hands them to Things through Things' own link feature, so each list becomes a Things project with its tasks, steps as checklist items, notes, due dates as deadlines, reminder times and categories as tags. It works on the Mac, iPhone or iPad where Things is installed.",
+    "answer": "Things 3 has no Microsoft To Do importer. MoveMyTodo reads your To Do lists (read-only) and hands them to Things through Things' own link feature, so each list becomes a Things project with its tasks, steps as checklist items, notes, due dates as deadlines and reminder times. Important and categories go into the notes, and become tags too when those tags already exist in Things. It works on the Mac, iPhone or iPad where Things is installed.",
     "faq": ["things", "repeat", "safe", "cost"],
     "links": ["microsoft-to-do-alternatives", "microsoft-to-do-to-apple-reminders", "export-microsoft-to-do"],
     "body": """
@@ -281,7 +287,7 @@ PAGES = [
 <tr><th scope="row">Lists</th><td>A new Things project for each list. Nothing already in Things is changed.</td></tr>
 <tr><th scope="row">Steps</th><td>Checklist items inside the to-do, ticked or not.</td></tr>
 <tr><th scope="row">Due dates and reminders</th><td>Due date becomes the deadline; a reminder becomes “When” with the same time.</td></tr>
-<tr><th scope="row">Notes, links, categories</th><td>Notes and links are kept; categories become tags; Important becomes an “Important” tag.</td></tr>
+<tr><th scope="row">Notes, links, categories</th><td>Notes and links are kept. Important (“★ Important”) and categories (“Categories: …”) are written into the notes, and also added as tags if tags with those names already exist in Things; Things skips tags it doesn't have.</td></tr>
 <tr><th scope="row">Completed tasks</th><td>Added as completed, so they go to the Logbook.</td></tr>
 <tr><th scope="row">Repeating tasks</th><td>The rule is written into the notes (for example “Repeats: Every week on Thu”); set it again in Things.</td></tr>
 <tr><th scope="row">File attachments</th><td>Not moved. Save them from To Do first.</td></tr>
@@ -413,14 +419,14 @@ PAGES = [
     "faq": ["when", "migrate", "best", "export", "after"],
     "links": ["microsoft-to-do-alternatives", "microsoft-to-do-shutting-down", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-apple-reminders", "microsoft-to-do-to-things-3", "microsoft-to-do-to-todoist", "january-2027"],
     "published": "2026-12-06",
-    "updated": "2026-12-06",
+    "updated": "2026-12-10",
     "body": """
 <h2>Why January is the right month to switch</h2>
 <ul>
 <li><b>Six months of buffer.</b> Microsoft To Do stops working on June 30, 2027. Moving in January leaves time to compare apps, test one list and fix anything that did not arrive, without a deadline hanging over it.</li>
 <li><b>You are already setting up 2027.</b> New calendars, goals and routines are being decided now. Put them in the app you will still have in July instead of adding them to one that is going away.</li>
 <li><b>You can run both for a while.</b> To Do keeps working until June 30, 2027, so you can move a list, use it in the new app for a week, and go back if it does not fit.</li>
-<li><b>Waiting is riskier than it looks.</b> Microsoft's own export was not available when we last checked (26 November 2026), and Microsoft has not said how long the To Do API or export will keep working after the apps retire. A free backup now takes a minute and removes that risk.</li>
+<li><b>Waiting is riskier than it looks.</b> Microsoft's own export was not available when we last checked (""" + CHECKED + """), and Microsoft has not said how long the To Do API or export will keep working after the apps retire. A free backup now takes a minute and removes that risk.</li>
 </ul>
 <h2>The 20-minute New Year reset</h2>
 <ol>
@@ -438,7 +444,7 @@ PAGES = [
 <tr><th scope="row">Todoist</th><td>Want natural-language dates, filters and apps everywhere.</td><td>Todoist's own free importer works on every plan; see the <a href="/microsoft-to-do-to-todoist/">step-by-step guide</a>.</td></tr>
 <tr><th scope="row">Microsoft Planner</th><td>Have a work or school account and your organisation uses Planner.</td><td>Existing To Do tasks are <b>not</b> copied in; they stay visible in Planner until June 30, 2027. Personal accounts cannot use Planner.</td></tr>
 </tbody></table></div>
-<p>Checked 26 November 2026. Import options change; check the app's own help before you rely on one.</p>
+<p>Checked """ + APPS_CHECKED + """. Import options change; check the app's own help before you rely on one.</p>
 <h2>What not to do in January</h2>
 <ul>
 <li>Do not delete To Do after one successful move. Keep it until you have used the new app for a week or two.</li>
@@ -457,7 +463,7 @@ PAGES = [
     "faq": ["when", "migrate", "export", "repeat", "deleted", "after"],
     "links": ["new-year", "microsoft-to-do-alternatives", "microsoft-to-do-shutting-down", "export-microsoft-to-do", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-things-3"],
     "published": "2026-12-06",
-    "updated": "2026-12-06",
+    "updated": "2026-12-10",
     "body": """
 <h2>The four-week plan at a glance</h2>
 <ol>
@@ -489,7 +495,7 @@ PAGES = [
 <h2>Week 4: verify and update your routines</h2>
 <ol>
 <li>Compare the new app with your shortlist: every live list present, open tasks counted, steps and due dates in the right places.</li>
-<li>Check the cases that need manual work: repeating tasks (the repeat rule is written into the task notes, so set it again), shared lists (re-share), attachments (save them from To Do) and completed tasks you still want to find.</li>
+<li>Check the cases that need manual work: repeating tasks (if you used MoveMyTodo, the repeat rule is written into the task notes, so set it again), shared lists (re-share), attachments (save them from To Do) and completed tasks you still want to find.</li>
 <li>Update the routines around the app: phone home screen, calendar widgets, shortcuts, and any automation that pointed at To Do.</li>
 <li>Keep the backup file somewhere you will find it. Keep To Do until you have used the new app for a week or two; there is no reason to rush the last step before June 30, 2027.</li>
 </ol>
@@ -500,7 +506,7 @@ PAGES = [
 <tr><th>Steps</th><td>A few tasks with steps show subtasks or checklist items, ticked where they were done.</td></tr>
 <tr><th>Dates and reminders</th><td>Due dates are on the right day. Reminder times may be written into notes if the new app cannot take them through an import.</td></tr>
 <tr><th>Notes and links</th><td>Open a task with a long note or a link and confirm it arrived.</td></tr>
-<tr><th>Repeating tasks</th><td>The rule text is in the notes; recreate the repeat in the new app.</td></tr>
+<tr><th>Repeating tasks</th><td>If you used MoveMyTodo, the rule text is in the notes; recreate the repeat in the new app.</td></tr>
 <tr><th>Shared lists</th><td>Re-share with the same people and check their access.</td></tr>
 <tr><th>Attachments</th><td>MoveMyTodo doesn't move files, and Todoist's importer adds them only as task comments, within your plan's limits. Save the files you need from To Do before June 30, 2027.</td></tr>
 </table>
