@@ -106,6 +106,15 @@ ol.how{padding-left:22px;margin:10px 0}ol.how li{margin:6px 0}
 .keyrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.keyrow input{flex:1;min-width:220px;font:inherit;padding:10px 12px;border-radius:8px;border:2px solid #fff}
 #keyMsg{font-size:14.5px;margin-top:6px}
 .paid{background:#e4f5eb;border:2px solid var(--green);border-radius:10px;padding:12px 14px;margin-top:16px}
+.keybox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.keybox input{flex:1 1 220px;min-width:0;max-width:100%;font:14.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:9px 10px;border:2px solid var(--green);border-radius:8px;background:#fff;color:var(--ink)}
+/* free-limit notice with a buy button, shown when a free move leaves tasks behind */
+.wallcta{background:#fff;border:2px solid var(--ink);border-left:8px solid var(--tape);border-radius:10px;padding:12px 16px 14px;margin:16px 0 0;font-size:15.5px;max-width:100%;overflow-wrap:anywhere}
+.wallcta p{margin:0}.wallcta .row{align-items:center;margin-top:10px}
+.wallcta .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding-top:8px;padding-bottom:8px}
+.linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--blue);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
+.scanhint{background:#fff6d6;border:1.5px solid var(--tape2);border-radius:10px;padding:10px 14px;font-size:15.5px;margin:14px 0 0;overflow-wrap:anywhere}
+.tabs small{display:block;font-weight:500;font-size:12.5px;line-height:1.15;opacity:.75}
 
 /* content */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
@@ -227,18 +236,20 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
         <span id="freeNote"></span>
       </div>
       <div class="paid" id="proBox" hidden><b>MoveMyTodo Pro is unlocked.</b> Everything you selected above will be moved.</div>
+      <p class="scanhint" id="scanHint" role="status" hidden></p>
 
       <div class="tabs" role="tablist" aria-label="Destination">
-        <button role="tab" aria-selected="true" aria-controls="t-apple" id="tab-apple" type="button">Apple Reminders</button>
-        <button role="tab" aria-selected="false" aria-controls="t-things" id="tab-things" type="button">Things 3</button>
-        <button role="tab" aria-selected="false" aria-controls="t-google" id="tab-google" type="button">Google Tasks</button>
-        <button role="tab" aria-selected="false" aria-controls="t-other" id="tab-other" type="button">Todoist and others</button>
+        <button role="tab" aria-selected="true" aria-controls="t-apple" id="tab-apple" type="button">Apple Reminders<small>Mac</small></button>
+        <button role="tab" aria-selected="false" aria-controls="t-things" id="tab-things" type="button">Things 3<small>Mac · iPhone · iPad</small></button>
+        <button role="tab" aria-selected="false" aria-controls="t-google" id="tab-google" type="button">Google Tasks<small>Any device</small></button>
+        <button role="tab" aria-selected="false" aria-controls="t-other" id="tab-other" type="button">Todoist and others<small>Files</small></button>
       </div>
       <div class="tabpanel" role="tabpanel" id="t-apple" aria-labelledby="tab-apple">
         <h3>To Apple Reminders</h3>
         <p style="margin:0"><b>On a Mac</b> (anything from the last few years): download the import file and run one command. It adds a new Reminders list for each To Do list, and iCloud syncs them to your iPhone and iPad.</p>
         <ul class="keeps"><li>Lists</li><li>Notes and links</li><li>Due dates and reminder times</li><li>Important → flagged, high priority</li><li>Completed tasks (marked done)</li><li class="no">Steps go into the notes as a checklist</li></ul>
         <div class="row"><button class="btn" id="goApple" type="button">Download the Reminders import file</button></div>
+        <p class="status" id="aStatus" role="status" aria-live="polite"></p>
         <ol class="how">
           <li>Open <b>Terminal</b> (press ⌘ Space, type <i>Terminal</i>, press Return).</li>
           <li>Paste this and press Return: <pre class="cmd">osascript -l JavaScript ~/Downloads/import-to-reminders.js</pre></li>
@@ -279,6 +290,8 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
         <p style="font-size:15px;color:var(--soft);margin:10px 0 0">Open tasks only. A list with more than 300 tasks and steps is split into several files (“…-part-1”, “…-part-2”); import each part into its own Todoist project, because Todoist allows 300 active tasks per project.</p>
       </div>
 
+      <div class="wallcta" id="moveWallCta" hidden><p id="moveWallText"></p><div class="row"><a class="btn tape" id="moveWallBuy" href="#" target="_blank" rel="noopener">Unlock Pro · $<span class="PRICE">__PRICE__</span> once</a><button class="linkbtn" id="moveWallKey" type="button">Already have a key?</button></div></div>
+
       <div class="pay" id="pay">
         <div>
           <h3>Move everything with Pro</h3>
@@ -292,7 +305,9 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
       </div>
     </section>
   </div>
-  <div class="paid" id="paidBanner" hidden><span id="paidText"></span></div>
+  <div class="paid" id="paidBanner" hidden><span id="paidText"></span>
+    <div class="keybox" id="paidKeyBox" hidden><input type="text" id="paidKey" readonly aria-label="Your license key"><button type="button" class="btn plain small" id="paidCopy">Copy license key</button></div>
+  </div>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -323,7 +338,7 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
   <h2>Free backup. One price to move.</h2>
   <div class="pricing">
     <div><span>Free</span><b>$0</b><ul><li>Scan every list and task</li><li>Full backup: CSV, Markdown, JSON, printable page</li><li>Move up to <span class="FREE_N">__FREE_N__</span> tasks from one list<span class="gReview"> to Apple Reminders or Things 3</span><span class="gDone"> to any app</span></li><li>Todoist CSV files</li></ul></div>
-    <div class="hi"><span>Pro · one-time</span><b>$<span class="PRICE">__PRICE__</span></b><ul><li>Move all lists and tasks</li><li>Google Tasks, Apple Reminders and Things 3</li><li>Steps, notes, due dates and completed history</li><li>Use it on 3 devices · no subscription</li><li>License key emailed to you · 14-day refund</li></ul></div>
+    <div class="hi"><span>Pro · one-time</span><b>$<span class="PRICE">__PRICE__</span></b><ul><li>Move all lists and tasks</li><li>Google Tasks, Apple Reminders and Things 3</li><li>Steps, notes, due dates and completed history</li><li>Use it on up to 10 browsers · no subscription</li><li>License key emailed to you · 14-day refund</li></ul></div>
   </div>
 </div></section>
 
@@ -377,35 +392,53 @@ const srcLabel = () => { try { const s = String(sessionStorage.getItem("found-sr
 // singlePage: Dodo one-page checkout, Apple Pay / Google Pay at the top and only country + postcode (the default two-page checkout hides them behind a details form).
 const buyUrl = () => { const src = srcLabel();
   return NO_SHOP ? "" : `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&singlePage=true&redirect_url=${encodeURIComponent(SITE + "?unlock=1" + (src ? "&from=" + encodeURIComponent(src) : ""))}`; };
-const setBuy = () => { $("buy").href = buyUrl() || "#"; };
+const setBuy = () => { const u = buyUrl() || "#"; $("buy").href = u; $("moveWallBuy").href = u; };
 setBuy(); addEventListener("load", setBuy);   // /found.js (deferred) sets the source label before the load event
 // mousedown / touchstart / focus: also right for middle-click, "open in new tab" and keyboard Enter.
-["mousedown", "touchstart", "focus"].forEach(ev => $("buy").addEventListener(ev, setBuy, { passive: true }));
-$("buy").addEventListener("click", () => { setBuy(); step("buy"); });
-function setPro(v) { PRO = v; $("pay").hidden = v; $("freeBox").hidden = v; $("proBox").hidden = !v; $("gProOnly").hidden = v; $("goGoogle").textContent = GOOGLE_REVIEW && !v ? "Move to Google Tasks with Pro" : "Connect Google Tasks & move"; }
+["buy", "moveWallBuy"].forEach(id => ["mousedown", "touchstart", "focus"].forEach(ev => $(id).addEventListener(ev, setBuy, { passive: true })));
+// Which notice the inline buy button sits in (step detail must match /api/hit's ^[a-z0-9-]{1,24}$).
+let wallKind = "move";
+$("buy").addEventListener("click", () => { setBuy(); step("buy", "pro-box"); });
+$("moveWallBuy").addEventListener("click", () => { setBuy(); step("buy", "wall-" + wallKind); });
+$("moveWallKey").onclick = () => { $("key").scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }); $("key").focus({ preventScroll: true }); };
+function setPro(v) { PRO = v; $("pay").hidden = v; $("freeBox").hidden = v; $("proBox").hidden = !v; $("gProOnly").hidden = v; $("goGoogle").textContent = GOOGLE_REVIEW && !v ? "Move to Google Tasks with Pro" : "Connect Google Tasks & move";
+  if (v) { $("moveWallCta").hidden = true; $("scanHint").hidden = true;
+    if ($("aStatus").classList.contains("err")) status("Pro is unlocked: download the Reminders import file again to get every selected task.", "ok", $("aStatus")); } }
 async function activate(key, where) {
   where.textContent = "Checking your key…"; where.className = "";
   try {
     const r = await (await fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "activate", license_key: key, name: "web " + new Date().toISOString().slice(0, 10) }) })).json();
     if (r.ok) { store.set({ key, id: r.id, at: Date.now() }); setPro(true); step("paid", where.id === "paidText" ? "checkout" : "manual"); where.textContent = "Pro is unlocked on this browser. Thank you!"; where.className = "ok"; return true; }
-    where.textContent = { not_found: "That key wasn't found. Check it against the email from Dodo Payments.", inactive: "That key isn't active. If you were refunded, it has been switched off.", limit: "This key is already active on 3 browsers. Email hello@yansquared.com and we'll reset it.", wrong_product: "That key is for a different product." }[r.error] || "Couldn't check the key right now. Please try again in a minute.";
+    where.textContent = { not_found: "That key wasn't found. Check it against the email from Dodo Payments.", inactive: "That key isn't active. If you were refunded, it has been switched off.", limit: "This key is already active on 10 browsers, the most it allows. Email hello@yansquared.com and we'll reset it.", wrong_product: "That key is for a different product." }[r.error] || "Couldn't check the key right now. Please try again in a minute.";
     where.className = "err";
   } catch (e) { where.textContent = "Couldn't reach the license check. Are you online?"; where.className = "err"; }
   return false;
 }
 $("keyGo").onclick = () => {
   const k = $("key").value.trim(); if (!k) return;
-  // Already unlocked with this exact key: don't activate again, which would use up another of its 3 browsers.
+  // Already unlocked with this exact key: don't activate again, which would use up another of its (up to 10) browsers.
   const saved = store.get();
   if (saved && saved.key === k) { setPro(true); refreshFree(); $("keyMsg").textContent = "Pro is already unlocked on this browser."; $("keyMsg").className = "ok"; return; }
   activate(k, $("keyMsg"));
 };
-// Unlocked in another tab (for example the checkout return): this tab follows. The storage event covers
-// most browsers; returning to the tab covers the ones where it didn't arrive.
-const syncPro = () => { if (!PRO && store.get()) { setPro(true); refreshFree(); } };
-window.addEventListener("storage", e => { if (e.key === LKEY && e.newValue) { setPro(true); refreshFree(); } });
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncPro(); });
-window.addEventListener("focus", syncPro);
+// Unlocked in another tab (for example the checkout return): this tab, with its scanned tasks, follows. The
+// storage event covers most browsers; coming back to the tab (focus, visible, back/forward cache) covers the
+// rest. Only reads localStorage, never calls /api/license, so focus changes can't hit its rate limit.
+function recheck() { if (!PRO && store.get()) { setPro(true); refreshFree(); } }
+window.addEventListener("storage", e => { if (e.key === LKEY && e.newValue) recheck(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") recheck(); });
+window.addEventListener("focus", recheck);
+window.addEventListener("pageshow", recheck);
+// Copy the key shown after checkout: Clipboard API, then the older execCommand for browsers without it.
+$("paidCopy").onclick = async () => {
+  const b = $("paidCopy"), v = $("paidKey").value; if (!v) return;
+  let ok = false;
+  try { await navigator.clipboard.writeText(v); ok = true; } catch (e) {}
+  if (!ok) { try { $("paidKey").select(); ok = document.execCommand("copy"); } catch (e) {} }
+  if (!ok) $("paidKey").select();
+  b.textContent = ok ? "Copied" : "Selected: press Ctrl+C / ⌘C";
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "Copy license key"; }, 2500);
+};
 
 // ── UI helpers ────────────────────────────────────────────────────────────────
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -567,9 +600,13 @@ async function scan(token, account) {
 }
 
 // ── Show what was found ──────────────────────────────────────────────────────
-function show(m) {
+function show(m, sample) {
   MODEL = m; GDONE.clear();
   const s = m.stats;
+  hideWall(); $("aStatus").textContent = "";
+  // A real account with more than the free move covers: say so calmly up front. Backups stay free and complete.
+  $("scanHint").hidden = PRO || sample || s.tasks <= FREE_N;
+  $("scanHint").textContent = $("scanHint").hidden ? "" : `We found ${plural(s.tasks, "task")} in ${plural(s.lists, "list")}. The backups above are free and include all of them. A free move covers ${FREE_N} tasks from one list; Pro moves every one of them for $${PRICE} once.`;
   $("stats").innerHTML = [[s.lists, "lists"], [s.tasks, "tasks"], [s.steps, "steps"], [s.open, "still open"]].map(([n, w]) => `<div><b data-n="${n}">${n.toLocaleString("en")}</b><span>${w}</span></div>`).join("")
     + `<div style="grid-column:1/-1;border-style:dashed;font-size:15px">${plural(s.done, "completed task")} · ${plural(s.due, "due date")} · ${plural(s.recurring, "repeating task")} · ${plural(s.reminders, "reminder")} · ${plural(s.notes, "task")} with notes${s.attachments ? ` · ${plural(s.attachments, "task")} with file attachments (files aren't moved; save them from To Do)` : ""}</div>`;
   $("lists").innerHTML = m.lists.map(l => { const open = l.tasks.filter(t => !t.completed).length;
@@ -615,8 +652,35 @@ function refreshFree() {
   const total = sel.stats.tasks;
   $("freeNote").textContent = total > FREE_N ? ` Pro moves all ${total.toLocaleString("en")} selected tasks for $${PRICE}.` : "";
   setPro(PRO);
+  // The selection changed: keep an open free-limit notice's numbers right, or close it if nothing is left behind.
+  if (!$("moveWallCta").hidden) { const t = wallText(wallKind); if (t) $("moveWallText").textContent = t; else hideWall(); }
 }
-$("lists").addEventListener("change", refreshFree); $("withDone").addEventListener("change", refreshFree);
+// ── Free-limit notice (#moveWallCta) ──
+// What a free move would leave behind: everything selected vs what forMove() gives a free user.
+function leftBehind() {
+  if (PRO || !MODEL) return null;
+  const sel = selection(), m = forMove();
+  const full = sel.stats.tasks, moved = m.stats.tasks;
+  return full > moved ? { full, moved, left: full - moved, lists: Math.max(1, sel.lists.filter(l => l.tasks.length).length) } : null;
+}
+function wallText(kind) {
+  // While Google reviews the app, Google Tasks isn't in the free move at all: every selected task needs Pro.
+  if (kind === "google" && GOOGLE_REVIEW) { const n = PRO || !MODEL ? 0 : selection().stats.tasks;
+    return n ? `Move all ${n.toLocaleString("en")} selected tasks directly to Google Tasks with Pro ($${PRICE} once, 14-day refund).` : ""; }
+  const w = leftBehind(); if (!w) return "";
+  const all = w.full.toLocaleString("en"), ls = `${w.lists} list${w.lists > 1 ? "s" : ""}`;
+  if (kind === "google") return `Move all ${all} selected tasks directly to Google Tasks with Pro ($${PRICE} once, 14-day refund).`;
+  if (kind === "things") return `These free Things buttons cover ${w.moved.toLocaleString("en")} of your ${all} selected tasks (${ls}), so ${w.left.toLocaleString("en")} are left behind. Unlock Pro ($${PRICE} once) to send every task with checklists, notes and deadlines.`;
+  return `This free file only includes the first ${w.moved.toLocaleString("en")} of ${all} selected tasks (${ls}). Unlock Pro ($${PRICE} once) to move every task with steps, notes and dates.`;
+}
+function showWall(kind, scroll) {
+  const t = wallText(kind); if (!t) { hideWall(); return; }
+  wallKind = kind; setBuy();
+  $("moveWallText").textContent = t; $("moveWallCta").hidden = false;
+  if (scroll) $("moveWallCta").scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" });
+}
+function hideWall() { $("moveWallCta").hidden = true; $("moveWallText").textContent = ""; }
+$("lists").addEventListener("change", refreshFree); $("withDone").addEventListener("change", refreshFree); $("freeList").addEventListener("change", refreshFree);
 $("all").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = true); refreshFree(); };
 $("none").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = false); refreshFree(); };
 $("signin").onclick = signIn;
@@ -624,7 +688,8 @@ $("signout").onclick = () => {
   MODEL = null; GDONE.clear(); $("result").hidden = $("after").hidden = $("signout").hidden = true;
   // Empty everything that showed your tasks or list names, not just hide it.
   ["stats", "lists", "freeList", "thingsLinks", "gLog"].forEach(id => $(id).innerHTML = "");
-  $("gStatus").textContent = ""; progress(null, $("gProgress"));
+  $("gStatus").textContent = ""; $("aStatus").textContent = ""; progress(null, $("gProgress"));
+  hideWall(); $("scanHint").hidden = true; $("scanHint").textContent = "";
   status("Forgotten. Nothing from your To Do is left in this page.");
 };
 function demo() {
@@ -642,7 +707,7 @@ function demo() {
       T("Check in online", { dueDateTime: d("2026-12-19"), linkedResources: [{ webUrl: "https://example.com/booking", displayName: "Booking" }] })] },
     { list: { id: "d4", displayName: "Work" }, tasks: [T("Quarterly report", { dueDateTime: d("2026-12-12"), categories: ["Red category"], checklistItems: [{ displayName: "Numbers", isChecked: true }, { displayName: "Charts" }] }), T("1:1 notes", { recurrence: { pattern: { type: "weekly", interval: 1, daysOfWeek: ["monday"] }, range: { type: "noEnd" } } })] },
   ];
-  show(CORE.buildModel(lists, { name: "Sample", email: "" }));
+  show(CORE.buildModel(lists, { name: "Sample", email: "" }), true);
   step("demo");
   status("This is sample data. Sign in with Microsoft to see your own lists.", "ok");
   location.hash = "#app";
@@ -663,7 +728,12 @@ document.querySelectorAll("[data-dl]").forEach(b => b.onclick = () => {
 
 // ── Tabs ─────────────────────────────────────────────────────────────────────
 const tabs = [...document.querySelectorAll('[role="tab"]')];
-tabs.forEach(t => t.onclick = () => { tabs.forEach(x => { x.setAttribute("aria-selected", x === t); $(x.getAttribute("aria-controls")).hidden = x !== t; }); });
+const selectTab = t => tabs.forEach(x => { x.setAttribute("aria-selected", x === t); $(x.getAttribute("aria-controls")).hidden = x !== t; });
+tabs.forEach(t => t.onclick = () => selectTab(t));
+// Open the tab that fits this device: Apple Reminders on a Mac, iPhone or iPad (iPadOS reports "MacIntel"),
+// Google Tasks everywhere else (Windows, including the Microsoft Store app, Android, Linux, ChromeOS), where the
+// Mac-only Terminal steps don't apply. No scroll; clicking any tab still works, and ?review-demo picks its own.
+try { if (!/(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent)) selectTab($("tab-google")); } catch (e) {}
 document.querySelectorAll("[data-tab]").forEach(a => a.onclick = e => { e.preventDefault(); $(a.dataset.tab).click(); $(a.dataset.tab).scrollIntoView({ block: "center", behavior: "smooth" }); });
 
 function freeNotice(m) { return !PRO && m.partial ? ` (free: first ${FREE_N} tasks of this list)` : ""; }
@@ -675,12 +745,17 @@ $("goApple").onclick = () => {
   const m = forMove(); if (!m.stats.tasks) { alert("Nothing selected to move."); return; }
   moveStep(m, "reminders");
   download("import-to-reminders.js", CORE.remindersScript(m).replace("__SITE_NAME__", "MoveMyTodo (" + SITE + ")"), "text/javascript;charset=utf-8");
+  const w = leftBehind();
+  status(w ? `Downloaded import-to-reminders.js with ${plural(w.moved, "task")} (the free limit). The other ${w.left.toLocaleString("en")} selected tasks aren't in this file; see below.`
+    : `Downloaded import-to-reminders.js with ${plural(m.stats.tasks, "task")}. Now run the command below on your Mac.`, w ? "err" : "ok", $("aStatus"));
+  if (w) showWall("reminders"); else hideWall();
 };
 $("goThings").onclick = () => {
   const m = forMove(); if (!m.stats.tasks) { alert("Nothing selected to move."); return; }
   moveStep(m, "things");
   $("thingsLinks").innerHTML = m.lists.filter(l => l.tasks.length).flatMap(l => CORE.thingsChunks(l, 40).map((u, i, a) => `<a class="btn plain small" href="${CORE.esc(u)}">Add “${CORE.esc(l.name)}”${a.length > 1 ? ` part ${i + 1}/${a.length}` : ""}</a>`)).join("")
     + `<p style="width:100%;font-size:14.5px;color:var(--soft);margin:6px 0 0">Tap one button at a time and wait for Things to finish.${freeNotice(m)}</p>`;
+  if (leftBehind()) showWall("things"); else hideWall();
 };
 
 $("thingsLinks").addEventListener("click", e => { if (e.target.closest("a")) { step("moved", "things-" + (PRO ? "pro" : "free")); if (window.Found) Found.ask(); } });
@@ -753,9 +828,10 @@ $("goGoogle").onclick = async () => {
   if (GOOGLE_REVIEW && !PRO) {
     step("wall", "google");
     status(`Google Tasks is part of Pro until Google finishes verifying MoveMyTodo. Unlock Pro below ($${PRICE}, 14-day refund), or move ${FREE_N} tasks free to Apple Reminders or Things 3.`, "err", $("gStatus"));
-    $("pay").scrollIntoView({ block: "center", behavior: "smooth" }); return;
+    showWall("google", true); return;   // personalised notice with the buy button, scrolled into view
   }
   moveStep(m, "google");
+  if (!PRO && leftBehind()) showWall("google"); else hideWall();
   const btn = $("goGoogle"); btn.disabled = true; $("gLog").innerHTML = "";
   if (REVIEW_DEMO) { googleRedirect(); return; }
   try {
@@ -849,7 +925,9 @@ if (qs.get("license_key")) {
   const key = qs.get("license_key").split(",")[0];
   history.replaceState(null, "", location.pathname);
   $("paidBanner").hidden = false; $("paidText").textContent = "Payment received — unlocking Pro…";
-  activate(key, $("paidText")).then(ok => { if (ok) $("paidText").innerHTML = `Pro is unlocked. If your tasks are open in another tab, it has unlocked there too. Your key (also emailed to you): <code>${CORE.esc(key)}</code>`; });
+  // Show the key straight away, so it can be copied even if this browser can't activate it.
+  $("paidKey").value = key; $("paidKeyBox").hidden = false;
+  activate(key, $("paidText")).then(ok => { if (ok) $("paidText").textContent = "Pro is unlocked. If your tasks are open in another tab, it has unlocked there too. Your license key (also emailed to you by Dodo Payments):"; });
 } else if (qs.get("unlock")) {
   // Back from checkout without a key: either the payment didn't go through, or the key comes by email.
   history.replaceState(null, "", location.pathname);

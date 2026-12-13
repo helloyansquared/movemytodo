@@ -5,7 +5,7 @@
 # Todoist's, TickTick's, Cultured Code's, Superlist's and Apple's own pages.
 PUBLISHED = "2026-11-26"
 LAST_UPDATED = "2026-11-26"   # about, terms; a guide with its own "updated" uses that
-HOME_UPDATED = "2026-12-10"   # 12-10: Things / Google order / Todoist split copy, compare table, Google FAQ note (12-06: New Year guides, Todoist date)
+HOME_UPDATED = "2026-12-13"   # 12-13: Pro works on up to 10 browsers, smart default tab, free-limit notices. 12-10: Things / Google order / Todoist split copy, compare table, Google FAQ note (12-06: New Year guides, Todoist date)
 PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
 CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export status, Planner table, Todoist importer table
 # What each destination app can take through an import (compare table note, alternatives table): not re-checked on
