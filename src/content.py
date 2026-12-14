@@ -11,6 +11,11 @@ CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export sta
 # What each destination app can take through an import (compare table note, alternatives table): not re-checked on
 # 6 December 2026 (Google Tasks having no import is a claim of absence), so it keeps its own date.
 APPS_CHECKED = "26 November 2026"
+# Notion Help (CSV import) and TickTick Help (Microsoft To Do import) facts on the Notion and TickTick guides.
+GUIDES_CHECKED = "14 December 2026"
+TICKTICK_HELP_BACKUP = "https://help.ticktick.com/articles/7055781405648748544"   # "Data Backup and Import"
+TICKTICK_HELP_IMPORT = "https://help.ticktick.com/articles/7055781474263367680"   # "Import from Other Apps"
+MS_STORE = "https://apps.microsoft.com/detail/9n08h3r2q7pk"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/movemytodo"
 PRICE = "6.99"
@@ -118,6 +123,22 @@ QA = {
                      "Yes. Todoist says its importer works on every plan, including the free Beginner plan. Each To Do list becomes a Todoist project, and the Beginner plan allows 5 active personal projects, so pick up to 5 lists, merge small ones first, or upgrade. Every Todoist plan allows 300 active tasks per project."),
     "todoist_repeat": ("Do repeating tasks and reminders move to Todoist?",
                        "Mostly. Todoist's importer copies due dates, reminders and steps; a repeating task whose schedule Todoist can't match arrives as a one-time task, and reminders or files over your plan's limits are skipped. Todoist emails a summary of what changed."),
+    "notion": ("Can I import Microsoft To Do into Notion?",
+               "Yes, through a CSV file. Download MoveMyTodo's free CSV backup, then in Notion on desktop or the web choose Settings → Import in the sidebar, or type /import on a page, and pick the file. Each task becomes a page in a Notion database and each column becomes a property. Notion's CSV import isn't available in its mobile apps."),
+    "csv_cols": ("What columns are in MoveMyTodo's CSV backup?",
+                 "Sixteen: List, Title, Status, Due date, Reminder, Repeats, Important, Start date, Steps, Steps done, Notes, Categories, Links, Has attachments, Created and Completed. There's one row per task, and the file opens in Excel, Google Sheets, Notion or any app that reads CSV."),
+    "notion_again": ("If I import the CSV into Notion again, does it update my tasks?",
+                     "No. A standard CSV import adds new rows and doesn't update the ones already there, so importing the same file twice gives you two copies of each task. Import once when you're ready, or delete the first database before importing a newer file."),
+    "obsidian": ("Can I export Microsoft To Do to Obsidian?",
+                 "Yes. MoveMyTodo's free Markdown backup is one .md file with a heading for each To Do list and every task as a Markdown checkbox, with steps as indented checkboxes and notes as quotes. Put it in your vault folder and Obsidian opens it like any other note, with no plugin needed."),
+    "obsidian_sync": ("Will Obsidian stay in sync with Microsoft To Do?",
+                      "No. The Markdown file is a one-time copy. Ticking a box in Obsidian doesn't change To Do, and tasks you add to To Do later aren't in the file. Download a fresh file if you need a newer copy."),
+    "ticktick": ("Can TickTick import Microsoft To Do?",
+                 "Yes. TickTick has its own Microsoft To Do importer. On the web, click your avatar in the top left, then Settings → Integrations & Import, and choose Microsoft To Do; in TickTick's iPhone and Android apps it's under Settings → Import & Integration. Download a backup of your lists first, so you keep a copy outside both apps."),
+    "ticktick_sync": ("Does TickTick keep syncing with Microsoft To Do after the import?",
+                      "No. It's a one-time import, not a live sync: tasks you add or change in To Do afterwards don't show up in TickTick. Import when you're ready to switch, and add new tasks in TickTick from then on."),
+    "ticktick_limits": ("Will all my lists fit on TickTick's free plan?",
+                        "It depends on how many lists and tasks you have. TickTick's free and Premium plans have different limits on lists and tasks, and plans change, so check TickTick's current limits before importing a big account. Merging small lists in To Do first, or importing only the lists you still use, helps you stay under them."),
     "after": ("What if I wait until after June 30, 2027?",
               "The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing."),
 }
@@ -141,8 +162,11 @@ PAGES = [
 <li>Check the numbers (lists, tasks, steps) and untick any lists you don't want. Download the free CSV backup while you're there.</li>
 <li>In <b>Move to your new app</b>, choose <b>Google Tasks</b> and click <b>Connect Google Tasks &amp; move</b>.""" + (f""" {GOOGLE_NOTE} Until you unlock Pro, the button reads <b>Move to Google Tasks with Pro</b>; after you unlock it, it reads <b>Connect Google Tasks &amp; move</b>.""" if GOOGLE_REVIEW else "") + """</li>
 <li>Pick your Google account and allow access to Google Tasks. """ + ("""While Google's review of MoveMyTodo isn't finished, Google first shows an extra screen saying “Google hasn't verified this app”; choose <b>Advanced</b> there to continue. """ if GOOGLE_REVIEW else "") + """The lists appear in Google Tasks as they're written; a big account takes a few minutes.</li>
-<li>Open <a href="https://tasks.google.com/">tasks.google.com</a>, Gmail's side panel or the Google Tasks app to check them.</li>
+<li>Open <a href="https://tasks.google.com/">tasks.google.com</a>, Gmail's side panel or the Google Tasks app on Android or iPhone to check them. Tasks with a due date also show in Google Calendar on that day.</li>
 </ol>
+""" + ("" if GOOGLE_REVIEW else """<p style="overflow-wrap:anywhere">Google has verified MoveMyTodo for one permission only: Google Tasks (<code>https://www.googleapis.com/auth/tasks</code>). It doesn't ask for Gmail, Drive or Calendar. It reads the names of your existing task lists, so a new list never takes the name of one you already have, and it only adds lists and tasks: nothing already in Google Tasks is changed or deleted.</p>
+<p>You can move up to """ + str(FREE_N) + """ tasks from one list for free to see how they arrive. Moving every list is part of MoveMyTodo Pro, $""" + PRICE + """ once.</p>
+""") + """<p>On Windows you can also open MoveMyTodo from the <a href=\"""" + MS_STORE + """\">Microsoft Store</a>; it's the same tool as this website. Any current web browser works too.</p>
 <h2>What carries over</h2>
 <table class="facts"><caption>Microsoft To Do → Google Tasks</caption>
 <tr><th scope="row">Lists</th><td>A new Google Tasks list for each To Do list. If you already have a list with the same name, the new one is called “… (from To Do)”.</td></tr>
@@ -204,7 +228,7 @@ PAGES = [
     "h1": "How to export Microsoft To Do (free)",
     "answer": f"Microsoft To Do has no export button, and the export Microsoft promised before the June 30, 2027 shutdown isn't available yet (checked {CHECKED}). MoveMyTodo reads your lists through Microsoft's official API, read-only, and downloads them for free as CSV for Excel or Google Sheets, Markdown, JSON or a printable page, including steps, notes, due dates, reminders and repeat rules.",
     "faq": ["export", "official", "excel", "account", "safe", "after", "work"],
-    "links": ["microsoft-to-do-shutting-down", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-apple-reminders"],
+    "links": ["microsoft-to-do-shutting-down", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-apple-reminders", "microsoft-to-do-to-notion", "microsoft-to-do-to-obsidian"],
     "body": """
 <h2>Steps</h2>
 <ol>
@@ -303,25 +327,25 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-alternatives",
-    "updated": "2026-12-06",
+    "updated": "2026-12-14",
     "crumb": "To Do alternatives",
     "title": "Microsoft To Do Alternatives: Where to Go and How Your Tasks Get There",
     "description": "Microsoft To Do retires June 30, 2027. Compare Todoist, TickTick, Superlist, Google Tasks, Apple Reminders, Things 3 and Planner by how your existing lists get there.",
     "h1": "Microsoft To Do alternatives, compared by how your tasks get there",
     "answer": "Every to-do app can replace Microsoft To Do; the hard part is bringing years of lists with you. Todoist and TickTick have free To Do importers and Superlist can sync with To Do, while Google Tasks, Apple Reminders and Things 3 have no importer, which is the gap MoveMyTodo fills. Work and school accounts are pointed to Planner, but existing tasks aren't copied into it.",
     "faq": ["best", "migrate", "todoist", "after"],
-    "links": ["microsoft-to-do-shutting-down", "microsoft-to-do-to-todoist", "microsoft-to-do-to-planner", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-things-3"],
+    "links": ["microsoft-to-do-shutting-down", "microsoft-to-do-to-todoist", "microsoft-to-do-to-ticktick", "microsoft-to-do-to-planner", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-things-3", "microsoft-to-do-to-notion", "microsoft-to-do-to-obsidian"],
     "body": """
 <h2>How your lists get to each app</h2>
 <div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">App</th><th scope="col">How To Do lists get there</th><th scope="col">Good fit if you</th></tr></thead><tbody>
 <tr><th scope="row">Todoist</th><td>Its own free importer (since November 20, 2026): pick lists, and due dates, reminders and steps come along. <a href="/microsoft-to-do-to-todoist/">Step by step</a>.</td><td>Want natural-language dates, filters and apps everywhere.</td></tr>
-<tr><th scope="row">TickTick</th><td>Its own importer in the web app: Settings → Integrations &amp; Import → Microsoft To Do.</td><td>Want a calendar view, habits and a timer in one app.</td></tr>
+<tr><th scope="row">TickTick</th><td>Its own importer in the web app: Settings → Integrations &amp; Import → Microsoft To Do. <a href="/microsoft-to-do-to-ticktick/">Step by step</a>.</td><td>Want a calendar view, habits and a timer in one app.</td></tr>
 <tr><th scope="row">Superlist</th><td>A live two-way sync with To Do for the lists you choose (titles, completion and due dates).</td><td>Liked Wunderlist; it's made by Wunderlist's original team.</td></tr>
 <tr><th scope="row">Google Tasks</th><td>No importer. <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> writes your lists through Google's Tasks API.</td><td>Live in Gmail, Google Calendar or Android and want it free and simple.</td></tr>
 <tr><th scope="row">Apple Reminders</th><td>No importer. <a href="/microsoft-to-do-to-apple-reminders/">MoveMyTodo</a> makes a Mac import file; on iPhone there's a free route through an Outlook account.</td><td>Use iPhone, iPad and Mac and want it free and built in.</td></tr>
 <tr><th scope="row">Things 3</th><td>No To Do importer. <a href="/microsoft-to-do-to-things-3/">MoveMyTodo</a> sends lists to Things as projects; or go through Reminders.</td><td>Are on Apple devices and want a carefully designed paid app.</td></tr>
 <tr><th scope="row">Microsoft Planner</th><td>Work and school accounts only. Existing To Do tasks are not copied in; they stay visible in Planner until June 30, 2027. <a href="/microsoft-to-do-to-planner/">What moves</a>.</td><td>Have a work account and your organisation uses Planner.</td></tr>
-<tr><th scope="row">Notion, Excel, Obsidian</th><td>Import the free CSV or Markdown <a href="/export-microsoft-to-do/">backup</a>.</td><td>Want tasks inside notes or a spreadsheet.</td></tr>
+<tr><th scope="row">Notion, Excel, Obsidian</th><td>Import the free CSV or Markdown <a href="/export-microsoft-to-do/">backup</a>: <a href="/microsoft-to-do-to-notion/">CSV into Notion</a>, <a href="/microsoft-to-do-to-obsidian/">Markdown into Obsidian</a>.</td><td>Want tasks inside notes or a spreadsheet.</td></tr>
 </tbody></table></div>
 <p>Checked """ + APPS_CHECKED + """. Apps change their import options; check the app's own help pages before you rely on one.</p>
 <h2>Three questions to decide</h2>
@@ -406,6 +430,165 @@ PAGES = [
 </ul>
 <h2>If the importer doesn't fit</h2>
 <p>If your organisation blocks the Todoist app on your work account, or you'd rather not connect Todoist to your Microsoft account, <a href="/#app">MoveMyTodo</a> makes a Todoist CSV file for each list, free. In Todoist, open a project, open the project menu (⋯), choose <b>Import &amp; export → Import from CSV</b>, and pick the file.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-to-ticktick",
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "crumb": "To Do → TickTick",
+    "title": "How to Move Microsoft To Do to TickTick (Built-In Importer)",
+    "description": "TickTick has its own Microsoft To Do importer. Where to find it on the web, iPhone and Android, what to check after importing, and why to back up first.",
+    "h1": "How to move Microsoft To Do to TickTick",
+    "answer": "TickTick has its own Microsoft To Do importer, so you don't need MoveMyTodo to get there. On the web, click your avatar in the top left, then Settings → Integrations & Import, and choose Microsoft To Do; in the iPhone and Android apps it's under Settings → Import & Integration. It's a one-time import, not a live sync. Download a free backup of your lists first, so you keep a copy that doesn't depend on either app.",
+    "faq": ["ticktick", "ticktick_sync", "ticktick_limits", "todoist", "export"],
+    "links": ["microsoft-to-do-alternatives", "microsoft-to-do-to-todoist", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
+    "body": """
+<h2>Steps</h2>
+<ol>
+<li><b>Back up first.</b> Download a free <a href="/export-microsoft-to-do/">backup of all your lists</a> (CSV, Markdown or JSON). It's your reference for checking the import, and a copy you keep whichever app you end up in.</li>
+<li><b>On the web:</b> sign in at <a href="https://ticktick.com/">ticktick.com</a>, click your avatar in the top left, then <b>Settings → Integrations &amp; Import</b>. Under <b>Import</b>, choose <b>Microsoft To Do</b> (TickTick labels it “Microsoft Todo”) and follow its prompts. TickTick's help also lists importing under <b>Settings → Account → Backup &amp; Import</b>, depending on the layout you see.</li>
+<li><b>On iPhone or Android:</b> open TickTick, then <b>Settings → Import &amp; Integration → Microsoft To Do</b>.</li>
+<li><b>Check the result against your backup.</b> Count the tasks in a couple of lists, and open a few tasks that have steps, due dates, repeats and notes.</li>
+</ol>
+<h2>At a glance</h2>
+<table class="facts"><caption>Microsoft To Do → TickTick (checked """ + GUIDES_CHECKED + """)</caption>
+<tr><th scope="row">Importer</th><td>TickTick's own, built in. Choose Microsoft To Do and follow its prompts.</td></tr>
+<tr><th scope="row">Web</th><td>Avatar (top left) → Settings → Integrations &amp; Import → Microsoft To Do.</td></tr>
+<tr><th scope="row">iPhone and Android</th><td>Settings → Import &amp; Integration → Microsoft To Do.</td></tr>
+<tr><th scope="row">Sync</th><td>None. It copies your tasks once; anything you change in To Do afterwards stays in To Do.</td></tr>
+<tr><th scope="row">What carries over</th><td>The TickTick Help pages we checked don't list which To Do fields come across, so check a few tasks after importing.</td></tr>
+<tr><th scope="row">Plan limits</th><td>TickTick's free and Premium plans have different limits on lists and tasks. Check TickTick's current limits before importing a large account.</td></tr>
+</table>
+<p class="src">Source: TickTick Help, <a href=\"""" + TICKTICK_HELP_BACKUP + """\">“Data Backup and Import”</a> and <a href=\"""" + TICKTICK_HELP_IMPORT + """\">“Import from Other Apps”</a>.</p>
+<h2>Before you import</h2>
+<ul>
+<li><b>Plan limits.</b> With many lists, merge small ones in To Do first, or import only the lists you still use, so you stay inside TickTick's limits for your plan.</li>
+<li><b>Shared lists.</b> Sharing doesn't move with any import. Re-share the lists in TickTick with the same people.</li>
+<li><b>File attachments.</b> Save the files you need from To Do before June 30, 2027; the backup marks which tasks have them.</li>
+<li><b>Work or school accounts.</b> Some organisations only let you sign in to apps an admin has approved, and that applies to outside tools in general, MoveMyTodo included. If you see an admin-approval message, ask your IT team.</li>
+</ul>
+<h2>Where MoveMyTodo fits</h2>
+<p>For TickTick, only as the backup. MoveMyTodo doesn't make a TickTick import file and can't write to TickTick; TickTick's own importer does the move. What MoveMyTodo adds is a free, read-only copy of every list, step, note, due date and repeat rule, as CSV, Markdown or JSON, so you have something to check the import against and a copy that stays yours after June 30, 2027.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-to-notion",
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "crumb": "To Do → Notion",
+    "title": "How to Move Microsoft To Do to Notion (Free CSV Import)",
+    "description": "Move Microsoft To Do into a Notion database with a free CSV: one page per task, 16 columns as properties. Import steps, property types, and an Active view.",
+    "h1": "How to move Microsoft To Do to Notion",
+    "answer": "The simplest way to bring Microsoft To Do into Notion is a CSV file. MoveMyTodo downloads every list as a free CSV (read-only sign-in, no task limit), and Notion's CSV import, on desktop or the web, turns it into a database: one page per task, with 16 columns such as List, Status, Due date, Steps and Notes as properties you can sort, filter and turn into Select or Date fields.",
+    "faq": ["notion", "csv_cols", "notion_again", "safe", "cost"],
+    "links": ["export-microsoft-to-do", "microsoft-to-do-to-obsidian", "microsoft-to-do-alternatives", "microsoft-to-do-shutting-down"],
+    "body": """
+<h2>Steps</h2>
+<ol>
+<li>On <a href="/#app">MoveMyTodo</a>, click <b>Sign in with Microsoft</b> and allow read access to your tasks.</li>
+<li>Untick any lists you don't want. If you only want open tasks in Notion, untick <b>Include completed tasks</b>.</li>
+<li>Click <b>CSV for Excel / Sheets</b>. The CSV backup is free, with no limit on lists or tasks.</li>
+<li>Open Notion on your computer or on the web (CSV import isn't available in Notion's mobile apps) and start an import in one of three ways: <b>Settings → Import</b> in the sidebar; <b>•••</b> on a page → <b>More → Import → CSV</b>; or type <b>/import</b> on a page. Choose the CSV file.</li>
+<li>Notion creates a database: each row becomes a page (one per task) and each column becomes a property.</li>
+</ol>
+<h2>What's in the CSV</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Column</th><th scope="col">What it holds</th><th scope="col">Good Notion property type</th></tr></thead><tbody>
+<tr><th scope="row">List</th><td>The To Do list the task was in</td><td>Select</td></tr>
+<tr><th scope="row">Title</th><td>The task</td><td>Name (title)</td></tr>
+<tr><th scope="row">Status</th><td>“Open” or “Completed”</td><td>Select</td></tr>
+<tr><th scope="row">Due date</th><td>Due day, as 2027-01-15</td><td>Date</td></tr>
+<tr><th scope="row">Reminder</th><td>Reminder date and time, with your time zone offset</td><td>Text</td></tr>
+<tr><th scope="row">Repeats</th><td>The repeat rule in words, such as “Every 2 weeks on Mon, Wed”</td><td>Text</td></tr>
+<tr><th scope="row">Important</th><td>“Yes” for starred tasks, otherwise empty</td><td>Select</td></tr>
+<tr><th scope="row">Start date</th><td>Start day, if the task has one</td><td>Date</td></tr>
+<tr><th scope="row">Steps</th><td>All steps in one cell, one per line, marked [x] or [ ]</td><td>Text</td></tr>
+<tr><th scope="row">Steps done</th><td>A count such as “2 of 5”</td><td>Text</td></tr>
+<tr><th scope="row">Notes</th><td>The task's note as plain text</td><td>Text</td></tr>
+<tr><th scope="row">Categories</th><td>To Do categories, separated by commas</td><td>Text</td></tr>
+<tr><th scope="row">Links</th><td>Linked web addresses, one per line</td><td>Text</td></tr>
+<tr><th scope="row">Has attachments</th><td>“Yes” if the task has files in To Do (the files aren't in the CSV)</td><td>Text</td></tr>
+<tr><th scope="row">Created</th><td>When the task was created</td><td>Text</td></tr>
+<tr><th scope="row">Completed</th><td>When it was completed; empty for open tasks</td><td>Text</td></tr>
+</tbody></table></div>
+<h2>Set it up in Notion</h2>
+<ul>
+<li><b>Check the page names.</b> Every Notion database has one Name (title) property. After importing, check that it holds your task titles, not the list names. If it doesn't, open the CSV in Excel or Google Sheets, move the Title column to the front, save it as CSV and import again.</li>
+<li><b>Make List and Status Select properties.</b> Click the property's name and change its type to Select. You can then group a board by List, or colour Open and Completed.</li>
+<li><b>Make Due date a Date property</b>, so calendar and timeline views can use it.</li>
+<li><b>Add an Active view.</b> Add a table or board view with the filter Status is Open, so completed tasks stay in the database but out of your way.</li>
+<li><b>Only want open tasks at all?</b> Untick <b>Include completed tasks</b> in MoveMyTodo before downloading, and the CSV won't have them.</li>
+</ul>
+<h2>Good to know</h2>
+<ul>
+<li>A standard CSV import adds new rows; it doesn't update rows that are already there. Importing the same file twice gives two copies of each task, and To Do and Notion don't stay in sync.</li>
+<li>Reminder times and repeat rules arrive as text. Set up the ones you still need in Notion.</li>
+<li>File attachments aren't in the CSV. The Has attachments column shows which tasks had them, so you can save those files from To Do before June 30, 2027.</li>
+<li>Keep the CSV file. It's a complete copy that doesn't depend on Microsoft or Notion.</li>
+</ul>
+<p class="src">Notion facts from Notion's Help Center on importing CSV files, checked """ + GUIDES_CHECKED + """. CSV columns as MoveMyTodo writes them today.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-to-obsidian",
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "crumb": "To Do → Obsidian",
+    "title": "How to Export Microsoft To Do to Obsidian (Free Markdown)",
+    "description": "Export Microsoft To Do as one free Markdown file for Obsidian: a heading per list, tasks as checkboxes, steps and notes indented underneath. No plugin needed.",
+    "h1": "How to export Microsoft To Do to Obsidian",
+    "answer": "Obsidian reads plain Markdown files, so the simplest route is a file. MoveMyTodo downloads every Microsoft To Do list as one free .md file: a heading for each list, each task as a Markdown checkbox with its due date and other details, steps as indented checkboxes and notes as indented quotes. Put the file in your vault folder and Obsidian shows it straight away, with no plugin needed.",
+    "faq": ["obsidian", "obsidian_sync", "export", "safe", "after"],
+    "links": ["export-microsoft-to-do", "microsoft-to-do-to-notion", "microsoft-to-do-alternatives", "microsoft-to-do-shutting-down"],
+    "body": """
+<h2>Steps</h2>
+<ol>
+<li>On <a href="/#app">MoveMyTodo</a>, click <b>Sign in with Microsoft</b> and allow read access to your tasks.</li>
+<li>Untick any lists you don't want. If you only want open tasks, untick <b>Include completed tasks</b>.</li>
+<li>Click <b>Markdown</b>. One <code>.md</code> file downloads, free and with no limit on lists or tasks.</li>
+<li>Move the file into your Obsidian vault folder. Obsidian picks it up like any other note.</li>
+<li>Open it. The checkboxes work with Obsidian's own Markdown, and each list heading shows in the outline.</li>
+</ol>
+<h2>What the file looks like</h2>
+<pre><code># Microsoft To Do backup
+
+Exported 2026-12-14 · 2 lists · 5 tasks (4 open, 1 completed)
+
+## Trip to Lisbon
+
+- [ ] Book flights — due 2027-01-15 · reminder 2027-01-10 09:00 · important
+    - [x] Compare prices
+    - [ ] Pick seats
+    &gt; Window seat if possible
+    - 🔗 &lt;https://example.com/flights&gt;
+- [ ] Renew passport — due 2027-02-01
+- [x] Buy travel adapter
+
+## Home
+
+- [ ] Pay rent — due 2027-01-01 · every month on day 1 · Bills
+- [ ] Water plants
+</code></pre>
+<table class="facts"><caption>How each part of To Do is written</caption>
+<tr><th scope="row">Top of the file</th><td>A <code># Microsoft To Do backup</code> heading, the export date and task counts.</td></tr>
+<tr><th scope="row">Lists</th><td>One <code>## List name</code> heading per To Do list. A list with no tasks says <i>No tasks</i>.</td></tr>
+<tr><th scope="row">Tasks</th><td>Markdown checkboxes: <code>- [ ]</code> open, <code>- [x]</code> completed.</td></tr>
+<tr><th scope="row">Details</th><td>After the dash, in plain text: due date, reminder time, repeat rule, important, categories.</td></tr>
+<tr><th scope="row">Steps</th><td>Indented checkboxes under the task, ticked if done.</td></tr>
+<tr><th scope="row">Notes</th><td>Indented quote lines (<code>&gt;</code>) under the task.</td></tr>
+<tr><th scope="row">Links</th><td>Indented <code>- 🔗</code> lines with the web address.</td></tr>
+</table>
+<p>Characters that mean something in Markdown, such as <code>#</code> or <code>[</code>, are escaped with a backslash in task titles, so a “#” in a title doesn't turn into an Obsidian tag. Categories are written as plain words, not tags.</p>
+<h2>One note per list (optional)</h2>
+<p>The backup is one file, which is easy to search. If you'd rather have a note for each list, create a note per list and cut each <code>##</code> section into it.</p>
+<h2>Good to know</h2>
+<ul>
+<li>It's standard Markdown, so no plugin is needed. Community plugins that track tasks use their own date formats, so they won't read “due 2027-01-15” as a due date unless you edit it.</li>
+<li>It's a one-time copy, not a sync. Ticking a box in Obsidian doesn't change To Do, and MoveMyTodo doesn't keep the file up to date; download a new one when you need it.</li>
+<li>File attachments aren't in the file. Save the ones you need from To Do before June 30, 2027.</li>
+<li>The same file works in any Markdown editor, or as plain text.</li>
+</ul>
+<p class="src">File format as MoveMyTodo writes it, checked """ + GUIDES_CHECKED + """.</p>
 """
   },
   {

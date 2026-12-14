@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Move Microsoft To Do to Notion (Free CSV Import)</title>
+<meta name="description" content="Move Microsoft To Do into a Notion database with a free CSV: one page per task, 16 columns as properties. Import steps, property types, and an Active view.">
+<link rel="canonical" href="https://movemytodo.com/microsoft-to-do-to-notion/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="MoveMyTodo"><meta property="og:title" content="How to Move Microsoft To Do to Notion (Free CSV Import)"><meta property="og:description" content="Move Microsoft To Do into a Notion database with a free CSV: one page per task, 16 columns as properties. Import steps, property types, and an Active view.">
+<meta property="og:url" content="https://movemytodo.com/microsoft-to-do-to-notion/"><meta property="og:image" content="https://movemytodo.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MoveMyTodo","item":"https://movemytodo.com/"},{"@type":"ListItem","position":2,"name":"To Do → Notion","item":"https://movemytodo.com/microsoft-to-do-to-notion/"}]},{"@context":"https://schema.org","@type":"TechArticle","headline":"How to move Microsoft To Do to Notion","description":"Move Microsoft To Do into a Notion database with a free CSV: one page per task, 16 columns as properties. Import steps, property types, and an Active view.","url":"https://movemytodo.com/microsoft-to-do-to-notion/","inLanguage":"en-US","datePublished":"2026-12-14","dateModified":"2026-12-14","image":"https://movemytodo.com/og.png","author":{"@type":"Person","@id":"https://movemytodo.com/about/#maker","name":"Yan","url":"https://movemytodo.com/about/","jobTitle":"Independent developer, maker of MoveMyTodo","worksFor":{"@id":"https://movemytodo.com/#org"},"sameAs":["https://github.com/helloyansquared/movemytodo"]},"publisher":{"@type":"Organization","@id":"https://movemytodo.com/#org","name":"MoveMyTodo","url":"https://movemytodo.com/","logo":"https://movemytodo.com/logo.png","email":"hello@yansquared.com","sameAs":["https://github.com/helloyansquared/movemytodo"],"founder":{"@id":"https://movemytodo.com/about/#maker"},"parentOrganization":{"@type":"Organization","name":"YanSquared"}},"mainEntityOfPage":"https://movemytodo.com/microsoft-to-do-to-notion/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I import Microsoft To Do into Notion?","acceptedAnswer":{"@type":"Answer","text":"Yes, through a CSV file. Download MoveMyTodo's free CSV backup, then in Notion on desktop or the web choose Settings → Import in the sidebar, or type /import on a page, and pick the file. Each task becomes a page in a Notion database and each column becomes a property. Notion's CSV import isn't available in its mobile apps."}},{"@type":"Question","name":"What columns are in MoveMyTodo's CSV backup?","acceptedAnswer":{"@type":"Answer","text":"Sixteen: List, Title, Status, Due date, Reminder, Repeats, Important, Start date, Steps, Steps done, Notes, Categories, Links, Has attachments, Created and Completed. There's one row per task, and the file opens in Excel, Google Sheets, Notion or any app that reads CSV."}},{"@type":"Question","name":"If I import the CSV into Notion again, does it update my tasks?","acceptedAnswer":{"@type":"Answer","text":"No. A standard CSV import adds new rows and doesn't update the ones already there, so importing the same file twice gives you two copies of each task. Import once when you're ready, or delete the first database before importing a newer file."}},{"@type":"Question","name":"Is it safe to sign in? What can MoveMyTodo see?","acceptedAnswer":{"@type":"Answer","text":"MoveMyTodo asks Microsoft for read-only access to your tasks, so it cannot change or delete anything in To Do. Your tasks are read straight into your browser tab and are never sent to or stored on our servers. Close the tab and they're gone."}},{"@type":"Question","name":"Is MoveMyTodo free?","acceptedAnswer":{"@type":"Answer","text":"Scanning and the full backup (CSV, Markdown, JSON, printable) are free with no limits. Moving to Google Tasks, Apple Reminders or Things is free for up to 25 tasks from one list; MoveMyTodo Pro moves everything for $6.99 once."}}]}]
+</script>
+<style>@font-face{font-family:"Big Shoulders Display";src:url(/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Stencil Display";src:url(/fonts/big-shoulders-stencil-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--kraft:#e9d8b8;--paper:#fbf6ec;--ink:#1f2a44;--soft:#5b6478;--line:#d6c7a8;--tape:#f4c430;--tape2:#e0ad12;--blue:#2453c8;--green:#1e7a4f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.04;text-wrap:balance;text-transform:uppercase}
+.top{background:var(--ink);color:#fff;padding:16px 0 0}.top a{color:#fff;text-decoration:none}
+.wrap{max-width:800px;margin:0 auto;padding:0 max(4vw,18px)}
+.logo{font:800 24px/1 "Big Shoulders Stencil Display","Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.band{background:var(--kraft);border-bottom:3px solid var(--ink);margin-top:16px;padding:18px 0 30px}
+.crumbs{font-size:14px;color:#4a536b;margin:0 0 6px}.crumbs a{color:var(--ink)}
+.band h1{font-size:clamp(34px,5.4vw,54px);margin:4px 0 0}
+main{padding:28px 0 44px}.answer{font-size:19px;line-height:1.6;border-left:5px solid var(--tape);padding:4px 0 4px 16px;margin:0 0 18px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:10px;border:2px solid var(--ink);background:var(--tape);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.meta{font-size:14px;color:var(--soft);margin:16px 0 26px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:36px 0 10px}li{margin:6px 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efe6d3;padding:1px 5px;border-radius:5px}
+pre{background:var(--ink);color:#f6f0de;border-radius:10px;padding:14px;overflow:auto}pre code{background:none;color:inherit;padding:0}
+.facts,.cmp{border-collapse:collapse;width:100%;margin:12px 0;border:2px solid var(--ink);font-size:15.5px;background:#fff}.facts caption{text-align:left;color:var(--soft);font-size:13px;padding-bottom:6px}
+.facts th,.facts td,.cmp th,.cmp td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.facts th{width:30%}.cmp thead th{background:var(--ink);color:#fff}
+details{border-bottom:1.5px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center}details p{margin:2px 0 14px;color:#3c4560}
+.related{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:30px}.related ul{margin:6px 0 0;padding-left:20px}
+footer{background:var(--ink);color:#c9d0e4;font-size:14px;padding:26px 0}footer a{color:#fff}.foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.src{font-size:14px;color:var(--soft)}
+.log{padding-left:20px}.log li{margin:6px 0}.log time{font-weight:600}
+</style>
+<script src="/found.js" defer></script>
+</head>
+<body><!--email_off-->
+<header class="top"><div class="wrap"><a class="logo" href="/">MoveMyTodo</a></div>
+<div class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MoveMyTodo</a> › To Do → Notion</nav>
+  <h1>How to move Microsoft To Do to Notion</h1>
+</div></div></header>
+<main class="wrap">
+<p class="answer">The simplest way to bring Microsoft To Do into Notion is a CSV file. MoveMyTodo downloads every list as a free CSV (read-only sign-in, no task limit), and Notion's CSV import, on desktop or the web, turns it into a database: one page per task, with 16 columns such as List, Status, Due date, Steps and Notes as properties you can sort, filter and turn into Select or Date fields.</p>
+<a class="cta" href="/#app">Scan my To Do lists</a>
+<p class="meta">Last updated: <time datetime="2026-12-14">December 14, 2026</time> · Free scan and backup · Read-only sign-in</p>
+
+<h2>Steps</h2>
+<ol>
+<li>On <a href="/#app">MoveMyTodo</a>, click <b>Sign in with Microsoft</b> and allow read access to your tasks.</li>
+<li>Untick any lists you don't want. If you only want open tasks in Notion, untick <b>Include completed tasks</b>.</li>
+<li>Click <b>CSV for Excel / Sheets</b>. The CSV backup is free, with no limit on lists or tasks.</li>
+<li>Open Notion on your computer or on the web (CSV import isn't available in Notion's mobile apps) and start an import in one of three ways: <b>Settings → Import</b> in the sidebar; <b>•••</b> on a page → <b>More → Import → CSV</b>; or type <b>/import</b> on a page. Choose the CSV file.</li>
+<li>Notion creates a database: each row becomes a page (one per task) and each column becomes a property.</li>
+</ol>
+<h2>What's in the CSV</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Column</th><th scope="col">What it holds</th><th scope="col">Good Notion property type</th></tr></thead><tbody>
+<tr><th scope="row">List</th><td>The To Do list the task was in</td><td>Select</td></tr>
+<tr><th scope="row">Title</th><td>The task</td><td>Name (title)</td></tr>
+<tr><th scope="row">Status</th><td>“Open” or “Completed”</td><td>Select</td></tr>
+<tr><th scope="row">Due date</th><td>Due day, as 2027-01-15</td><td>Date</td></tr>
+<tr><th scope="row">Reminder</th><td>Reminder date and time, with your time zone offset</td><td>Text</td></tr>
+<tr><th scope="row">Repeats</th><td>The repeat rule in words, such as “Every 2 weeks on Mon, Wed”</td><td>Text</td></tr>
+<tr><th scope="row">Important</th><td>“Yes” for starred tasks, otherwise empty</td><td>Select</td></tr>
+<tr><th scope="row">Start date</th><td>Start day, if the task has one</td><td>Date</td></tr>
+<tr><th scope="row">Steps</th><td>All steps in one cell, one per line, marked [x] or [ ]</td><td>Text</td></tr>
+<tr><th scope="row">Steps done</th><td>A count such as “2 of 5”</td><td>Text</td></tr>
+<tr><th scope="row">Notes</th><td>The task's note as plain text</td><td>Text</td></tr>
+<tr><th scope="row">Categories</th><td>To Do categories, separated by commas</td><td>Text</td></tr>
+<tr><th scope="row">Links</th><td>Linked web addresses, one per line</td><td>Text</td></tr>
+<tr><th scope="row">Has attachments</th><td>“Yes” if the task has files in To Do (the files aren't in the CSV)</td><td>Text</td></tr>
+<tr><th scope="row">Created</th><td>When the task was created</td><td>Text</td></tr>
+<tr><th scope="row">Completed</th><td>When it was completed; empty for open tasks</td><td>Text</td></tr>
+</tbody></table></div>
+<h2>Set it up in Notion</h2>
+<ul>
+<li><b>Check the page names.</b> Every Notion database has one Name (title) property. After importing, check that it holds your task titles, not the list names. If it doesn't, open the CSV in Excel or Google Sheets, move the Title column to the front, save it as CSV and import again.</li>
+<li><b>Make List and Status Select properties.</b> Click the property's name and change its type to Select. You can then group a board by List, or colour Open and Completed.</li>
+<li><b>Make Due date a Date property</b>, so calendar and timeline views can use it.</li>
+<li><b>Add an Active view.</b> Add a table or board view with the filter Status is Open, so completed tasks stay in the database but out of your way.</li>
+<li><b>Only want open tasks at all?</b> Untick <b>Include completed tasks</b> in MoveMyTodo before downloading, and the CSV won't have them.</li>
+</ul>
+<h2>Good to know</h2>
+<ul>
+<li>A standard CSV import adds new rows; it doesn't update rows that are already there. Importing the same file twice gives two copies of each task, and To Do and Notion don't stay in sync.</li>
+<li>Reminder times and repeat rules arrive as text. Set up the ones you still need in Notion.</li>
+<li>File attachments aren't in the CSV. The Has attachments column shows which tasks had them, so you can save those files from To Do before June 30, 2027.</li>
+<li>Keep the CSV file. It's a complete copy that doesn't depend on Microsoft or Notion.</li>
+</ul>
+<p class="src">Notion facts from Notion's Help Center on importing CSV files, checked 14 December 2026. CSV columns as MoveMyTodo writes them today.</p>
+
+<h2>Questions</h2>
+  <details open><summary>Can I import Microsoft To Do into Notion?</summary><p>Yes, through a CSV file. Download MoveMyTodo's free CSV backup, then in Notion on desktop or the web choose Settings → Import in the sidebar, or type /import on a page, and pick the file. Each task becomes a page in a Notion database and each column becomes a property. Notion's CSV import isn't available in its mobile apps.</p></details>
+  <details open><summary>What columns are in MoveMyTodo's CSV backup?</summary><p>Sixteen: List, Title, Status, Due date, Reminder, Repeats, Important, Start date, Steps, Steps done, Notes, Categories, Links, Has attachments, Created and Completed. There's one row per task, and the file opens in Excel, Google Sheets, Notion or any app that reads CSV.</p></details>
+  <details><summary>If I import the CSV into Notion again, does it update my tasks?</summary><p>No. A standard CSV import adds new rows and doesn't update the ones already there, so importing the same file twice gives you two copies of each task. Import once when you're ready, or delete the first database before importing a newer file.</p></details>
+  <details><summary>Is it safe to sign in? What can MoveMyTodo see?</summary><p>MoveMyTodo asks Microsoft for read-only access to your tasks, so it cannot change or delete anything in To Do. Your tasks are read straight into your browser tab and are never sent to or stored on our servers. Close the tab and they're gone.</p></details>
+  <details><summary>Is MoveMyTodo free?</summary><p>Scanning and the full backup (CSV, Markdown, JSON, printable) are free with no limits. Moving to Google Tasks, Apple Reminders or Things is free for up to 25 tasks from one list; MoveMyTodo Pro moves everything for $6.99 once.</p></details>
+<aside class="related"><b>Related guides</b><ul><li><a href="/export-microsoft-to-do/">How to export Microsoft To Do (free)</a></li><li><a href="/microsoft-to-do-to-obsidian/">How to export Microsoft To Do to Obsidian</a></li><li><a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives, compared by how your tasks get there</a></li><li><a href="/microsoft-to-do-shutting-down/">Microsoft To Do is shutting down: what to do now</a></li><li><a href="/">MoveMyTodo: move Microsoft To Do to Google Tasks or Apple Reminders</a></li></ul></aside>
+</main>
+<footer><div class="wrap"><nav class="foot" aria-label="Guides"><a href="/microsoft-to-do-to-google-tasks/">To Do → Google Tasks</a><a href="/microsoft-to-do-to-apple-reminders/">To Do → Apple Reminders</a><a href="/export-microsoft-to-do/">Export To Do</a><a href="/microsoft-to-do-shutting-down/">To Do shutdown</a><a href="/microsoft-to-do-to-things-3/">To Do → Things 3</a><a href="/microsoft-to-do-alternatives/">To Do alternatives</a><a href="/microsoft-to-do-to-planner/">To Do → Planner</a><a href="/microsoft-to-do-to-todoist/">To Do → Todoist</a><a href="/microsoft-to-do-to-ticktick/">To Do → TickTick</a><a href="/microsoft-to-do-to-notion/">To Do → Notion</a><a href="/microsoft-to-do-to-obsidian/">To Do → Obsidian</a><a href="/new-year/">New year, new to-do app</a><a href="/january-2027/">January 2027 switch plan</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; refunds</a><a href="https://github.com/helloyansquared/movemytodo">Source code on GitHub</a><a href="mailto:hello@yansquared.com">hello@yansquared.com</a></nav>MoveMyTodo is an independent tool by YanSquared. It is not affiliated with, endorsed by or connected to Microsoft, Google, Apple or Cultured Code. Microsoft To Do is a trademark of Microsoft Corporation. Questions: <a href="mailto:hello@yansquared.com">hello@yansquared.com</a> · Last updated: December 14, 2026</div></footer>
+<!--/email_off--></body>
+</html>

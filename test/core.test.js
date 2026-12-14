@@ -73,6 +73,8 @@ assert.strictEqual(C.htmlToText("a<!-- never closed"), "a");
 // ── CSV backup ───────────────────────────────────────────────────────────────
 const csvHead = csv.slice(1).split("\r\n")[0].split(",");
 assert.ok(csvHead.includes("Start date") && !csv.includes("My Day"));
+// The Notion guide (src/content.py) lists these 16 columns by name, in this order.
+assert.deepStrictEqual(csvHead, ["List", "Title", "Status", "Due date", "Reminder", "Repeats", "Important", "Start date", "Steps", "Steps done", "Notes", "Categories", "Links", "Has attachments", "Created", "Completed"]);
 const csvRow = (title) => csv.split("\r\n").find(r => r.includes(title));
 assert.ok(csvRow("Buy milk").includes(",1 of 2,"), "steps done as '1 of 2', not '1/2' (Excel reads that as a date)");
 assert.ok(!/,\d+\/\d+,/.test(csv));
