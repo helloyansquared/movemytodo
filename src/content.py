@@ -4,9 +4,10 @@
 # Re-checked on 6 December 2026 against Microsoft's support page, the Planner blog, the Microsoft 365 roadmap, and
 # Todoist's, TickTick's, Cultured Code's, Superlist's and Apple's own pages.
 PUBLISHED = "2026-11-26"
-LAST_UPDATED = "2026-11-26"   # about, terms; a guide with its own "updated" uses that
+LAST_UPDATED = "2026-11-26"   # about; a guide with its own "updated" uses that
 HOME_UPDATED = "2026-12-14"   # 12-14: Google OAuth verified; free 25-task move restored for Google Tasks. 12-13: Pro works on up to 10 browsers, smart default tab, free-limit notices.
 PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
+TERMS_UPDATED = "2026-12-14"   # terms text last changed (12-14: license works on up to 10 browsers)
 CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export status, Planner table, Todoist importer table
 # What each destination app can take through an import (compare table note, alternatives table): not re-checked on
 # 6 December 2026 (Google Tasks having no import is a claim of absence), so it keeps its own date.

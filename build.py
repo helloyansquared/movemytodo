@@ -225,14 +225,14 @@ priv = f"""<p class="answer">MoveMyTodo reads your Microsoft To Do tasks inside 
 terms = f"""<p class="answer">MoveMyTodo is a small independent tool. Use it to back up and move your own tasks. Here are the few rules.</p>
 <p class="meta">Effective: {human(C.PUBLISHED)}</p>
 <h2>The service</h2><p>MoveMyTodo reads your Microsoft To Do tasks with your permission and writes copies to files or to the app you choose. It only adds; it never deletes your tasks in To Do or in the destination app. Check the result in your new app before you stop using To Do. MoveMyTodo depends on Microsoft's and Google's services, which they can change or switch off.</p>
-<h2>Pro</h2><p>MoveMyTodo Pro is a one-time purchase (${C.PRICE}, tax included) that unlocks moving all lists and tasks. A license works on up to 3 browsers. There's no subscription.</p>
+<h2>Pro</h2><p>MoveMyTodo Pro is a one-time purchase (${C.PRICE}, tax included) that unlocks moving all lists and tasks. A license works on up to 10 browsers. There's no subscription.</p>
 <h2>Refunds</h2><p>If MoveMyTodo doesn't work for your account, email <a href="mailto:{C.EMAIL}">{C.EMAIL}</a> within 14 days of buying and we'll refund you in full.</p>
 <h2>Fair use</h2><p>Use MoveMyTodo only with accounts you're allowed to use. Don't try to break, overload or resell it.</p>
 <h2>No warranty</h2><p>MoveMyTodo is provided as is. We're careful, but we can't promise every field moves perfectly, so keep the free backup. Our liability is limited to what you paid us.</p>
 <h2>Contact</h2><p>YanSquared · <a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p>"""
 (pub / 'terms').mkdir(exist_ok=True)
 (pub / 'terms/index.html').write_text(shell('Terms & Refunds | MoveMyTodo', 'Terms of use and refund policy for MoveMyTodo and MoveMyTodo Pro.',
-                                            U('terms'), 'Terms & refunds', 'Terms', terms, [crumbs_ld('Terms', U('terms'))]))
+                                            U('terms'), 'Terms & refunds', 'Terms', terms, [crumbs_ld('Terms', U('terms'))], updated=C.TERMS_UPDATED))
 (pub / '404.html').write_text(shell('Page not found | MoveMyTodo', 'This page does not exist.', U(), 'Page not found', 'Not found',
                                     '<p class="answer">That page doesn\'t exist. <a href="/">Go to MoveMyTodo</a> to back up or move your Microsoft To Do lists.</p>', None, robots='noindex'))
 
@@ -242,7 +242,7 @@ BOTS = ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "ChatGPT-Use
 (pub / 'robots.txt').write_text("# Search engines and AI answer engines are welcome to read and cite every page.\n"
     + "".join(f"User-agent: {b}\n" for b in BOTS) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n" + f"Sitemap: {site}sitemap.xml\n")
 LASTMOD = {U(p['slug']): p.get('updated', C.LAST_UPDATED) for p in C.PAGES} | {
-    U(): C.HOME_UPDATED, U('privacy'): C.PRIVACY_UPDATED, U('about'): C.LAST_UPDATED, U('terms'): C.LAST_UPDATED}
+    U(): C.HOME_UPDATED, U('privacy'): C.PRIVACY_UPDATED, U('about'): C.LAST_UPDATED, U('terms'): C.TERMS_UPDATED}
 urls = [U()] + [U(p['slug']) for p in C.PAGES] + [U('about'), U('privacy'), U('terms')]
 (pub / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{LASTMOD.get(u, C.LAST_UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
