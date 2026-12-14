@@ -5,7 +5,7 @@
 # Todoist's, TickTick's, Cultured Code's, Superlist's and Apple's own pages.
 PUBLISHED = "2026-11-26"
 LAST_UPDATED = "2026-11-26"   # about, terms; a guide with its own "updated" uses that
-HOME_UPDATED = "2026-12-13"   # 12-13: Pro works on up to 10 browsers, smart default tab, free-limit notices. 12-10: Things / Google order / Todoist split copy, compare table, Google FAQ note (12-06: New Year guides, Todoist date)
+HOME_UPDATED = "2026-12-14"   # 12-14: Google OAuth verified; free 25-task move restored for Google Tasks. 12-13: Pro works on up to 10 browsers, smart default tab, free-limit notices.
 PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
 CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export status, Planner table, Todoist importer table
 # What each destination app can take through an import (compare table note, alternatives table): not re-checked on
@@ -15,9 +15,8 @@ EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/movemytodo"
 PRICE = "6.99"
 FREE_N = 25
-# True until Google approves the Tasks scope: Google shows an "unverified app" page and Google Tasks is Pro-only.
-# Flip together with GOOGLE_REVIEW in src/index.html.
-GOOGLE_REVIEW = True
+# Google approved the Tasks scope on 2026-12-14. Flip together with GOOGLE_REVIEW in src/index.html.
+GOOGLE_REVIEW = False
 # Same sentence everywhere it's needed (page, FAQ, llms.txt), so AI answers quote one version.
 GOOGLE_NOTE = "Google Tasks is part of MoveMyTodo Pro while Google reviews the app, because Google limits unverified apps to 100 users."
 MAKER = "Yan"
@@ -127,7 +126,7 @@ HOME_FAQ = ["when", "migrate", "export", "google", "apple", "safe", "cost", "wor
 PAGES = [
   {
     "slug": "microsoft-to-do-to-google-tasks",
-    "updated": "2026-12-10",
+    "updated": "2026-12-14",
     "crumb": "To Do → Google Tasks",
     "title": "Move Microsoft To Do to Google Tasks (Lists, Steps, Dates)",
     "description": "Google Tasks has no import button. Move every Microsoft To Do list to Google Tasks with steps as subtasks, notes and due dates, in about two minutes.",

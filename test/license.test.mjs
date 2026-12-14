@@ -8,14 +8,12 @@ import { createHash } from "node:crypto";
 
 const FILE = new URL("../functions/api/license.js", import.meta.url);
 const src = readFileSync(FILE, "utf8");
-const REAL_HASH = "734846138a871f130061ba685392836771b391fb1a4eb4dd343c18e33271c933";
 const PRODUCT = "pdt_0NskgwvLberpsSzV9p3sj";
-assert.ok(src.includes(`const REVIEW_KEY_SHA256 = "${REAL_HASH}";`), "reviewer key hash unchanged on disk");
+assert.ok(src.includes('const REVIEW_KEY_SHA256 = "";'), "reviewer key is switched off on disk after Google approval");
 assert.ok(src.includes(`const PRODUCT_ID = "${PRODUCT}";`), "product id unchanged on disk");
 
 const TEST_KEY = "MMT-REVIEW-test-only";
-const testHash = createHash("sha256").update(TEST_KEY).digest("hex");
-const patched = src.replace(REAL_HASH, testHash);
+const patched = src;
 const fn = await import("data:text/javascript;base64," + Buffer.from(patched).toString("base64"));
 
 // Fake Dodo: records every call; `answer(path, body)` returns [status, json].
@@ -44,17 +42,19 @@ for (const p of [{}, { action: "delete", license_key: "k" }, { action: "activate
   assert.strictEqual((await post(p)).status, 400);
 }
 
-// Reviewer key: unlocks without asking Dodo.
-calls = [];
-assert.deepStrictEqual((await post({ action: "activate", license_key: TEST_KEY })).body, { ok: true, id: "review" });
-assert.deepStrictEqual((await post({ action: "validate", license_key: TEST_KEY, instance_id: "review" })).body, { ok: true });
-assert.strictEqual(calls.length, 0, "the reviewer key never reaches Dodo");
-// The real hash is not matched by the test key (and a non-MMT-REVIEW key never is).
-const realFn = await import("data:text/javascript;base64," + Buffer.from(src).toString("base64"));
+// Reviewer key is disabled: MMT-REVIEW-* keys now go to Dodo like any other key (and fail with 404).
+calls = []; answer = () => [404, {}];
 {
-  calls = []; answer = () => [404, {}];
-  const r = await realFn.onRequestPost({ request: new Request("https://x/api/license", { method: "POST", body: JSON.stringify({ action: "activate", license_key: TEST_KEY }) }) });
+  const r = await post({ action: "activate", license_key: TEST_KEY });
   assert.strictEqual(r.status, 404);
+  assert.strictEqual(calls.length, 1, "disabled reviewer key is not bypassed");
+}
+// Even if someone passes the former reviewer key string format to validate, it must reach Dodo.
+calls = []; answer = () => [404, {}];
+{
+  const r = await post({ action: "validate", license_key: TEST_KEY, instance_id: "review" });
+  assert.strictEqual(r.status, 404);
+  assert.strictEqual(calls.length, 1);
 }
 
 // Our product: activate and validate.
@@ -127,17 +127,18 @@ const postH = async (payload, headers, raw) => {
 };
 assert.ok(!/\benv\b|\.prepare\(|console\./.test(src),"the licence check stays stateless: no D1, KV or logging of keys");
 
-// Reviewer key still works, with our own Origin and same-origin fetch metadata.
-calls = [];
+// Same-origin Origin and Sec-Fetch-Site headers pass through to Dodo.
+calls = []; answer = (url) => url.endsWith("/activate") ? [200, { id: "lki_ok", product: { product_id: PRODUCT } }] : [200, { valid: true }];
 {
   const h = { origin: "https://movemytodo.com", "sec-fetch-site": "same-origin" };
-  assert.deepStrictEqual((await postH({ action: "activate", license_key: TEST_KEY }, h)).body, { ok: true, id: "review" });
-  assert.deepStrictEqual((await postH({ action: "validate", license_key: TEST_KEY, instance_id: "review" }, h)).body, { ok: true });
-  assert.strictEqual(calls.length, 0);
+  assert.deepStrictEqual((await postH({ action: "activate", license_key: "KEY-SAME", name: "web" }, h)).body, { ok: true, id: "lki_ok" });
+  assert.deepStrictEqual((await postH({ action: "validate", license_key: "KEY-SAME", instance_id: "lki_ok" }, h)).body, { ok: true });
+  assert.strictEqual(calls.length, 2);
 }
 // A preview deploy calling itself is same-origin too (no hard-coded host).
 {
-  const req = new Request("https://abc123.movemytodo.pages.dev/api/license", { method: "POST", headers: { origin: "https://abc123.movemytodo.pages.dev" }, body: JSON.stringify({ action: "activate", license_key: TEST_KEY }) });
+  calls = []; answer = () => [200, { valid: true }];
+  const req = new Request("https://abc123.movemytodo.pages.dev/api/license", { method: "POST", headers: { origin: "https://abc123.movemytodo.pages.dev" }, body: JSON.stringify({ action: "validate", license_key: "KEY-PREV" }) });
   assert.strictEqual((await fn.onRequestPost({ request: req })).status, 200);
 }
 

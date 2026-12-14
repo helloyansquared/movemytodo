@@ -369,10 +369,8 @@ const GOOGLE_CLIENT_ID = "__GOOGLE_CLIENT_ID__";
 const PRODUCT_ID = "__PRODUCT_ID__";
 const PRICE = "__PRICE__";     // build.py fills PRICE and FREE_N from src/content.py
 const FREE_N = __FREE_N__;
-// Until Google approves the Tasks scope (sensitive-scope verification), Google shows an
-// "unverified app" page and caps the app at 100 users ever, so Google Tasks is Pro-only.
-// After approval: set GOOGLE_REVIEW = false (also GOOGLE_REVIEW in src/content.py) and redeploy.
-const GOOGLE_REVIEW = true;
+// Google approved the Tasks scope on 2026-12-14 (project movemytodo).
+const GOOGLE_REVIEW = false;
 if (!GOOGLE_REVIEW) document.documentElement.classList.add("no-review");
 const $ = id => document.getElementById(id);
 // Funnel counts (anonymous, see /found.js): signin → scan → backup / move → wall → buy → paid.
@@ -732,7 +730,7 @@ const selectTab = t => tabs.forEach(x => { x.setAttribute("aria-selected", x ===
 tabs.forEach(t => t.onclick = () => selectTab(t));
 // Open the tab that fits this device: Apple Reminders on a Mac, iPhone or iPad (iPadOS reports "MacIntel"),
 // Google Tasks everywhere else (Windows, including the Microsoft Store app, Android, Linux, ChromeOS), where the
-// Mac-only Terminal steps don't apply. No scroll; clicking any tab still works, and ?review-demo picks its own.
+// Mac-only Terminal steps don't apply. No scroll; clicking any tab still works.
 try { if (!/(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent)) selectTab($("tab-google")); } catch (e) {}
 document.querySelectorAll("[data-tab]").forEach(a => a.onclick = e => { e.preventDefault(); $(a.dataset.tab).click(); $(a.dataset.tab).scrollIntoView({ block: "center", behavior: "smooth" }); });
 
@@ -813,15 +811,6 @@ async function gt(path, token, method, body) {
   throw new Error(offline ? "Couldn't reach Google Tasks; tried for about two minutes. Check your internet connection."
     : "Google Tasks is busy or over its request limit right now; tried for about two minutes. Wait a few minutes.");
 }
-// Hidden test route for recording Google's OAuth review video (?review-demo): sample data and a
-// same-tab Google sign-in (OAuth implicit redirect) instead of the pop-up. Same scope, same writes.
-const REVIEW_DEMO = new URLSearchParams(location.search).has("review-demo") || sessionStorage.getItem("mmt-review-demo") === "1";
-function googleRedirect() {
-  const state = Math.random().toString(36).slice(2);
-  sessionStorage.setItem("mmt-gstate", state); sessionStorage.setItem("mmt-review-demo", "1");
-  location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: SITE, response_type: "token",
-    scope: "https://www.googleapis.com/auth/tasks", state, prompt: "consent", include_granted_scopes: "false" });
-}
 $("goGoogle").onclick = async () => {
   const m = forMove(); if (!m.stats.tasks) { alert("Nothing selected to move."); return; }
   if (GOOGLE_CLIENT_ID.startsWith("__")) { status("Google Tasks isn't connected on this copy yet.", "err", $("gStatus")); return; }
@@ -833,7 +822,6 @@ $("goGoogle").onclick = async () => {
   moveStep(m, "google");
   if (!PRO && leftBehind()) showWall("google"); else hideWall();
   const btn = $("goGoogle"); btn.disabled = true; $("gLog").innerHTML = "";
-  if (REVIEW_DEMO) { googleRedirect(); return; }
   try {
     status("Opening Google…", "", $("gStatus"));
     await loadGIS();
@@ -851,7 +839,6 @@ function resumeNote(plan) {
   const p = CORE.googleLeft(plan, GDONE);
   if (!p.done && !p.lists) return "";
   const got = p.done ? ` ${p.done.toLocaleString("en")} of ${p.total.toLocaleString("en")} tasks and subtasks are already in Google Tasks.` : " The first list was created in Google Tasks, with no tasks in it yet.";
-  if (REVIEW_DEMO) return got + " On this test route the page reloads for Google sign-in, so pressing the button again starts from the beginning.";
   return got + " Press the button again to continue from there (Google will ask for permission again): what's already written is skipped, not written twice, so leave it as it is in Google Tasks. This progress is only kept in this page's memory. If you reload or close the page, the next move starts from the beginning, so delete the half-moved lists in Google Tasks first or you'll have them twice.";
 }
 async function moveToGoogle(m, token) {
@@ -899,15 +886,6 @@ if (!NO_SHOP && savedLic && savedLic.key) {
       }
     } catch (e) { /* offline or the licence check is down: keep the cached unlock */ }
   })();
-}
-if (REVIEW_DEMO) {
-  const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get("access_token") && h.get("state") && h.get("state") === sessionStorage.getItem("mmt-gstate")) {
-    const token = h.get("access_token");
-    sessionStorage.removeItem("mmt-gstate"); history.replaceState(null, "", location.pathname + "?review-demo");
-    demo(); $("tab-google").click();
-    setTimeout(() => { $("t-google").scrollIntoView({ block: "start" }); status("Connected to Google. Moving…", "", $("gStatus")); moveToGoogle(forMove(), token).catch(e => status(e.message, "err", $("gStatus"))); }, 300);
-  } else if (h.get("error")) { history.replaceState(null, "", location.pathname + "?review-demo"); demo(); status("Google: " + h.get("error"), "err", $("gStatus")); }
 }
 const qs = new URLSearchParams(location.search);
 // Back from checkout (it opened in a new tab, so this is a new tab session). This script runs before the

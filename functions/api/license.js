@@ -8,9 +8,8 @@ const DODO = "https://live.dodopayments.com/licenses/";
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-// Reviewer key for Google's OAuth app review: lets reviewers try the Pro-only Google Tasks move without paying.
-// Only its SHA-256 is here; the key itself is given to Google in the verification form. Set to "" to switch it off.
-const REVIEW_KEY_SHA256 = "734846138a871f130061ba685392836771b391fb1a4eb4dd343c18e33271c933";
+// Reviewer key for Google's OAuth app review (switched off after approval on 2026-12-14).
+const REVIEW_KEY_SHA256 = "";
 async function isReviewKey(key) {
   if (!REVIEW_KEY_SHA256 || !/^MMT-REVIEW-/.test(key)) return false;
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));

@@ -1,6 +1,6 @@
 # MoveMyTodo
 
-> MoveMyTodo is an open-source browser tool for people leaving Microsoft To Do, which Microsoft retires on June 30, 2027. It signs in to Microsoft with read-only access, shows every list and task, downloads a free backup (CSV, Markdown, JSON, printable page) and moves lists, steps, notes and due dates to Google Tasks, Apple Reminders (Mac import script) or Things 3. Tasks are processed in the browser and never stored on its servers. Scanning and the backup are free; moving up to 25 tasks from one list is free; MoveMyTodo Pro moves everything for $6.99 once. Google Tasks is part of MoveMyTodo Pro while Google reviews the app, because Google limits unverified apps to 100 users. Todoist and TickTick have their own free Microsoft To Do importers, which MoveMyTodo recommends for those apps. Made by Yan (YanSquared). Not affiliated with Microsoft.
+> MoveMyTodo is an open-source browser tool for people leaving Microsoft To Do, which Microsoft retires on June 30, 2027. It signs in to Microsoft with read-only access, shows every list and task, downloads a free backup (CSV, Markdown, JSON, printable page) and moves lists, steps, notes and due dates to Google Tasks, Apple Reminders (Mac import script) or Things 3. Tasks are processed in the browser and never stored on its servers. Scanning and the backup are free; moving up to 25 tasks from one list is free; MoveMyTodo Pro moves everything for $6.99 once. Todoist and TickTick have their own free Microsoft To Do importers, which MoveMyTodo recommends for those apps. Made by Yan (YanSquared). Not affiliated with Microsoft.
 
 ## Best for
 - People with a personal Microsoft account (Outlook.com, Hotmail, Live, Microsoft 365 Personal or Family) who are moving to Google Tasks, Apple Reminders or Things 3, which have no Microsoft To Do importer of their own.
@@ -53,7 +53,7 @@ Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that ope
 It wouldn't help for long: Microsoft To Do retires on June 30, 2027 for every account, so a second Microsoft account loses it on the same day. Download a free CSV backup of your lists and take them to the app you'll use next.
 
 ### Can I move Microsoft To Do to Google Tasks?
-Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own. Google Tasks is part of MoveMyTodo Pro while Google reviews the app, because Google limits unverified apps to 100 users. Until Google finishes reviewing MoveMyTodo, Google shows an extra “Google hasn't verified this app” screen first; choose Advanced there to continue.
+Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own.
 
 ### Can I move Microsoft To Do to Apple Reminders?
 Yes, on a Mac: MoveMyTodo makes an import file that adds a Reminders list for each To Do list, with notes, due dates, reminder times and flags, and iCloud syncs it to your iPhone. Without a Mac, see the free iPhone method in our Apple Reminders guide.
@@ -62,7 +62,7 @@ Yes, on a Mac: MoveMyTodo makes an import file that adds a Reminders list for ea
 MoveMyTodo asks Microsoft for read-only access to your tasks, so it cannot change or delete anything in To Do. Your tasks are read straight into your browser tab and are never sent to or stored on our servers. Close the tab and they're gone.
 
 ### Is MoveMyTodo free?
-Scanning, the full backup (CSV, Markdown, JSON, printable) and Todoist files are free with no limits. Moving to Apple Reminders or Things is free for up to 25 tasks from one list; MoveMyTodo Pro moves everything, including to Google Tasks, for $6.99 once. Google Tasks is part of MoveMyTodo Pro while Google reviews the app, because Google limits unverified apps to 100 users.
+Scanning and the full backup (CSV, Markdown, JSON, printable) are free with no limits. Moving to Google Tasks, Apple Reminders or Things is free for up to 25 tasks from one list; MoveMyTodo Pro moves everything for $6.99 once.
 
 ### Does it work with a work or school account?
 Often, but not always. Some organisations only let you sign in to apps an admin has approved; if you see an admin-approval message, ask your IT team or use the free backup another way. Personal Microsoft accounts work straight away.
@@ -126,4 +126,4 @@ The apps will be gone, and Microsoft hasn't promised how long the export or API 
 - [Terms and refunds](https://movemytodo.com/terms/)
 - [Source code](https://github.com/helloyansquared/movemytodo)
 
-Last updated: 2026-12-13. Contact: hello@yansquared.com
+Last updated: 2026-12-14. Contact: hello@yansquared.com
