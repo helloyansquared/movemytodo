@@ -382,12 +382,16 @@ document.querySelectorAll(".FREE_N").forEach(e => e.textContent = FREE_N);
 const LKEY = "mmt-license";
 const store = { get() { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) {} }, clear() { try { localStorage.removeItem(LKEY); } catch (e) {} } };
 const NO_SHOP = PRODUCT_ID.startsWith("__");
-// Only a stored record with a real key counts as Pro (and is then checked with the server, see Start below).
-// Anything else under this name, such as "{}", unlocks nothing and is removed.
-const hasKey = v => Boolean(v && typeof v === "object" && typeof v.key === "string" && v.key.trim().length > 0);
+// A stored record never unlocks Pro by itself: it is checked with the server first (verifyStored, see Start below).
+// Anything under this name without a plausible key, such as "{}", is removed.
+const hasKey = v => Boolean(v && typeof v.key === "string" && v.key.trim().length >= 8);
+// A record written by a finished activation also has its activation ID. Only such a record may keep Pro unlocked
+// when the check itself can't be done (offline, server trouble).
+const hasSavedActivation = v => Boolean(hasKey(v) && typeof v.id === "string" && v.id.trim().length > 0);
 const savedLic = store.get();
 if (savedLic && !hasKey(savedLic)) store.clear();
-let PRO = NO_SHOP || hasKey(savedLic);
+let PRO = NO_SHOP;
+let verifiedKey = "";   // the key the server confirmed while this page is open
 // Checkout opens in a new tab, which starts a new tab session on return. The anonymous source label of this
 // visit (from /found.js, e.g. "google") goes along as ?from= so the paid step keeps it; the address bar is
 // cleared on return. Never a URL, an ID or anything about the buyer.
@@ -407,11 +411,84 @@ $("moveWallKey").onclick = () => { $("key").scrollIntoView({ block: "center", be
 function setPro(v) { PRO = v; $("pay").hidden = v; $("freeBox").hidden = v; $("proBox").hidden = !v; $("gProOnly").hidden = v; $("goGoogle").textContent = GOOGLE_REVIEW && !v ? "Move to Google Tasks with Pro" : "Connect Google Tasks & move";
   if (v) { $("moveWallCta").hidden = true; $("scanHint").hidden = true;
     if ($("aStatus").classList.contains("err")) status("Pro is unlocked: download the Reminders import file again to get every selected task.", "ok", $("aStatus")); } }
-async function activate(key, where) {
-  where.textContent = "Checking your key…"; where.className = "";
+// One request to /api/license. No answer within 20 s counts as unreachable (the server gives up on Dodo after 8 s).
+const askLicense = body => fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+  ...(typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : {}) }).then(x => x.json());
+const validate = (key, instance) => askLicense({ action: "validate", license_key: key, instance_id: instance || "" });
+const activateKey = key => askLicense({ action: "activate", license_key: key, name: "web " + new Date().toISOString().slice(0, 10) });
+// The licence check can answer before the deferred /found.js has loaded, so its count waits for the page load then.
+const stepLater = (n, d) => window.Found || document.readyState === "complete" ? step(n, d) : addEventListener("load", () => step(n, d), { once: true });
+
+// ── The stored key is checked with the server before it unlocks Pro ──
+// Refunded, disabled and other products' keys stop working. When the check itself can't be done (offline, server
+// trouble), a record with a saved activation unlocks anyway, so a paying user isn't locked out. Each unusual case is
+// counted as s:lic.
+const RECHECK_MS = 30000;
+const healedKeys = new Set();   // keys activated again by checkStored, once per key while this page is open
+let checking = null;            // the latest check: { key, id, at, busy, done }
+// Load, storage, focus and visibility can all ask at once: one check at a time per stored record, and the same record
+// isn't asked about again for 30 s, so focus changes can't hit the rate limit.
+function verifyStored(lic) {
+  if (NO_SHOP || !hasKey(lic) || lic.key === verifiedKey) return Promise.resolve();
+  if (checking && checking.key === lic.key && checking.id === lic.id && (checking.busy || Date.now() - checking.at < RECHECK_MS)) return checking.done;
+  const c = checking = { key: lic.key, id: lic.id, at: 0, busy: true, done: null };
+  c.done = checkStored(lic).finally(() => { c.busy = false; c.at = Date.now(); });
+  return c.done;
+}
+async function checkStored(lic) {
+  // Another key was stored (or this one removed) while the server was answering: the answer no longer matters.
+  const stale = () => { const s = store.get(); return !s || s.key !== lic.key; };
+  const unlock = () => { setPro(true); refreshFree(); };
+  const keepCached = () => { if (!hasSavedActivation(lic)) return false; unlock(); return true; };
   try {
-    const r = await (await fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "activate", license_key: key, name: "web " + new Date().toISOString().slice(0, 10) }) })).json();
-    if (r.ok) { store.set({ key, id: r.id, at: Date.now() }); setPro(true); step("paid", where.id === "paidText" ? "checkout" : "manual"); where.textContent = "Pro is unlocked on this browser. Thank you!"; where.className = "ok"; return true; }
+    let r = await validate(lic.key, lic.id);
+    if (stale()) return;
+    // This browser's activation was not confirmed (not valid, or not found). Ask about the key itself before
+    // locking, so only a refunded, disabled or unknown key locks Pro. (Added after our first buyer hit the free
+    // limit after paying, 2026-12-03; what caused that was not established.)
+    if (r.ok === false && (!r.error || r.error === "not_found") && lic.id) {
+      const why = r.error ? "404" : "false";
+      r = await validate(lic.key, "");
+      if (stale()) return;
+      if (r.ok === true) stepLater("lic", "inst-" + why);
+    }
+    // Valid, but our server has no record of which product it is for (every key activated before these records
+    // existed): activate once more, which records it or shows that it belongs to another product.
+    if (r.error === "unknown_key") {
+      if (healedKeys.has(lic.key)) { keepCached(); return; }
+      healedKeys.add(lic.key);
+      const a = await activateKey(lic.key);
+      if (stale()) return;
+      if (a.ok === true) { store.set({ key: lic.key, id: a.id, at: Date.now() }); verifiedKey = lic.key; unlock(); stepLater("lic", "healed"); return; }
+      if (!["wrong_product", "inactive", "not_found"].includes(a.error)) { if (keepCached()) stepLater("lic", "unknown-kept"); return; }
+      r = a;
+    }
+    if (r.ok === true) { verifiedKey = lic.key; unlock(); }
+    else if (r.ok === false && (!r.error || ["not_found", "inactive", "wrong_product"].includes(r.error))) {
+      stepLater("lic", "locked-" + (r.error === "not_found" ? "404" : (r.error || "false")).replace(/_/g, ""));
+      store.clear(); setPro(false);
+      status("Your Pro licence is no longer active (for example after a refund), so Pro is locked on this browser. The free backups still work.", "err");
+    }
+    else if (["unreachable", "failed", "rate_limited"].includes(r.error)) keepCached();
+  } catch (e) { if (!stale()) keepCached(); }   // offline, or the licence check is down
+}
+
+async function activate(key, where) {
+  key = key.trim();
+  where.textContent = "Checking your key…"; where.className = "";
+  const unlocked = () => { verifiedKey = key; setPro(true); where.textContent = "Pro is unlocked on this browser. Thank you!"; where.className = "ok"; return true; };
+  try {
+    // This browser already holds an activation of this very key: confirm that one first, because activating again
+    // uses up another of the key's 10 browsers. Without a usable activation ("unknown_key", not found), activate.
+    const saved = store.get(), again = hasSavedActivation(saved) && saved.key === key;
+    if (again && checking && checking.busy && checking.key === key) await checking.done;
+    if (PRO && verifiedKey === key) return unlocked();
+    let r = again ? await validate(key, saved.id) : null;
+    if (r && r.ok === true) return unlocked();
+    if (!r || (r.ok === false && (!r.error || ["unknown_key", "not_found"].includes(r.error)))) {
+      r = await activateKey(key);
+      if (r.ok === true) { store.set({ key, id: r.id, at: Date.now() }); if (!again) step("paid", where.id === "paidText" ? "checkout" : "manual"); return unlocked(); }
+    }
     where.textContent = { not_found: "That key wasn't found. Check it against the email from Dodo Payments.", inactive: "That key isn't active. If you were refunded, it has been switched off.", limit: "This key is already active on 10 browsers, the most it allows. Email hello@yansquared.com and we'll reset it.", wrong_product: "That key is for a different product." }[r.error] || "Couldn't check the key right now. Please try again in a minute.";
     where.className = "err";
   } catch (e) { where.textContent = "Couldn't reach the license check. Are you online?"; where.className = "err"; }
@@ -419,15 +496,12 @@ async function activate(key, where) {
 }
 $("keyGo").onclick = () => {
   const k = $("key").value.trim(); if (!k) return;
-  // Already unlocked with this exact key: don't activate again, which would use up another of its (up to 10) browsers.
-  const saved = store.get();
-  if (saved && saved.key === k) { setPro(true); refreshFree(); $("keyMsg").textContent = "Pro is already unlocked on this browser."; $("keyMsg").className = "ok"; return; }
-  activate(k, $("keyMsg"));
+  activate(k, $("keyMsg")).then(ok => { if (ok) refreshFree(); });
 };
-// Unlocked in another tab (for example the checkout return): this tab, with its scanned tasks, follows. The
-// storage event covers most browsers; coming back to the tab (focus, visible, back/forward cache) covers the
-// rest. Only reads localStorage, never calls /api/license, so focus changes can't hit its rate limit.
-function recheck() { if (!PRO && hasKey(store.get())) { setPro(true); refreshFree(); } }
+// Unlocked in another tab (for example the checkout return): this tab, with its scanned tasks, follows once the
+// server has confirmed the key. The storage event covers most browsers; coming back to the tab (focus, visible,
+// back/forward cache) covers the rest.
+function recheck() { return verifyStored(store.get()); }
 window.addEventListener("storage", e => { if (e.key === LKEY && e.newValue) recheck(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") recheck(); });
 window.addEventListener("focus", recheck);
@@ -863,35 +937,9 @@ async function moveToGoogle(m, token) {
 
 // ── Start ────────────────────────────────────────────────────────────────────
 setPro(PRO);
-// A key stored in an earlier visit is checked again: refunded or disabled keys stop working, and an
-// offline user keeps the unlock instead of losing it. The tool itself never sends task data anywhere.
-// (savedLic was read once, in the License section above.)
-const validate = instance => fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" },
-  body: JSON.stringify({ action: "validate", license_key: savedLic.key, instance_id: instance || "" }) }).then(x => x.json());
-// The licence check can answer before the deferred /found.js has loaded, so its count waits for the page load then.
-const stepLater = (n, d) => window.Found || document.readyState === "complete" ? step(n, d) : addEventListener("load", () => step(n, d), { once: true });
-if (!NO_SHOP && hasKey(savedLic)) {
-  (async () => {
-    try {
-      let r = await validate(savedLic.id);
-      // This browser's activation was not confirmed (not valid, or not found). Ask about the key itself before
-      // locking, so only a refunded, disabled or unknown key locks Pro, and count each case as s:lic. (Added after
-      // our first buyer hit the free limit after paying, 2026-12-03; what caused that was not established.)
-      if (r.ok === false && (!r.error || r.error === "not_found") && savedLic.id) {
-        const k = await validate("");
-        if (k.ok === true) { stepLater("lic", "inst-" + (r.error ? "404" : "false")); return; }
-        r = k;
-      }
-      // Only a definitive answer locks Pro. "unreachable" / "failed" / "rate_limited" mean the check did not
-      // happen, and the cached unlock stays until the next successful check.
-      if (r.ok === false && (!r.error || r.error === "not_found" || r.error === "inactive")) {
-        stepLater("lic", "locked-" + (r.error === "not_found" ? "404" : (r.error || "false")).replace(/_/g, ""));
-        store.clear(); setPro(false);
-        status("Your Pro licence is no longer active (for example after a refund), so Pro is locked on this browser. The free backups still work.", "err");
-      }
-    } catch (e) { /* offline or the licence check is down: keep the cached unlock */ }
-  })();
-}
+// A key stored in an earlier visit unlocks Pro once the server has confirmed it (see verifyStored). The tool itself
+// never sends task data anywhere. (savedLic was read once, in the License section above.)
+verifyStored(savedLic);
 const qs = new URLSearchParams(location.search);
 // Back from checkout (it opened in a new tab, so this is a new tab session). This script runs before the
 // deferred /found.js and clears the address bar below, so it hands over the visit's source label (?from=, see
