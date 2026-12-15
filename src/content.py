@@ -6,7 +6,7 @@
 PUBLISHED = "2026-11-26"
 LAST_UPDATED = "2026-11-26"   # about; a guide with its own "updated" uses that
 HOME_UPDATED = "2026-12-14"   # 12-14: Google OAuth verified; free 25-task move restored for Google Tasks. 12-13: Pro works on up to 10 browsers, smart default tab, free-limit notices.
-PRIVACY_UPDATED = "2026-11-29"   # privacy text last changed (11-29: how Google data is protected, and deletion)
+PRIVACY_UPDATED = "2026-12-15"   # privacy text last changed (12-15: full list of what is stored in the browser; 11-29: how Google data is protected, and deletion)
 TERMS_UPDATED = "2026-12-14"   # terms text last changed (12-14: license works on up to 10 browsers)
 CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export status, Planner table, Todoist importer table
 # What each destination app can take through an import (compare table note, alternatives table): not re-checked on

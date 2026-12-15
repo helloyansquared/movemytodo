@@ -382,7 +382,12 @@ document.querySelectorAll(".FREE_N").forEach(e => e.textContent = FREE_N);
 const LKEY = "mmt-license";
 const store = { get() { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(LKEY, JSON.stringify(v)); } catch (e) {} }, clear() { try { localStorage.removeItem(LKEY); } catch (e) {} } };
 const NO_SHOP = PRODUCT_ID.startsWith("__");
-let PRO = NO_SHOP || !!store.get();
+// Only a stored record with a real key counts as Pro (and is then checked with the server, see Start below).
+// Anything else under this name, such as "{}", unlocks nothing and is removed.
+const hasKey = v => Boolean(v && typeof v === "object" && typeof v.key === "string" && v.key.trim().length > 0);
+const savedLic = store.get();
+if (savedLic && !hasKey(savedLic)) store.clear();
+let PRO = NO_SHOP || hasKey(savedLic);
 // Checkout opens in a new tab, which starts a new tab session on return. The anonymous source label of this
 // visit (from /found.js, e.g. "google") goes along as ?from= so the paid step keeps it; the address bar is
 // cleared on return. Never a URL, an ID or anything about the buyer.
@@ -422,7 +427,7 @@ $("keyGo").onclick = () => {
 // Unlocked in another tab (for example the checkout return): this tab, with its scanned tasks, follows. The
 // storage event covers most browsers; coming back to the tab (focus, visible, back/forward cache) covers the
 // rest. Only reads localStorage, never calls /api/license, so focus changes can't hit its rate limit.
-function recheck() { if (!PRO && store.get()) { setPro(true); refreshFree(); } }
+function recheck() { if (!PRO && hasKey(store.get())) { setPro(true); refreshFree(); } }
 window.addEventListener("storage", e => { if (e.key === LKEY && e.newValue) recheck(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") recheck(); });
 window.addEventListener("focus", recheck);
@@ -860,12 +865,12 @@ async function moveToGoogle(m, token) {
 setPro(PRO);
 // A key stored in an earlier visit is checked again: refunded or disabled keys stop working, and an
 // offline user keeps the unlock instead of losing it. The tool itself never sends task data anywhere.
-const savedLic = store.get();
+// (savedLic was read once, in the License section above.)
 const validate = instance => fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" },
   body: JSON.stringify({ action: "validate", license_key: savedLic.key, instance_id: instance || "" }) }).then(x => x.json());
 // The licence check can answer before the deferred /found.js has loaded, so its count waits for the page load then.
 const stepLater = (n, d) => window.Found || document.readyState === "complete" ? step(n, d) : addEventListener("load", () => step(n, d), { once: true });
-if (!NO_SHOP && savedLic && savedLic.key) {
+if (!NO_SHOP && hasKey(savedLic)) {
   (async () => {
     try {
       let r = await validate(savedLic.id);

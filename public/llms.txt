@@ -153,4 +153,4 @@ The apps will be gone, and Microsoft hasn't promised how long the export or API 
 - [Terms and refunds](https://movemytodo.com/terms/)
 - [Source code](https://github.com/helloyansquared/movemytodo)
 
-Last updated: 2026-12-14. Contact: hello@yansquared.com
+Last updated: 2026-12-15. Contact: hello@yansquared.com
