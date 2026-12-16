@@ -129,6 +129,7 @@ ol.how{padding-left:22px;margin:10px 0}ol.how li{margin:6px 0}
 /* free-limit notice with a buy button, shown when a free move leaves tasks behind */
 .wallcta{background:#fff;border:2px solid var(--ink);border-left:8px solid var(--tape);border-radius:10px;padding:12px 16px 14px;margin:16px 0 0;font-size:15.5px;max-width:100%;overflow-wrap:anywhere}
 .wallcta p{margin:0}.wallcta .row{align-items:center;margin-top:10px}
+.wallcta b{display:block;font-size:17px;line-height:1.35;margin:0 0 4px}.wallcta small{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--soft)}
 .wallcta .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding-top:8px;padding-bottom:8px}
 .linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--blue);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
 .scanhint{background:#fff6d6;border:1.5px solid var(--tape2);border-radius:10px;padding:10px 14px;font-size:15.5px;margin:14px 0 0;overflow-wrap:anywhere}
@@ -308,7 +309,7 @@ footer{background:var(--ink);color:#c9d0e4;font-size:14.5px;padding:30px 0}foote
         <p style="font-size:15px;color:var(--soft);margin:10px 0 0">Open tasks only. A list with more than 300 tasks and steps is split into several files (“…-part-1”, “…-part-2”); import each part into its own Todoist project, because Todoist allows 300 active tasks per project.</p>
       </div>
 
-      <div class="wallcta" id="moveWallCta" hidden><p id="moveWallText"></p><div class="row"><a class="btn tape" id="moveWallBuy" href="#" target="_blank" rel="noopener">Unlock Pro · $<span class="PRICE">6.99</span> once</a><button class="linkbtn" id="moveWallKey" type="button">Already have a key?</button></div></div>
+      <div class="wallcta" id="moveWallCta" hidden><b id="moveWallTitle"></b><p id="moveWallText"></p><div class="row"><a class="btn tape" id="moveWallBuy" href="#" target="_blank" rel="noopener">Unlock Pro · $<span class="PRICE">6.99</span> once</a><button class="linkbtn" id="moveWallKey" type="button">Already have a key?</button></div><small id="moveWallTrust">One-time $<span class="PRICE">6.99</span> · no subscription · up to 10 browsers · 14-day refund · unlocks this tab automatically</small></div>
 
       <div class="pay" id="pay">
         <div>
@@ -437,9 +438,14 @@ let wallKind = "move";
 $("buy").addEventListener("click", () => { setBuy(); step("buy", "pro-box"); });
 $("moveWallBuy").addEventListener("click", () => { setBuy(); step("buy", "wall-" + wallKind); });
 $("moveWallKey").onclick = () => { $("key").scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }); $("key").focus({ preventScroll: true }); };
-function setPro(v) { PRO = v; $("pay").hidden = v; $("freeBox").hidden = v; $("proBox").hidden = !v; $("gProOnly").hidden = v; $("goGoogle").textContent = GOOGLE_REVIEW && !v ? "Move to Google Tasks with Pro" : "Connect Google Tasks & move";
-  if (v) { $("moveWallCta").hidden = true; $("scanHint").hidden = true;
-    if ($("aStatus").classList.contains("err")) status("Pro is unlocked: download the Reminders import file again to get every selected task.", "ok", $("aStatus")); } }
+function setPro(v) { const wasPro = PRO; PRO = v; $("pay").hidden = v; $("freeBox").hidden = v; $("proBox").hidden = !v; $("gProOnly").hidden = v;
+  if (v) { googleMoveSnap = null; hideWall(); $("scanHint").hidden = true;
+    if ($("aStatus").classList.contains("err")) status("Pro is unlocked: download the Reminders import file again to get every selected task.", "ok", $("aStatus")); }
+  syncGoogle();
+  if (!wasPro && v === true && !movingGoogle) onProUnlocked(); }
+// Pro has just been unlocked (usually by paying in another tab). refreshFree() calls setPro() on every edit, so this
+// runs only on the change from locked to unlocked, and never over the progress of a running move.
+function onProUnlocked() { const t = unlockNote(); if (t) status(t, "ok", $("gStatus")); }
 // One request to /api/license. No answer within 20 s counts as unreachable (the server gives up on Dodo after 8 s).
 const askLicense = body => fetch("/api/license", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
   ...(typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : {}) }).then(x => x.json());
@@ -549,7 +555,9 @@ $("paidCopy").onclick = async () => {
 // ── UI helpers ────────────────────────────────────────────────────────────────
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function status(msg, cls, el) { el = el || $("status"); el.textContent = msg; el.className = "status " + (cls || "");
-  if (cls === "ok" && el.id === "gStatus" && msg.startsWith("Done!")) { el.insertAdjacentHTML("beforeend", '<span class="mstamp" aria-hidden="true">Moved</span>'); if (window.Found) Found.ask(); } }
+  if (cls === "ok" && el.id === "gStatus" && msg.startsWith("Done!")) { el.insertAdjacentHTML("beforeend", '<span class="mstamp" aria-hidden="true">Moved</span>');
+    // A free move that left tasks behind is followed by the notice with the rest: the survey card would cover it on a phone.
+    if (window.Found && !googleBehind()) Found.ask(); } }
 function progress(frac, el) { el = el || $("progress"); const was = el.classList.contains("busy");
   el.hidden = frac == null; el.classList.toggle("busy", frac != null && frac < 1);
   if (was && frac != null && frac >= 1) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
@@ -751,6 +759,7 @@ function forMove() {
   return m;
 }
 function refreshFree() {
+  googleMoveSnap = null;   // a new scan, another selection or Pro: the numbers of the last free Google move no longer fit
   if (!MODEL) return;
   const sel = selection(), was = $("freeList").value;
   $("freeList").innerHTML = sel.lists.map(l => `<option value="${CORE.esc(l.id)}">${CORE.esc(l.name)} (${l.tasks.length})</option>`).join("") || `<option value="">Pick at least one list above</option>`;
@@ -758,8 +767,8 @@ function refreshFree() {
   const total = sel.stats.tasks;
   $("freeNote").textContent = total > FREE_N ? ` Pro moves all ${total.toLocaleString("en")} selected tasks for $${PRICE}.` : "";
   setPro(PRO);
-  // The selection changed: keep an open free-limit notice's numbers right, or close it if nothing is left behind.
-  if (!$("moveWallCta").hidden) { const t = wallText(wallKind); if (t) $("moveWallText").textContent = t; else hideWall(); }
+  // The selection changed: keep an open free-limit notice right, or close it if nothing is left behind.
+  if (!$("moveWallCta").hidden) renderWall(wallKind);
 }
 // ── Free-limit notice (#moveWallCta) ──
 // What a free move would leave behind: everything selected vs what forMove() gives a free user.
@@ -769,33 +778,80 @@ function leftBehind() {
   const full = sel.stats.tasks, moved = m.stats.tasks;
   return full > moved ? { full, moved, left: full - moved, lists: Math.max(1, sel.lists.filter(l => l.tasks.length).length) } : null;
 }
-function wallText(kind) {
+// After a free Google move that left tasks behind: { moved, left, full, lists }. Until the selection changes, the notice
+// says what is already in Google Tasks instead of what a free move covers.
+let googleMoveSnap = null;
+let movingGoogle = false;   // from the click on "Connect Google Tasks" until that move has ended
+// How much of the selection this page has already written to Google Tasks, in whole tasks. (CORE.googleLeft also counts
+// every step, as Google does, so its plain numbers are "tasks and subtasks".)
+function googleTasks() {
+  return CORE.googleLeft(CORE.googlePlan(selection()).map(l => ({ ...l, tasks: l.tasks.map(t => ({ ...t, steps: [] })) })), GDONE);
+}
+// What is still missing in Google Tasks for a free user, or null. Several free moves add up, so this can be less than leftBehind().
+function googleBehind() {
+  const w = leftBehind(); if (!w) return null;
+  const g = googleTasks();
+  return g.left ? { moved: g.done, left: g.left, full: w.full, lists: w.lists } : null;
+}
+// The Google button says what pressing it does now: it follows Pro, the selection and what has already been moved.
+function googleLabel() {
+  if (GOOGLE_REVIEW && !PRO) return "Move to Google Tasks with Pro";
+  const g = PRO && MODEL ? googleTasks() : null;
+  if (g && g.done && g.left) return `Move remaining ${plural(g.left, "task")} to Google Tasks`;
+  return g && g.total ? `Connect Google Tasks & move all ${plural(g.total, "task")}` : "Connect Google Tasks & move";
+}
+const UNLOCK_NOTE = "Pro is unlocked — ";
+function unlockNote() {
+  const g = PRO && MODEL ? googleTasks() : null;
+  return g && g.done && g.left ? `${UNLOCK_NOTE}press the button above to move your remaining ${plural(g.left, "task")} (the ${g.done.toLocaleString("en")} already moved in this tab will be skipped; Google will ask for permission once more).` : "";
+}
+function syncGoogle() {
+  if (movingGoogle) return;
+  $("goGoogle").textContent = googleLabel();
+  // The unlock message has numbers too: if it's still showing, they follow. Any other message stays.
+  const was = $("gStatus").textContent, t = was.startsWith(UNLOCK_NOTE) ? unlockNote() : was;
+  if (t !== was) status(t, t ? "ok" : "", $("gStatus"));
+}
+// Title, text and button label of the notice, or null when a free move covers everything.
+function wallCopy(kind) {
+  const n = x => x.toLocaleString("en"), buy = x => `Unlock Pro & move all ${plural(x, "task")} · $${PRICE} once`;
   // While Google reviews the app, Google Tasks isn't in the free move at all: every selected task needs Pro.
-  if (kind === "google" && GOOGLE_REVIEW) { const n = PRO || !MODEL ? 0 : selection().stats.tasks;
-    return n ? `Move all ${n.toLocaleString("en")} selected tasks directly to Google Tasks with Pro ($${PRICE} once, 14-day refund).` : ""; }
-  const w = leftBehind(); if (!w) return "";
-  const all = w.full.toLocaleString("en"), ls = `${w.lists} list${w.lists > 1 ? "s" : ""}`;
-  if (kind === "google") return `Move all ${all} selected tasks directly to Google Tasks with Pro ($${PRICE} once, 14-day refund).`;
-  if (kind === "things") return `These free Things buttons cover ${w.moved.toLocaleString("en")} of your ${all} selected tasks (${ls}), so ${w.left.toLocaleString("en")} are left behind. Unlock Pro ($${PRICE} once) to send every task with checklists, notes and deadlines.`;
-  return `This free file only includes the first ${w.moved.toLocaleString("en")} of ${all} selected tasks (${ls}). Unlock Pro ($${PRICE} once) to move every task with steps, notes and dates.`;
+  if (kind === "google" && GOOGLE_REVIEW) { const all = PRO || !MODEL ? 0 : selection().stats.tasks;
+    return all ? { title: "Google Tasks is part of Pro for now", text: `Move all ${n(all)} selected tasks directly to Google Tasks with Pro ($${PRICE} once, 14-day refund).`, buy: buy(all) } : null; }
+  const left = leftBehind(); if (!left) return null;
+  const snap = kind === "google" && googleMoveSnap, w = snap || left, ls = plural(w.lists, "list");
+  if (snap) return { title: `${plural(w.moved, "task")} ${w.moved === 1 ? "is" : "are"} in Google Tasks — ${n(w.left)} more ${w.left === 1 ? "is" : "are"} still in Microsoft To Do`,
+    text: `Unlock Pro ($${PRICE} once) to move all ${n(w.full)} selected tasks across ${ls}. Keep this tab open and use the same Google account, then press the Google Tasks button above again (Google will ask you to allow access once more) — tasks already moved in this tab are skipped automatically.`, buy: buy(w.full) };
+  const covers = `${n(w.moved)} of your ${n(w.full)} selected tasks`;
+  if (kind === "google") return { title: `A free move covers ${covers}`,
+    text: `The other ${n(w.left)} would be left out: it stops at ${FREE_N} tasks from one list. Unlock Pro ($${PRICE} once) to move all ${n(w.full)} across ${ls}, with steps, notes and due dates.`, buy: buy(w.full) };
+  if (kind === "things") return { title: `The free Things buttons cover ${covers}`,
+    text: `The other ${n(w.left)} are left behind. Unlock Pro ($${PRICE} once) to send all ${n(w.full)} across ${ls}, with checklists, notes and deadlines. If you plan to unlock Pro, skip the free buttons for now: the Pro buttons include the same tasks, so using both creates duplicates.`, buy: buy(w.full) };
+  return { title: `The free file covers ${covers}`,
+    text: `The other ${n(w.left)} aren't in it. Unlock Pro ($${PRICE} once) to move all ${n(w.full)} across ${ls}, with steps, notes and dates. If you plan to unlock Pro, skip importing the free file for now: the Pro file includes the same tasks, so importing both creates duplicates.`, buy: buy(w.full) };
+}
+// The only place that fills the notice in, so its title, text and button always belong together.
+function renderWall(kind) {
+  const c = wallCopy(kind); if (!c) { hideWall(); return false; }
+  wallKind = kind; setBuy();
+  $("moveWallTitle").textContent = c.title; $("moveWallText").textContent = c.text; $("moveWallBuy").textContent = c.buy;
+  $("moveWallCta").hidden = false;
+  return true;
 }
 function showWall(kind, scroll) {
-  const t = wallText(kind); if (!t) { hideWall(); return; }
-  wallKind = kind; setBuy();
-  $("moveWallText").textContent = t; $("moveWallCta").hidden = false;
-  if (scroll) $("moveWallCta").scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" });
+  if (renderWall(kind) && scroll) $("moveWallCta").scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" });
 }
-function hideWall() { $("moveWallCta").hidden = true; $("moveWallText").textContent = ""; }
+function hideWall() { $("moveWallCta").hidden = true; $("moveWallTitle").textContent = $("moveWallText").textContent = ""; $("moveWallBuy").textContent = `Unlock Pro · $${PRICE} once`; }
 $("lists").addEventListener("change", refreshFree); $("withDone").addEventListener("change", refreshFree); $("freeList").addEventListener("change", refreshFree);
 $("all").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = true); refreshFree(); };
 $("none").onclick = () => { $("lists").querySelectorAll("input").forEach(i => i.checked = false); refreshFree(); };
 $("signin").onclick = signIn;
 $("signout").onclick = () => {
-  MODEL = null; GDONE.clear(); $("result").hidden = $("after").hidden = $("signout").hidden = true;
+  MODEL = null; googleMoveSnap = null; GDONE.clear(); $("result").hidden = $("after").hidden = $("signout").hidden = true;
   // Empty everything that showed your tasks or list names, not just hide it.
   ["stats", "lists", "freeList", "thingsLinks", "gLog"].forEach(id => $(id).innerHTML = "");
   $("gStatus").textContent = ""; $("aStatus").textContent = ""; progress(null, $("gProgress"));
-  hideWall(); $("scanHint").hidden = true; $("scanHint").textContent = "";
+  hideWall(); syncGoogle(); $("scanHint").hidden = true; $("scanHint").textContent = "";
   status("Forgotten. Nothing from your To Do is left in this page.");
 };
 function demo() {
@@ -929,14 +985,14 @@ $("goGoogle").onclick = async () => {
   }
   moveStep(m, "google");
   if (!PRO && leftBehind()) showWall("google"); else hideWall();
-  const btn = $("goGoogle"); btn.disabled = true; $("gLog").innerHTML = "";
+  const btn = $("goGoogle"); btn.disabled = true; movingGoogle = true; $("gLog").innerHTML = "";
   try {
     status("Opening Google…", "", $("gStatus"));
     await loadGIS();
     const token = await googleToken();
     await moveToGoogle(m, token);
   } catch (e) { status(e.message, "err", $("gStatus")); }
-  finally { btn.disabled = false; }
+  finally { btn.disabled = false; movingGoogle = false; syncGoogle(); }
 };
 // Only in this page's memory: which To Do list and task is already in which Google list and task
 // (CORE.googleMove fills it in). If a move stops partway, pressing the button again continues from there.
@@ -962,6 +1018,10 @@ async function moveToGoogle(m, token) {
   status((r.wrote ? `Done! ${plural(r.done, "task")} and subtasks are in Google Tasks.` : "Done! Everything you selected was already moved to Google Tasks from this page, so nothing was written again.") + freeNotice(m), "ok", $("gStatus"));
   step("moved", "google-" + (PRO ? "pro" : "free"));
   $("gLog").insertAdjacentHTML("afterbegin", `<div><a href="https://tasks.google.com/" target="_blank" rel="noopener">Open Google Tasks →</a></div>`);
+  // A free move that left tasks behind: say exactly what moved and what didn't, and bring the notice into view.
+  // (Nothing of the selection moved: it was changed while the move was running, so the notice keeps its usual text.)
+  const b = googleBehind();
+  if (b) { googleMoveSnap = b.moved ? b : null; showWall("google", true); } else hideWall();
 }
 
 // ── Start ────────────────────────────────────────────────────────────────────
