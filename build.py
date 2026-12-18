@@ -257,7 +257,7 @@ terms = f"""<p class="answer">MoveMyTodo is a small independent tool. Use it to 
 BOTS = ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-SearchBot", "Claude-User",
         "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckAssistBot", "meta-externalagent", "MistralAI-User"]
 (pub / 'robots.txt').write_text("# Search engines and AI answer engines are welcome to read and cite every page.\n"
-    + "".join(f"User-agent: {b}\n" for b in BOTS) + "Allow: /\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n\n" + f"Sitemap: {site}sitemap.xml\n")
+    + "".join(f"User-agent: {b}\n" for b in BOTS) + "Allow: /\nDisallow: /api/\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n\n" + f"Sitemap: {site}sitemap.xml\n")
 LASTMOD = {U(p['slug']): p.get('updated', C.LAST_UPDATED) for p in C.PAGES} | {
     U(): C.HOME_UPDATED, U('privacy'): C.PRIVACY_UPDATED, U('about'): C.LAST_UPDATED, U('terms'): C.TERMS_UPDATED}
 urls = [U()] + [U(p['slug']) for p in C.PAGES] + [U('about'), U('privacy'), U('terms')]
