@@ -14,6 +14,7 @@ CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export sta
 APPS_CHECKED = "26 November 2026"
 # Notion Help (CSV import) and TickTick Help (Microsoft To Do import) facts on the Notion and TickTick guides.
 GUIDES_CHECKED = "14 December 2026"
+INTEGRATIONS_CHECKED = "18 December 2026"   # Zapier and Power Automate To Do connector pages, Google Tasks help, Microsoft retirement guidance
 TICKTICK_HELP_BACKUP = "https://help.ticktick.com/articles/7055781405648748544"   # "Data Backup and Import"
 TICKTICK_HELP_IMPORT = "https://help.ticktick.com/articles/7055781474263367680"   # "Import from Other Apps"
 MS_STORE = "https://apps.microsoft.com/detail/9n08h3r2q7pk"
@@ -140,6 +141,10 @@ QA = {
                       "No. It's a one-time import, not a live sync: tasks you add or change in To Do afterwards don't show up in TickTick. Import when you're ready to switch, and add new tasks in TickTick from then on."),
     "ticktick_limits": ("Will all my lists fit on TickTick's free plan?",
                         "It depends on how many lists and tasks you have. TickTick's free and Premium plans have different limits on lists and tasks, and plans change, so check TickTick's current limits before importing a big account. Merging small lists in To Do first, or importing only the lists you still use, helps you stay under them."),
+    "int_google": ("Does Microsoft To Do integrate with Google Tasks, Gmail or Google Calendar?",
+                   "Not natively. Microsoft To Do has no built-in connection to Google Tasks, Gmail or Google Calendar. Automation services can link them: Zapier has Microsoft To Do triggers and actions, and Power Automate has To Do connectors. They copy tasks as they're created or changed, not the lists you already have. If you move to Google Tasks, Gmail and Google Calendar show your tasks in their side panel without any setup."),
+    "int_after": ("Will my Microsoft To Do integrations keep working after June 30, 2027?",
+                  "Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft says that flow moves to Planner but hasn't said how. Plan to rebuild each integration in your new app."),
     "after": ("What if I wait until after June 30, 2027?",
               "The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing."),
 }
@@ -148,14 +153,14 @@ HOME_FAQ = ["when", "migrate", "export", "google", "apple", "safe", "cost", "wor
 PAGES = [
   {
     "slug": "microsoft-to-do-to-google-tasks",
-    "updated": "2026-12-14",
+    "updated": "2026-12-18",
     "crumb": "To Do → Google Tasks",
     "title": "Move Microsoft To Do to Google Tasks (Lists, Steps, Dates)",
     "description": "Google Tasks has no import button. Move every Microsoft To Do list to Google Tasks with steps as subtasks, notes and due dates, in about two minutes.",
     "h1": "How to move Microsoft To Do to Google Tasks",
     "answer": "Google Tasks has no import feature, so the only ways across are retyping or a tool that writes through Google's Tasks API. With MoveMyTodo you sign in to Microsoft (read-only), pick your lists, then connect Google Tasks: each To Do list becomes a Google Tasks list, steps become subtasks, and notes, due dates and completed tasks come along.",
     "faq": ["google", "zapier", "duplicates", "repeat", "safe", "cost"],
-    "links": ["microsoft-to-do-to-apple-reminders", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
+    "links": ["microsoft-to-do-integrations", "microsoft-to-do-to-apple-reminders", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
     "body": """
 <h2>Steps</h2>
 <ol>
@@ -328,14 +333,14 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-alternatives",
-    "updated": "2026-12-14",
+    "updated": "2026-12-18",
     "crumb": "To Do alternatives",
     "title": "Microsoft To Do Alternatives: Where to Go and How Your Tasks Get There",
     "description": "Microsoft To Do retires June 30, 2027. Compare Todoist, TickTick, Superlist, Google Tasks, Apple Reminders, Things 3 and Planner by how your existing lists get there.",
     "h1": "Microsoft To Do alternatives, compared by how your tasks get there",
     "answer": "Every to-do app can replace Microsoft To Do; the hard part is bringing years of lists with you. Todoist and TickTick have free To Do importers and Superlist can sync with To Do, while Google Tasks, Apple Reminders and Things 3 have no importer, which is the gap MoveMyTodo fills. Work and school accounts are pointed to Planner, but existing tasks aren't copied into it.",
     "faq": ["best", "migrate", "todoist", "after"],
-    "links": ["microsoft-to-do-shutting-down", "microsoft-to-do-to-todoist", "microsoft-to-do-to-ticktick", "microsoft-to-do-to-planner", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-things-3", "microsoft-to-do-to-notion", "microsoft-to-do-to-obsidian"],
+    "links": ["microsoft-to-do-integrations", "microsoft-to-do-shutting-down", "microsoft-to-do-to-todoist", "microsoft-to-do-to-ticktick", "microsoft-to-do-to-planner", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-things-3", "microsoft-to-do-to-notion", "microsoft-to-do-to-obsidian"],
     "body": """
 <h2>How your lists get to each app</h2>
 <div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">App</th><th scope="col">How To Do lists get there</th><th scope="col">Good fit if you</th></tr></thead><tbody>
@@ -349,6 +354,7 @@ PAGES = [
 <tr><th scope="row">Notion, Excel, Obsidian</th><td>Import the free CSV or Markdown <a href="/export-microsoft-to-do/">backup</a>: <a href="/microsoft-to-do-to-notion/">CSV into Notion</a>, <a href="/microsoft-to-do-to-obsidian/">Markdown into Obsidian</a>.</td><td>Want tasks inside notes or a spreadsheet.</td></tr>
 </tbody></table></div>
 <p>Checked """ + APPS_CHECKED + """. Apps change their import options; check the app's own help pages before you rely on one.</p>
+<p>Need Gmail, Google Calendar or Zapier to keep working? See <a href="/microsoft-to-do-integrations/">Microsoft To Do integrations and what replaces them</a>.</p>
 <h2>Three questions to decide</h2>
 <ol>
 <li><b>Which devices do you use?</b> Only Apple devices: Reminders or Things. Android or Windows too: Google Tasks, Todoist or TickTick.</li>
@@ -359,7 +365,45 @@ PAGES = [
 <p>Download a <a href="/export-microsoft-to-do/">free backup</a> first, so you keep a copy that doesn't depend on Microsoft or the new app. Then move, and keep To Do for a week or two until you're sure everything arrived.</p>
 """
   },
-{
+  {
+    "slug": "microsoft-to-do-integrations",
+    "updated": "2026-12-18",
+    "crumb": "To Do integrations",
+    "title": "Microsoft To Do Integrations: Google Tasks, Gmail, Calendar, Todoist & After June 2027",
+    "description": "Which apps Microsoft To Do connects to today (Outlook, Zapier, Power Automate), why there's no Google Tasks, Gmail or Calendar integration, and what replaces each one when To Do retires.",
+    "h1": "Microsoft To Do integrations: what connects today, and what to use after June 2027",
+    "answer": "Microsoft To Do connects natively only to Microsoft's own apps, such as flagged Outlook emails. It has no built-in integration with Google Tasks, Gmail, Google Calendar or Todoist; those links go through automation services like Zapier or Power Automate, which copy new or changed tasks, not your existing lists. The To Do apps retire on June 30, 2027, so the lasting fix is to move your lists once to an app that integrates with the tools you use.",
+    "faq": ["int_google", "int_after", "zapier", "todoist"],
+    "links": ["microsoft-to-do-alternatives", "microsoft-to-do-to-google-tasks", "microsoft-to-do-to-todoist", "microsoft-to-do-shutting-down"],
+    "body": """
+<h2>Microsoft To Do integrations, one by one</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Integration people search for</th><th scope="col">What exists today</th><th scope="col">After To Do retires</th></tr></thead><tbody>
+<tr><th scope="row">Google Tasks</th><td>No built-in integration. Zapier can copy new To Do tasks into Google Tasks from the moment you turn it on.</td><td>Move your lists to Google Tasks once (<a href="/microsoft-to-do-to-google-tasks/">how</a>); Google Tasks then works inside Gmail and Google Calendar by itself.</td></tr>
+<tr><th scope="row">Gmail</th><td>No built-in integration. Power Automate and Zapier can create a To Do task from an email.</td><td>Google Tasks sits in Gmail's side panel, and you can turn an email into a task there. <a href="https://support.google.com/tasks/answer/7675772" rel="noopener">Google's help</a>.</td></tr>
+<tr><th scope="row">Google Calendar</th><td>No built-in integration. To Do due dates don't appear in Google Calendar.</td><td>Google Tasks opens in Google Calendar, and tasks with a due date show on that day.</td></tr>
+<tr><th scope="row">Todoist</th><td>No live sync. Todoist's free importer copies your To Do lists once (since November 20, 2026).</td><td><a href="/microsoft-to-do-to-todoist/">Import once</a>, then use Todoist's own integrations.</td></tr>
+<tr><th scope="row">TickTick</th><td>No live sync. TickTick's importer copies your lists once.</td><td><a href="/microsoft-to-do-to-ticktick/">Import once</a>.</td></tr>
+<tr><th scope="row">Notion, Obsidian</th><td>No built-in integration.</td><td>Import the free backup: <a href="/microsoft-to-do-to-notion/">CSV into Notion</a>, <a href="/microsoft-to-do-to-obsidian/">Markdown into Obsidian</a>.</td></tr>
+<tr><th scope="row">Outlook (flagged email)</th><td>Built in: flagging an email puts it in To Do's Flagged email list.</td><td>Microsoft says this moves to Planner for work and school accounts but hasn't said how. Personal accounts get no replacement app.</td></tr>
+<tr><th scope="row">Zapier</th><td>Microsoft To Do app with triggers (new task, updated task, completed task, new list) and actions (create task or list, complete task). <a href="https://zapier.com/apps/microsoft-todo/integrations" rel="noopener">Zapier's page</a>.</td><td>Runs on Microsoft's To Do API, which Microsoft says retires later on an unannounced date.</td></tr>
+<tr><th scope="row">Power Automate</th><td>Microsoft's own To Do connectors, for work or school accounts and a <a href="https://learn.microsoft.com/en-us/connectors/todoconsumer/" rel="noopener">Consumer connector</a>. <a href="https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-power-automate" rel="noopener">Microsoft's help</a>.</td><td>Same: depends on the To Do API. Work accounts can move flows to Planner.</td></tr>
+<tr><th scope="row">Superlist</th><td>A live two-way sync with the To Do lists you choose.</td><td>Ends when To Do's sync ends; Superlist then holds the lists.</td></tr>
+</tbody></table></div>
+<p>Checked """ + INTEGRATIONS_CHECKED + """ against each service's own page and Microsoft's retirement guidance. Services change their connectors; check the service's own page before you rely on one.</p>
+<h2>Why an integration isn't a migration</h2>
+<p>Zapier, Power Automate and similar services run when something happens, such as a new task being added after you switch the automation on. That's good for keeping two apps in step, but it doesn't copy the lists, steps and notes you already have, and it stops when To Do's API stops. To bring everything across once, <a href="/export-microsoft-to-do/">download a free backup</a> and move your lists with an importer or <a href="/#app">MoveMyTodo</a>.</p>
+<h2>Pick the new app by the integrations you need</h2>
+<ul>
+<li><b>Gmail and Google Calendar:</b> Google Tasks is built into both. <a href="/microsoft-to-do-to-google-tasks/">Move To Do to Google Tasks</a>.</li>
+<li><b>iPhone, Mac and Siri:</b> Apple Reminders. <a href="/microsoft-to-do-to-apple-reminders/">Move To Do to Apple Reminders</a>.</li>
+<li><b>Lots of third-party apps:</b> Todoist or TickTick. Compare them on <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>.</li>
+<li><b>Microsoft 365 at work:</b> Planner. <a href="/microsoft-to-do-to-planner/">What moves to Planner</a>.</li>
+</ul>
+<h2>Keep in mind</h2>
+<p>The To Do apps retire on June 30, 2027. Microsoft says the To Do service, Graph API and sync continue after that, on retirement dates it will announce later. Any integration that depends on them could stop with little notice, so rebuild them in your new app before you need them.</p>
+"""
+  },
+  {
     "slug": "microsoft-to-do-to-planner",
     "updated": "2026-12-06",
     "crumb": "To Do → Planner",
