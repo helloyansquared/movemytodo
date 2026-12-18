@@ -117,7 +117,9 @@ def shell(title, desc, canon, h1, crumb, body_html, ldnodes, robots=None, update
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tx(title)}</title>
+<meta name="title" content="{esc(title)}">
 <meta name="description" content="{esc(desc)}">
+<link rel="manifest" href="/manifest.webmanifest">
 {f'<meta name="robots" content="{robots}">' if robots else f'<link rel="canonical" href="{canon}">'}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">

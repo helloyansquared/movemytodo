@@ -11,6 +11,20 @@
   "lang": "en-US",
   "dir": "ltr",
   "categories": ["productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Scan Microsoft To Do lists",
+      "short_name": "Scan To Do",
+      "description": "Sign in read-only and inspect your Microsoft To Do lists",
+      "url": "/#app"
+    },
+    {
+      "name": "Download free backup",
+      "short_name": "Free backup",
+      "description": "Export To Do lists to CSV, Markdown or JSON",
+      "url": "/#backup"
+    }
+  ],
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
