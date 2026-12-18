@@ -158,7 +158,7 @@ PAGES = [
     "title": "Move Microsoft To Do to Google Tasks (Lists, Steps, Dates)",
     "description": "Google Tasks has no import button. Move every Microsoft To Do list to Google Tasks with steps as subtasks, notes and due dates, in about two minutes.",
     "h1": "How to move Microsoft To Do to Google Tasks",
-    "answer": "Google Tasks has no import feature, so the only ways across are retyping or a tool that writes through Google's Tasks API. With MoveMyTodo you sign in to Microsoft (read-only), pick your lists, then connect Google Tasks: each To Do list becomes a Google Tasks list, steps become subtasks, and notes, due dates and completed tasks come along.",
+    "answer": "Yes, in 5 steps: Google Tasks has no import button, so MoveMyTodo copies your lists through Google's Tasks API. You sign in to Microsoft (read-only), pick your lists, then connect Google Tasks: each To Do list becomes a Google Tasks list, steps become subtasks, and notes, due dates and completed tasks come along.",
     "faq": ["google", "zapier", "duplicates", "repeat", "safe", "cost"],
     "links": ["microsoft-to-do-integrations", "microsoft-to-do-to-apple-reminders", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
     "body": """
@@ -189,11 +189,12 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-apple-reminders",
+    "updated": "2026-12-18",
     "crumb": "To Do → Apple Reminders",
     "title": "Move Microsoft To Do to Apple Reminders (Mac & iPhone)",
     "description": "Move Microsoft To Do lists into Apple Reminders with notes, due dates and reminder times. A one-command Mac import, plus a free method for iPhone.",
     "h1": "How to move Microsoft To Do to Apple Reminders",
-    "answer": "Apple Reminders has no import button, but a Mac can add reminders from a script. MoveMyTodo reads your To Do lists (read-only) and gives you an import file; one Terminal command adds a Reminders list for each To Do list, with notes, due dates, reminder times and flags, and iCloud syncs them to your iPhone and iPad.",
+    "answer": "Yes, in 4 steps on a Mac (or 3 free steps on an iPhone): Apple Reminders has no import button, but a Mac can add reminders from a script. MoveMyTodo reads your To Do lists (read-only) and gives you an import file; one Terminal command adds a Reminders list for each To Do list, with notes, due dates, reminder times and flags, and iCloud syncs them to your iPhone and iPad.",
     "faq": ["apple", "repeat", "deleted", "cost"],
     "links": ["microsoft-to-do-to-google-tasks", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
     "body": """
@@ -293,12 +294,12 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-things-3",
-    "updated": "2026-12-10",
+    "updated": "2026-12-18",
     "crumb": "To Do → Things 3",
     "title": "How to Move Microsoft To Do to Things 3 (Lists, Steps, Due Dates)",
     "description": "Things 3 can't import Microsoft To Do. Move each To Do list into a Things project with steps as checklist items, due dates as deadlines and notes intact, on Mac, iPhone or iPad.",
     "h1": "How to move Microsoft To Do to Things 3",
-    "answer": "Things 3 has no Microsoft To Do importer. MoveMyTodo reads your To Do lists (read-only) and hands them to Things through Things' own link feature, so each list becomes a Things project with its tasks, steps as checklist items, notes, due dates as deadlines and reminder times. Important and categories go into the notes, and become tags too when those tags already exist in Things. It works on the Mac, iPhone or iPad where Things is installed.",
+    "answer": "Yes, in 5 steps: Things 3 has no Microsoft To Do importer, so MoveMyTodo reads your To Do lists (read-only) and hands them to Things through Things' own link feature. Each list becomes a Things project with its tasks, steps as checklist items, notes, due dates as deadlines and reminder times. Important and categories go into the notes, and become tags too when those tags already exist in Things. It works on the Mac, iPhone or iPad where Things is installed.",
     "faq": ["things", "repeat", "safe", "cost"],
     "links": ["microsoft-to-do-alternatives", "microsoft-to-do-to-apple-reminders", "export-microsoft-to-do"],
     "body": """
@@ -405,12 +406,12 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-planner",
-    "updated": "2026-12-06",
+    "updated": "2026-12-18",
     "crumb": "To Do → Planner",
     "title": "Microsoft To Do to Planner: What Moves and What Doesn't (2027)",
     "description": "Microsoft points work and school To Do users to Planner, but existing tasks don't migrate. What Planner shows until June 30, 2027, what's missing, and how to keep your lists.",
     "h1": "Microsoft To Do to Planner: what moves and what doesn't",
-    "answer": "Microsoft To Do tasks do not migrate to Microsoft Planner. Microsoft says work and school accounts can view existing To Do tasks in Planner until June 30, 2027, and not after. To keep them, download a backup of your lists and recreate the tasks you still need in Planner. Personal Microsoft accounts can't use Planner.",
+    "answer": "No: Microsoft To Do tasks don't migrate to Planner, so keep them in 4 steps by backing up your lists and recreating the tasks you still need. Microsoft says work and school accounts can view existing To Do tasks in Planner until June 30, 2027, and not after. Personal Microsoft accounts can't use Planner.",
     "faq": ["planner", "planner_see", "work", "export"],
     "links": ["microsoft-to-do-shutting-down", "export-microsoft-to-do", "microsoft-to-do-alternatives"],
     "body": """
@@ -440,12 +441,12 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-to-todoist",
-    "updated": "2026-12-06",
+    "updated": "2026-12-18",
     "crumb": "To Do → Todoist",
     "title": "How to Move Microsoft To Do to Todoist (Free Importer, 2026)",
     "description": "Todoist has a free Microsoft To Do importer on every plan. Step by step, what carries over, the 5-project limit on the free plan, and what to do if the importer doesn't fit.",
     "h1": "How to move Microsoft To Do to Todoist",
-    "answer": "Todoist has its own free Microsoft To Do importer, launched November 20, 2026, and it works on every Todoist plan, including the free Beginner plan. You sign in to Microsoft with read-only access, choose lists, and each list becomes a Todoist project with its tasks, due dates, reminders and steps. On the free plan you can have 5 active personal projects.",
+    "answer": "Yes, free, in 5 steps: Todoist has its own Microsoft To Do importer, launched November 20, 2026, and it works on every Todoist plan, including the free Beginner plan. You sign in to Microsoft with read-only access, choose lists, and each list becomes a Todoist project with its tasks, due dates, reminders and steps. On the free plan you can have 5 active personal projects.",
     "faq": ["todoist_free", "todoist_repeat", "todoist", "export"],
     "links": ["microsoft-to-do-alternatives", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
     "body": """
@@ -480,12 +481,12 @@ PAGES = [
   {
     "slug": "microsoft-to-do-to-ticktick",
     "published": "2026-12-14",
-    "updated": "2026-12-14",
+    "updated": "2026-12-18",
     "crumb": "To Do → TickTick",
     "title": "How to Move Microsoft To Do to TickTick (Built-In Importer)",
     "description": "TickTick has its own Microsoft To Do importer. Where to find it on the web, iPhone and Android, what to check after importing, and why to back up first.",
     "h1": "How to move Microsoft To Do to TickTick",
-    "answer": "TickTick has its own Microsoft To Do importer, so you don't need MoveMyTodo to get there. On the web, click your avatar in the top left, then Settings → Integrations & Import, and choose Microsoft To Do; in the iPhone and Android apps it's under Settings → Import & Integration. It's a one-time import, not a live sync. Download a free backup of your lists first, so you keep a copy that doesn't depend on either app.",
+    "answer": "Yes, in 4 steps: TickTick has its own Microsoft To Do importer, so you don't need MoveMyTodo to get there. On the web, click your avatar in the top left, then Settings → Integrations & Import, and choose Microsoft To Do; in the iPhone and Android apps it's under Settings → Import & Integration. It's a one-time import, not a live sync. Download a free backup of your lists first, so you keep a copy that doesn't depend on either app.",
     "faq": ["ticktick", "ticktick_sync", "ticktick_limits", "todoist", "export"],
     "links": ["microsoft-to-do-alternatives", "microsoft-to-do-to-todoist", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
     "body": """
@@ -520,12 +521,12 @@ PAGES = [
   {
     "slug": "microsoft-to-do-to-notion",
     "published": "2026-12-14",
-    "updated": "2026-12-14",
+    "updated": "2026-12-18",
     "crumb": "To Do → Notion",
     "title": "How to Move Microsoft To Do to Notion (Free CSV Import)",
     "description": "Move Microsoft To Do into a Notion database with a free CSV: one page per task, 16 columns as properties. Import steps, property types, and an Active view.",
     "h1": "How to move Microsoft To Do to Notion",
-    "answer": "The simplest way to bring Microsoft To Do into Notion is a CSV file. MoveMyTodo downloads every list as a free CSV (read-only sign-in, no task limit), and Notion's CSV import, on desktop or the web, turns it into a database: one page per task, with 16 columns such as List, Status, Due date, Steps and Notes as properties you can sort, filter and turn into Select or Date fields.",
+    "answer": "Yes, free, in 5 steps: download your To Do lists as a CSV file and import it into Notion. MoveMyTodo downloads every list as a free CSV (read-only sign-in, no task limit), and Notion's CSV import, on desktop or the web, turns it into a database: one page per task, with 16 columns such as List, Status, Due date, Steps and Notes as properties you can sort, filter and turn into Select or Date fields.",
     "faq": ["notion", "csv_cols", "notion_again", "safe", "cost"],
     "links": ["export-microsoft-to-do", "microsoft-to-do-to-obsidian", "microsoft-to-do-alternatives", "microsoft-to-do-shutting-down"],
     "body": """
@@ -577,12 +578,12 @@ PAGES = [
   {
     "slug": "microsoft-to-do-to-obsidian",
     "published": "2026-12-14",
-    "updated": "2026-12-14",
+    "updated": "2026-12-18",
     "crumb": "To Do → Obsidian",
     "title": "How to Export Microsoft To Do to Obsidian (Free Markdown)",
     "description": "Export Microsoft To Do as one free Markdown file for Obsidian: a heading per list, tasks as checkboxes, steps and notes indented underneath. No plugin needed.",
     "h1": "How to export Microsoft To Do to Obsidian",
-    "answer": "Obsidian reads plain Markdown files, so the simplest route is a file. MoveMyTodo downloads every Microsoft To Do list as one free .md file: a heading for each list, each task as a Markdown checkbox with its due date and other details, steps as indented checkboxes and notes as indented quotes. Put the file in your vault folder and Obsidian shows it straight away, with no plugin needed.",
+    "answer": "Yes, free, in 5 steps: download your To Do lists as one Markdown file and put it in your vault. MoveMyTodo downloads every Microsoft To Do list as one free .md file: a heading for each list, each task as a Markdown checkbox with its due date and other details, steps as indented checkboxes and notes as indented quotes. Put the file in your vault folder and Obsidian shows it straight away, with no plugin needed.",
     "faq": ["obsidian", "obsidian_sync", "export", "safe", "after"],
     "links": ["export-microsoft-to-do", "microsoft-to-do-to-notion", "microsoft-to-do-alternatives", "microsoft-to-do-shutting-down"],
     "body": """
