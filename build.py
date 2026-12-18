@@ -29,7 +29,7 @@ FONT_FACES = ''.join(f'@font-face{{font-family:"{fam}";src:url(/fonts/{f}.woff2)
 PRELOAD = '<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
 ORG = {"@type": "Organization", "@id": U() + "#org", "name": "MoveMyTodo", "url": U(), "logo": U() + "logo.png", "email": C.EMAIL,
        "sameAs": [C.GITHUB], "founder": {"@id": U('about') + "#maker"},
-       "parentOrganization": {"@type": "Organization", "name": "YanSquared"}}
+       "parentOrganization": {"@type": "Organization", "@id": "https://www.yansquared.com/#org", "name": "Yan Squared", "url": "https://www.yansquared.com/", "sameAs": ["https://github.com/helloyansquared"]}}
 PERSON = {"@type": "Person", "@id": U('about') + "#maker", "name": C.MAKER, "url": U('about'), "jobTitle": "Independent developer, maker of MoveMyTodo",
           "worksFor": {"@id": U() + "#org"}, "sameAs": [C.GITHUB]}
 
