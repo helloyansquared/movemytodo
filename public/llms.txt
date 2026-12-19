@@ -130,6 +130,21 @@ Not natively. Microsoft To Do has no built-in connection to Google Tasks, Gmail 
 ### Will my Microsoft To Do integrations keep working after June 30, 2027?
 Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft says that flow moves to Planner but hasn't said how. Plan to rebuild each integration in your new app.
 
+### Can Microsoft To Do sync with Google Tasks?
+Not by itself. Neither app has a built-in sync or an import for the other. Zapier and Power Automate can copy each new To Do task into Google Tasks from the day you switch them on, but not the lists you already have, and they depend on Microsoft's To Do API. To bring everything across, move your lists once with MoveMyTodo.
+
+### Can I turn a Gmail email into a Microsoft To Do task?
+Only with an automation service such as Zapier or Power Automate; Gmail has no button for Microsoft To Do. Gmail's own button is Add to Tasks, which creates a Google Tasks task linked to the email. In Outlook, flagging an email adds it to To Do's Flagged email list.
+
+### Can I see Microsoft To Do tasks in Google Calendar?
+Not natively. Microsoft To Do has no Google Calendar integration, so its due dates don't appear there. An automation can create a calendar event for each new task, but an event isn't a task you can tick off. If you move your lists to Google Tasks, every task with a date shows in Google Calendar on that day.
+
+### Is Google Tasks a good replacement for Microsoft To Do?
+For simple personal lists, yes: it's free, has subtasks, dates, repeating tasks and stars, and it's built into Gmail and Google Calendar. It's a weaker fit if you share lists, attach files, rely on My Day or want a Windows or Mac app.
+
+### What does Google Tasks lack compared with Microsoft To Do?
+My Day, file attachments, shared lists, groups of lists, a separate reminder time and desktop apps for Windows and Mac. A Google Tasks task with subtasks also can't repeat.
+
 ### What if I wait until after June 30, 2027?
 The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing.
 
@@ -148,6 +163,9 @@ The apps will be gone, and Microsoft hasn't promised how long the export or API 
 - [How to move Microsoft To Do to Things 3](https://movemytodo.com/microsoft-to-do-to-things-3/): Things 3 can't import Microsoft To Do. Move each To Do list into a Things project with steps as checklist items, due dates as deadlines and notes intact, on Mac, iPhone or iPad.
 - [Microsoft To Do alternatives, compared by how your tasks get there](https://movemytodo.com/microsoft-to-do-alternatives/): Microsoft To Do retires June 30, 2027. Compare Todoist, TickTick, Superlist, Google Tasks, Apple Reminders, Things 3 and Planner by how your existing lists get there.
 - [Microsoft To Do integrations: what connects today, and what to use after June 2027](https://movemytodo.com/microsoft-to-do-integrations/): Which apps Microsoft To Do connects to today (Outlook, Zapier, Power Automate), why there's no Google Tasks, Gmail or Calendar integration, and what replaces each one when To Do retires.
+- [Can you sync Microsoft To Do with Google Tasks or Gmail?](https://movemytodo.com/microsoft-to-do-google-tasks-sync/): Microsoft To Do has no built-in sync with Google Tasks or Gmail. What Zapier and Power Automate can and can't copy, and how to move every list to Google Tasks once.
+- [Microsoft To Do and Google Calendar: how to get tasks onto your calendar](https://movemytodo.com/microsoft-to-do-google-calendar/): Microsoft To Do due dates don't show in Google Calendar and there's no built-in integration. The options today, and how tasks appear on your calendar after a move to Google Tasks.
+- [Google Tasks vs Microsoft To Do: what you keep and what you lose](https://movemytodo.com/google-tasks-vs-microsoft-to-do/): A feature-by-feature comparison of Google Tasks and Microsoft To Do for people leaving To Do before June 30, 2027: steps, reminders, repeats, sharing, files, Gmail and Calendar.
 - [Microsoft To Do to Planner: what moves and what doesn't](https://movemytodo.com/microsoft-to-do-to-planner/): Microsoft points work and school To Do users to Planner, but existing tasks don't migrate. What Planner shows until June 30, 2027, what's missing, and how to keep your lists.
 - [How to move Microsoft To Do to Todoist](https://movemytodo.com/microsoft-to-do-to-todoist/): Todoist has a free Microsoft To Do importer on every plan. Step by step, what carries over, the 5-project limit on the free plan, and what to do if the importer doesn't fit.
 - [How to move Microsoft To Do to TickTick](https://movemytodo.com/microsoft-to-do-to-ticktick/): TickTick has its own Microsoft To Do importer. Where to find it on the web, iPhone and Android, what to check after importing, and why to back up first.
@@ -160,4 +178,4 @@ The apps will be gone, and Microsoft hasn't promised how long the export or API 
 - [Terms and refunds](https://movemytodo.com/terms/)
 - [Source code](https://github.com/helloyansquared/movemytodo)
 
-Last updated: 2026-12-18. Contact: hello@yansquared.com
+Last updated: 2026-12-19. Contact: hello@yansquared.com
