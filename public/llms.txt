@@ -128,7 +128,7 @@ It depends on how many lists and tasks you have. TickTick's free and Premium pla
 Not natively. Microsoft To Do has no built-in connection to Google Tasks, Gmail or Google Calendar. Automation services can link them: Zapier has Microsoft To Do triggers and actions, and Power Automate has To Do connectors. They copy tasks as they're created or changed, not the lists you already have. If you move to Google Tasks, Gmail and Google Calendar show your tasks in their side panel without any setup.
 
 ### Will my Microsoft To Do integrations keep working after June 30, 2027?
-Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft says that flow moves to Planner but hasn't said how. Plan to rebuild each integration in your new app.
+Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft hasn't said what replaces that. Plan to rebuild each integration in your new app.
 
 ### Can Microsoft To Do sync with Google Tasks?
 Not by itself. Neither app has a built-in sync or an import for the other. Zapier and Power Automate can copy each new To Do task into Google Tasks from the day you switch them on, but not the lists you already have, and they depend on Microsoft's To Do API. To bring everything across, move your lists once with MoveMyTodo.
@@ -160,6 +160,21 @@ There's no Reminders app for Android or Windows. You can open your reminders at 
 ### Can I import the Excel file back into Microsoft To Do or another app?
 Not into Microsoft To Do, which has no import. Notion imports the CSV as a database, and MoveMyTodo makes Todoist CSV files in Todoist's own format. Google Tasks and Apple Reminders can't import a spreadsheet; MoveMyTodo moves lists to them directly.
 
+### Is Outlook Tasks being discontinued with Microsoft To Do?
+No. Microsoft says classic Outlook's native Tasks is separate from the To Do experience hosted in Outlook and will continue working and syncing with Exchange. The Microsoft To Do apps retire on June 30, 2027.
+
+### What happens to flagged emails and the To Do button in Outlook?
+Microsoft hasn't said. Its retirement guidance says existing To Do entry points across Microsoft 365 will be updated, without details, and doesn't mention flagged emails. Keep a backup of your lists so nothing depends on that answer.
+
+### Can I use Planner with a personal Microsoft account?
+No. Microsoft says Planner is not available for personal Microsoft accounts, including Microsoft 365 Personal and Family, and suggests choosing another task-management app.
+
+### Is there a Microsoft replacement for the To Do app on Windows?
+Not a desktop app. Microsoft points work and school accounts to Planner on the web and in Teams, and says native Planner apps for Windows and Mac are not planned as replacements. Classic Outlook's Tasks keeps working. Personal accounts get no replacement app.
+
+### Will the Microsoft To Do desktop app keep working after June 30, 2027 if I don't update it?
+Don't plan on it. Microsoft says the To Do apps retire on June 30, 2027 on every platform, and that the service and sync behind them retire later on dates it hasn't announced. An installed app can't sync once that service is gone, so back up your lists and move before then.
+
 ### What if I wait until after June 30, 2027?
 The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing.
 
@@ -184,6 +199,9 @@ The apps will be gone, and Microsoft hasn't promised how long the export or API 
 - [Can you sync Microsoft To Do with Apple Reminders?](https://movemytodo.com/microsoft-to-do-apple-reminders-sync/): Add your Outlook account to Apple Reminders and your Microsoft To Do lists show up on iPhone and Mac. What syncs, what doesn't, and why to copy them to iCloud before June 30, 2027.
 - [Apple Reminders vs Microsoft To Do: what you keep and what you lose](https://movemytodo.com/apple-reminders-vs-microsoft-to-do/): A feature-by-feature comparison of Apple Reminders and Microsoft To Do for people leaving To Do before June 30, 2027: steps, reminders, repeats, sharing, files and devices.
 - [Microsoft To Do to Excel: turn your lists into a spreadsheet](https://movemytodo.com/microsoft-to-do-to-excel/): Download every Microsoft To Do list as one CSV, open it in Excel or Google Sheets, and filter, sort and count your tasks. The 16 columns explained, with fixes for common problems.
+- [Is Outlook Tasks going away?](https://movemytodo.com/is-outlook-tasks-going-away/): Microsoft says Tasks in classic Outlook keeps working after Microsoft To Do retires on June 30, 2027. What is and isn't affected in Outlook, and how to keep a copy of your tasks.
+- [Microsoft To Do vs Planner: what changes for you](https://movemytodo.com/microsoft-to-do-vs-planner/): Microsoft points work and school accounts from To Do to Planner. A side-by-side of what Planner's My tasks has and lacks: reminders, list groups, files, shared lists, desktop apps and offline.
+- [Microsoft To Do desktop app: what to use on Windows and Mac after June 2027](https://movemytodo.com/microsoft-to-do-desktop-app-alternatives/): The Microsoft To Do apps for Windows and Mac stop on June 30, 2027, and Planner gets no desktop app. Which to-do apps have real Windows and Mac apps, and how your lists get there.
 - [Microsoft To Do to Planner: what moves and what doesn't](https://movemytodo.com/microsoft-to-do-to-planner/): Microsoft points work and school To Do users to Planner, but existing tasks don't migrate. What Planner shows until June 30, 2027, what's missing, and how to keep your lists.
 - [How to move Microsoft To Do to Todoist](https://movemytodo.com/microsoft-to-do-to-todoist/): Todoist has a free Microsoft To Do importer on every plan. Step by step, what carries over, the 5-project limit on the free plan, and what to do if the importer doesn't fit.
 - [How to move Microsoft To Do to TickTick](https://movemytodo.com/microsoft-to-do-to-ticktick/): TickTick has its own Microsoft To Do importer. Where to find it on the web, iPhone and Android, what to check after importing, and why to back up first.

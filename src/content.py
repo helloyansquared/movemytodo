@@ -16,6 +16,7 @@ APPS_CHECKED = "26 November 2026"
 GUIDES_CHECKED = "14 December 2026"
 GOOGLE_PAGES_CHECKED = "19 December 2026"   # Google Tasks help (add or edit a task, repeating tasks, shared tasks), Zapier and Power Automate To Do pages
 APPLE_PAGES_CHECKED = "19 December 2026"   # Apple help: Use Reminders on iPhone (102484), add accounts in Reminders, share lists, Reminders on iCloud.com
+BATCH3_CHECKED = "19 December 2026"   # Microsoft "Moving from Microsoft To Do to Microsoft Planner" (Outlook Tasks, Planner My tasks), Todoist and TickTick download pages
 INTEGRATIONS_CHECKED = "18 December 2026"   # Zapier and Power Automate To Do connector pages, Google Tasks help, Microsoft retirement guidance
 TICKTICK_HELP_BACKUP = "https://help.ticktick.com/articles/7055781405648748544"   # "Data Backup and Import"
 TICKTICK_HELP_IMPORT = "https://help.ticktick.com/articles/7055781474263367680"   # "Import from Other Apps"
@@ -146,7 +147,7 @@ QA = {
     "int_google": ("Does Microsoft To Do integrate with Google Tasks, Gmail or Google Calendar?",
                    "Not natively. Microsoft To Do has no built-in connection to Google Tasks, Gmail or Google Calendar. Automation services can link them: Zapier has Microsoft To Do triggers and actions, and Power Automate has To Do connectors. They copy tasks as they're created or changed, not the lists you already have. If you move to Google Tasks, Gmail and Google Calendar show your tasks in their side panel without any setup."),
     "int_after": ("Will my Microsoft To Do integrations keep working after June 30, 2027?",
-                  "Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft says that flow moves to Planner but hasn't said how. Plan to rebuild each integration in your new app."),
+                  "Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft hasn't said what replaces that. Plan to rebuild each integration in your new app."),
     "gt_sync": ("Can Microsoft To Do sync with Google Tasks?",
                 "Not by itself. Neither app has a built-in sync or an import for the other. Zapier and Power Automate can copy each new To Do task into Google Tasks from the day you switch them on, but not the lists you already have, and they depend on Microsoft's To Do API. To bring everything across, move your lists once with MoveMyTodo."),
     "gt_gmail": ("Can I turn a Gmail email into a Microsoft To Do task?",
@@ -167,6 +168,16 @@ QA = {
                    "There's no Reminders app for Android or Windows. You can open your reminders at iCloud.com in a web browser, which covers the basics. If you switch between Apple and non-Apple devices every day, Google Tasks, Todoist or TickTick fit better."),
     "xl_back": ("Can I import the Excel file back into Microsoft To Do or another app?",
                 "Not into Microsoft To Do, which has no import. Notion imports the CSV as a database, and MoveMyTodo makes Todoist CSV files in Todoist's own format. Google Tasks and Apple Reminders can't import a spreadsheet; MoveMyTodo moves lists to them directly."),
+    "ol_tasks": ("Is Outlook Tasks being discontinued with Microsoft To Do?",
+                 "No. Microsoft says classic Outlook's native Tasks is separate from the To Do experience hosted in Outlook and will continue working and syncing with Exchange. The Microsoft To Do apps retire on June 30, 2027."),
+    "ol_flag": ("What happens to flagged emails and the To Do button in Outlook?",
+                "Microsoft hasn't said. Its retirement guidance says existing To Do entry points across Microsoft 365 will be updated, without details, and doesn't mention flagged emails. Keep a backup of your lists so nothing depends on that answer."),
+    "pl_personal": ("Can I use Planner with a personal Microsoft account?",
+                    "No. Microsoft says Planner is not available for personal Microsoft accounts, including Microsoft 365 Personal and Family, and suggests choosing another task-management app."),
+    "dk_win": ("Is there a Microsoft replacement for the To Do app on Windows?",
+               "Not a desktop app. Microsoft points work and school accounts to Planner on the web and in Teams, and says native Planner apps for Windows and Mac are not planned as replacements. Classic Outlook's Tasks keeps working. Personal accounts get no replacement app."),
+    "dk_keep": ("Will the Microsoft To Do desktop app keep working after June 30, 2027 if I don't update it?",
+                "Don't plan on it. Microsoft says the To Do apps retire on June 30, 2027 on every platform, and that the service and sync behind them retire later on dates it hasn't announced. An installed app can't sync once that service is gone, so back up your lists and move before then."),
     "after": ("What if I wait until after June 30, 2027?",
               "The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing."),
 }
@@ -390,7 +401,7 @@ PAGES = [
   },
   {
     "slug": "microsoft-to-do-integrations",
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "crumb": "To Do integrations",
     "title": "Microsoft To Do Integrations: Google Tasks, Gmail, Calendar, Todoist & After June 2027",
     "description": "Which apps Microsoft To Do connects to today (Outlook, Zapier, Power Automate), why there's no Google Tasks, Gmail or Calendar integration, and what replaces each one when To Do retires.",
@@ -407,7 +418,7 @@ PAGES = [
 <tr><th scope="row">Todoist</th><td>No live sync. Todoist's free importer copies your To Do lists once (since November 20, 2026).</td><td><a href="/microsoft-to-do-to-todoist/">Import once</a>, then use Todoist's own integrations.</td></tr>
 <tr><th scope="row">TickTick</th><td>No live sync. TickTick's importer copies your lists once.</td><td><a href="/microsoft-to-do-to-ticktick/">Import once</a>.</td></tr>
 <tr><th scope="row">Notion, Obsidian</th><td>No built-in integration.</td><td>Import the free backup: <a href="/microsoft-to-do-to-notion/">CSV into Notion</a>, <a href="/microsoft-to-do-to-obsidian/">Markdown into Obsidian</a>.</td></tr>
-<tr><th scope="row">Outlook (flagged email)</th><td>Built in: flagging an email puts it in To Do's Flagged email list.</td><td>Microsoft says this moves to Planner for work and school accounts but hasn't said how. Personal accounts get no replacement app.</td></tr>
+<tr><th scope="row">Outlook (flagged email)</th><td>Built in: flagging an email puts it in To Do's Flagged email list.</td><td>Microsoft says To Do entry points across Microsoft 365 will be updated, without details yet; it hasn't said what happens to flagged emails. <a href="/is-outlook-tasks-going-away/">What stays in Outlook</a>.</td></tr>
 <tr><th scope="row">Zapier</th><td>Microsoft To Do app with triggers (new task, updated task, completed task, new list) and actions (create task or list, complete task). <a href="https://zapier.com/apps/microsoft-todo/integrations" rel="noopener">Zapier's page</a>.</td><td>Runs on Microsoft's To Do API, which Microsoft says retires later on an unannounced date.</td></tr>
 <tr><th scope="row">Power Automate</th><td>Microsoft's own To Do connectors, for work or school accounts and a <a href="https://learn.microsoft.com/en-us/connectors/todoconsumer/" rel="noopener">Consumer connector</a>. <a href="https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-power-automate" rel="noopener">Microsoft's help</a>.</td><td>Same: depends on the To Do API. Work accounts can move flows to Planner.</td></tr>
 <tr><th scope="row">Superlist</th><td>A live two-way sync with the To Do lists you choose.</td><td>Ends when To Do's sync ends; Superlist then holds the lists.</td></tr>
@@ -673,6 +684,123 @@ PAGES = [
 </ul>
 <h2>Is a spreadsheet your next to-do app?</h2>
 <p>It works as an archive and for a clear-out before you move: most people carry over far fewer tasks than they have. For daily use, pick an app with reminders, and see <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>. For the other formats (Markdown, JSON, a printable page) and Microsoft's own promised export, see <a href="/export-microsoft-to-do/">How to export Microsoft To Do</a>.</p>
+"""
+  },
+  {
+    "slug": "is-outlook-tasks-going-away",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "Outlook Tasks",
+    "title": "Is Outlook Tasks Going Away? What the Microsoft To Do Shutdown Changes",
+    "description": "Microsoft says Tasks in classic Outlook keeps working after Microsoft To Do retires on June 30, 2027. What is and isn't affected in Outlook, and how to keep a copy of your tasks.",
+    "h1": "Is Outlook Tasks going away?",
+    "answer": "No: Microsoft says the Tasks feature in classic Outlook is separate from Microsoft To Do and will continue working and syncing with Exchange. What retires on June 30, 2027 is the Microsoft To Do apps, including the To Do experience that opens inside Outlook. Microsoft says the To Do entry points across Microsoft 365 will be updated, and it hasn't published the details yet.",
+    "faq": ["ol_tasks", "ol_flag", "when", "migrate", "export"],
+    "links": ["microsoft-to-do-shutting-down", "microsoft-to-do-vs-planner", "export-microsoft-to-do", "microsoft-to-do-alternatives"],
+    "body": """
+<h2>What's affected and what isn't</h2>
+<table class="facts"><caption>Outlook and the Microsoft To Do retirement (checked """ + BATCH3_CHECKED + """)</caption>
+<tr><th scope="row">Tasks in classic Outlook for Windows</th><td><b>Stays.</b> Microsoft: classic Outlook's native Tasks is “separate from the To Do experience hosted in Outlook” and “will continue working and syncing with Exchange”.</td></tr>
+<tr><th scope="row">Microsoft To Do apps</th><td><b>Retire June 30, 2027</b> on the web, Windows, Mac, iPhone and Android.</td></tr>
+<tr><th scope="row">To Do inside Outlook and Microsoft 365</th><td>Microsoft says existing To Do entry points across Microsoft 365 “will be updated”. It hasn't said how or when.</td></tr>
+<tr><th scope="row">Work and school accounts</th><td>Pointed to Planner. Existing To Do tasks aren't migrated; they can be viewed in Planner until June 30, 2027.</td></tr>
+<tr><th scope="row">Personal accounts (Outlook.com, Microsoft 365 Personal and Family)</th><td>Planner isn't available. Microsoft suggests choosing another task app.</td></tr>
+<tr><th scope="row">Your task data</th><td>Microsoft says the app retirement doesn't itself schedule existing task data for deletion, and the To Do service, APIs and sync retire later, on dates it will announce.</td></tr>
+</table>
+<p class="src">Source: <a href=\"""" + MS_SOURCE + """\">Microsoft Support, “Moving from Microsoft To Do to Microsoft Planner”</a>. The page doesn't say what happens to flagged emails or to the task pane in new Outlook.</p>
+<h2>Which one do you use?</h2>
+<ul>
+<li><b>You open Tasks from the navigation bar of classic Outlook for Windows</b> (the desktop program that also has a File menu): that's Outlook Tasks. Microsoft says it keeps working.</li>
+<li><b>You click a To Do icon in new Outlook, Outlook on the web or Outlook.com</b> and Microsoft To Do opens: that's the To Do experience, the part being retired.</li>
+<li><b>You use the Microsoft To Do app</b> on a phone or computer: that's what retires on June 30, 2027.</li>
+</ul>
+<p>Outlook Tasks and To Do have long shown the same tasks from your mailbox, which is why it's hard to tell them apart. Microsoft hasn't explained how that shared data behaves once the To Do service is switched off, so don't count on Outlook as your only copy.</p>
+<h2>What to do now</h2>
+<ol>
+<li><b>Make a backup.</b> Sign in to <a href="/#app">MoveMyTodo</a> (read-only) and download every list as a free CSV, Markdown or JSON file. <a href="/export-microsoft-to-do/">How the export works</a>.</li>
+<li><b>Work or school account:</b> ask your IT team what the plan is, and read <a href="/microsoft-to-do-vs-planner/">Microsoft To Do vs Planner</a>.</li>
+<li><b>Personal account:</b> pick where your lists go. Compare the options on <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>.</li>
+<li><b>Check back before June 2027.</b> We'll update this page when Microsoft publishes what replaces the To Do entry points in Outlook.</li>
+</ol>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-vs-planner",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "To Do vs Planner",
+    "title": "Microsoft To Do vs Planner: What Changes When To Do Retires",
+    "description": "Microsoft points work and school accounts from To Do to Planner. A side-by-side of what Planner's My tasks has and lacks: reminders, list groups, files, shared lists, desktop apps and offline.",
+    "h1": "Microsoft To Do vs Planner: what changes for you",
+    "answer": "Planner replaces Microsoft To Do for work and school accounts only, and it isn't a like-for-like swap. Microsoft says existing To Do tasks aren't migrated, per-task reminders become due-date notifications, list groups have no equivalent, file attachments aren't supported on private tasks, and there are no native Windows or Mac apps planned. Personal Microsoft accounts can't use Planner at all.",
+    "faq": ["planner", "planner_see", "pl_personal", "work", "export"],
+    "links": ["microsoft-to-do-to-planner", "is-outlook-tasks-going-away", "microsoft-to-do-alternatives", "microsoft-to-do-shutting-down"],
+    "body": """
+<h2>Side by side</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Microsoft To Do</th><th scope="col">Planner (My tasks)</th></tr></thead><tbody>
+<tr><th scope="row">Who can use it</th><td>Personal, work and school accounts.</td><td>Work and school accounts, depending on your organisation's subscription, your license and admin settings. Not personal accounts.</td></tr>
+<tr><th scope="row">Future</th><td>Apps retire June 30, 2027.</td><td>Microsoft's destination for personal work tasks. An updated My tasks starts rolling out in December 2026.</td></tr>
+<tr><th scope="row">Your existing tasks</th><td>Stay in To Do.</td><td>Not migrated. Viewable in Planner through June 30, 2027.</td></tr>
+<tr><th scope="row">Private tasks</th><td>Lists you make yourself.</td><td>A list-first My tasks page for private tasks, with a separate “Assigned to me” view.</td></tr>
+<tr><th scope="row">Marking what matters</th><td>Important (a star), My Day.</td><td>Stars.</td></tr>
+<tr><th scope="row">Reminders</th><td>A reminder date and time on each task.</td><td>Due-date notifications, not per-task reminders.</td></tr>
+<tr><th scope="row">List groups</th><td>Yes.</td><td>No direct equivalent.</td></tr>
+<tr><th scope="row">File attachments</th><td>Yes.</td><td>Not currently supported on private-plan tasks.</td></tr>
+<tr><th scope="row">Shared lists</th><td>Yes.</td><td>Existing shared-list membership, assignments and permissions don't transfer. Planner has its own shared plans.</td></tr>
+<tr><th scope="row">Categories</th><td>Outlook categories.</td><td>Planner labels, which don't synchronise with Outlook categories.</td></tr>
+<tr><th scope="row">Printing or emailing a list</th><td>Yes.</td><td>Not currently planned.</td></tr>
+<tr><th scope="row">Desktop apps and offline</th><td>Windows and Mac apps that work offline.</td><td>No native Windows or Mac apps planned as replacements; the web and Teams versions don't offer equivalent offline use.</td></tr>
+</tbody></table></div>
+<p class="src">Planner column: <a href=\"""" + MS_SOURCE + """\">Microsoft Support, “Moving from Microsoft To Do to Microsoft Planner”</a>, checked """ + BATCH3_CHECKED + """. Microsoft's page doesn't say whether My tasks will have steps, repeating tasks or My Day.</p>
+<h2>If you have a work or school account</h2>
+<ol>
+<li><b>Back up your To Do lists</b> while the apps work: a <a href="/export-microsoft-to-do/">free CSV, Markdown or JSON file</a>. If sign-in shows an admin-approval message, your organisation blocks third-party apps; ask IT.</li>
+<li><b>Check that Planner is turned on</b> for you. If it isn't, your admin has to enable it.</li>
+<li><b>Recreate the tasks you still need</b> in My tasks. Microsoft hasn't published an import, and MoveMyTodo can't write to Planner. <a href="/microsoft-to-do-to-planner/">What moves and what doesn't</a>.</li>
+<li><b>Move personal lists out</b> of the work account (groceries, travel) to a personal app, so they don't stay with your employer.</li>
+</ol>
+<h2>If you have a personal account</h2>
+<p>Planner isn't an option. Microsoft suggests choosing another task app; see <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>, or go straight to <a href="/microsoft-to-do-to-google-tasks/">Google Tasks</a>, <a href="/microsoft-to-do-to-apple-reminders/">Apple Reminders</a> or <a href="/microsoft-to-do-to-things-3/">Things 3</a> with MoveMyTodo.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-desktop-app-alternatives",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "Desktop app alternatives",
+    "title": "Microsoft To Do Desktop App Alternatives for Windows and Mac (2027)",
+    "description": "The Microsoft To Do apps for Windows and Mac stop on June 30, 2027, and Planner gets no desktop app. Which to-do apps have real Windows and Mac apps, and how your lists get there.",
+    "h1": "Microsoft To Do desktop app: what to use on Windows and Mac after June 2027",
+    "answer": "The Microsoft To Do apps for Windows and Mac retire on June 30, 2027, and Microsoft says native Planner apps for Windows and Mac are not planned as replacements. Todoist and TickTick have desktop apps for both Windows and Mac and can import your To Do lists themselves. On a Mac, Apple Reminders and Things 3 are native apps that MoveMyTodo can fill with your lists. Google Tasks has no desktop app.",
+    "faq": ["dk_win", "dk_keep", "todoist", "apple", "best"],
+    "links": ["microsoft-to-do-alternatives", "microsoft-to-do-to-todoist", "microsoft-to-do-to-ticktick", "microsoft-to-do-to-apple-reminders", "microsoft-to-do-to-things-3", "microsoft-to-do-vs-planner"],
+    "body": """
+<h2>Desktop apps, compared</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">App</th><th scope="col">Windows app</th><th scope="col">Mac app</th><th scope="col">How To Do lists get there</th></tr></thead><tbody>
+<tr><th scope="row">Todoist</th><td>Yes</td><td>Yes</td><td>Todoist's own free importer. <a href="/microsoft-to-do-to-todoist/">Step by step</a>.</td></tr>
+<tr><th scope="row">TickTick</th><td>Yes</td><td>Yes</td><td>TickTick's own importer. <a href="/microsoft-to-do-to-ticktick/">Step by step</a>.</td></tr>
+<tr><th scope="row">Apple Reminders</th><td>No (iCloud.com in a browser)</td><td>Yes, built in</td><td>No import button. <a href="/microsoft-to-do-to-apple-reminders/">MoveMyTodo</a> adds your lists on a Mac.</td></tr>
+<tr><th scope="row">Things 3</th><td>No</td><td>Yes, paid</td><td>No To Do importer. <a href="/microsoft-to-do-to-things-3/">MoveMyTodo</a> sends lists as projects.</td></tr>
+<tr><th scope="row">Google Tasks</th><td>No (web only)</td><td>No (web only)</td><td>No importer. <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> writes your lists through Google's API.</td></tr>
+<tr><th scope="row">Microsoft Planner</th><td>No native app planned</td><td>No native app planned</td><td>Work and school accounts only; existing tasks aren't migrated. <a href="/microsoft-to-do-vs-planner/">To Do vs Planner</a>.</td></tr>
+<tr><th scope="row">Classic Outlook Tasks</th><td>Yes, inside classic Outlook</td><td>No</td><td>Microsoft says it keeps working. <a href="/is-outlook-tasks-going-away/">What that covers</a>.</td></tr>
+</tbody></table></div>
+<p class="src">Checked """ + BATCH3_CHECKED + """ against each maker's download page (<a href="https://www.todoist.com/downloads" rel="noopener">Todoist</a>, <a href="https://ticktick.com/download" rel="noopener">TickTick</a>) and <a href=\"""" + MS_SOURCE + """\">Microsoft's retirement guidance</a>. Apps change; check the maker's page before you rely on a detail.</p>
+<h2>Pick by what you liked about the To Do desktop app</h2>
+<ul>
+<li><b>A real window on Windows, with keyboard shortcuts:</b> Todoist or TickTick.</li>
+<li><b>Working offline:</b> choose an installed app over a web page. Microsoft says Planner's web and Teams versions don't offer offline use equivalent to To Do's desktop apps.</li>
+<li><b>The same lists on your phone:</b> all of the apps above sync to a phone app, but Apple Reminders and Things 3 only to iPhone.</li>
+<li><b>Free and built in on a Mac:</b> Apple Reminders.</li>
+<li><b>Tasks next to your email in classic Outlook:</b> Outlook Tasks stays.</li>
+</ul>
+<h2>Before the desktop app stops</h2>
+<ol>
+<li>Download a <a href="/export-microsoft-to-do/">free backup</a> of every list. It opens in <a href="/microsoft-to-do-to-excel/">Excel</a> on any computer.</li>
+<li>Install the app you picked and move one list first to see how it arrives.</li>
+<li>Move the rest, then keep To Do for a week or two before you stop using it.</li>
+</ol>
+<p>On Windows you can also get MoveMyTodo from the <a href=\"""" + MS_STORE + """\">Microsoft Store</a>. It's the moving tool, the same as this website, not a to-do app.</p>
 """
   },
   {
