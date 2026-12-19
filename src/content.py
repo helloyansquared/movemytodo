@@ -15,6 +15,7 @@ APPS_CHECKED = "26 November 2026"
 # Notion Help (CSV import) and TickTick Help (Microsoft To Do import) facts on the Notion and TickTick guides.
 GUIDES_CHECKED = "14 December 2026"
 GOOGLE_PAGES_CHECKED = "19 December 2026"   # Google Tasks help (add or edit a task, repeating tasks, shared tasks), Zapier and Power Automate To Do pages
+APPLE_PAGES_CHECKED = "19 December 2026"   # Apple help: Use Reminders on iPhone (102484), add accounts in Reminders, share lists, Reminders on iCloud.com
 INTEGRATIONS_CHECKED = "18 December 2026"   # Zapier and Power Automate To Do connector pages, Google Tasks help, Microsoft retirement guidance
 TICKTICK_HELP_BACKUP = "https://help.ticktick.com/articles/7055781405648748544"   # "Data Backup and Import"
 TICKTICK_HELP_IMPORT = "https://help.ticktick.com/articles/7055781474263367680"   # "Import from Other Apps"
@@ -156,6 +157,16 @@ QA = {
               "For simple personal lists, yes: it's free, has subtasks, dates, repeating tasks and stars, and it's built into Gmail and Google Calendar. It's a weaker fit if you share lists, attach files, rely on My Day or want a Windows or Mac app."),
     "gt_missing": ("What does Google Tasks lack compared with Microsoft To Do?",
                    "My Day, file attachments, shared lists, groups of lists, a separate reminder time and desktop apps for Windows and Mac. A Google Tasks task with subtasks also can't repeat."),
+    "ar_sync": ("Can Microsoft To Do sync with Apple Reminders?",
+                "Yes, while To Do's service is running. Add your Outlook.com or Exchange account to Reminders on an iPhone, iPad or Mac and your To Do lists appear in the Reminders app. They stay in your Microsoft account, To Do's steps don't show, and the lists go away when Microsoft switches the service off."),
+    "ar_keep": ("Will my To Do lists stay in Apple Reminders after Microsoft To Do shuts down?",
+                "Only the ones you copied to iCloud. Lists shown through an Outlook or Exchange account live in your Microsoft account and disappear from Reminders when the To Do service ends. Move them to an iCloud list, by hand on an iPhone or with MoveMyTodo's import file on a Mac, and keep a free backup."),
+    "ar_vs": ("Is Apple Reminders a good replacement for Microsoft To Do?",
+              "On Apple devices, yes: it's free and built in, with subtasks, alerts by time or place, repeats, flags, tags and shared lists. It's a poor fit if you also use Android or a Windows PC, because there it only works through iCloud.com in a browser."),
+    "ar_android": ("Does Apple Reminders work on Android or Windows?",
+                   "There's no Reminders app for Android or Windows. You can open your reminders at iCloud.com in a web browser, which covers the basics. If you switch between Apple and non-Apple devices every day, Google Tasks, Todoist or TickTick fit better."),
+    "xl_back": ("Can I import the Excel file back into Microsoft To Do or another app?",
+                "Not into Microsoft To Do, which has no import. Notion imports the CSV as a database, and MoveMyTodo makes Todoist CSV files in Todoist's own format. Google Tasks and Apple Reminders can't import a spreadsheet; MoveMyTodo moves lists to them directly."),
     "after": ("What if I wait until after June 30, 2027?",
               "The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing."),
 }
@@ -530,6 +541,138 @@ PAGES = [
 </ul>
 <h2>What arrives if you move</h2>
 <p>With <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a>, each To Do list becomes a Google Tasks list, steps become subtasks, and notes, due dates and completed tasks come along. Reminder times and repeat rules are written into each task's notes, because Google's Tasks API can't set them. Files, shared-list members and list groups have no place in Google Tasks, so they stay in the <a href="/export-microsoft-to-do/">free backup</a>. You can try one list of up to """ + str(FREE_N) + """ tasks for free.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-apple-reminders-sync",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "To Do ↔ Apple Reminders sync",
+    "title": "Sync Microsoft To Do with Apple Reminders on iPhone and Mac: What Works",
+    "description": "Add your Outlook account to Apple Reminders and your Microsoft To Do lists show up on iPhone and Mac. What syncs, what doesn't, and why to copy them to iCloud before June 30, 2027.",
+    "h1": "Can you sync Microsoft To Do with Apple Reminders?",
+    "answer": "Yes, for now: add your Outlook.com or Exchange account to Apple Reminders and your Microsoft To Do lists appear in the Reminders app on iPhone, iPad and Mac. Those lists still live in your Microsoft account, so they aren't a copy: To Do's steps don't show, and the lists disappear from Reminders when Microsoft switches the To Do service off. To keep them, move them into an iCloud list before the To Do apps retire on June 30, 2027.",
+    "faq": ["ar_sync", "ar_keep", "apple", "repeat", "int_after"],
+    "links": ["microsoft-to-do-to-apple-reminders", "apple-reminders-vs-microsoft-to-do", "export-microsoft-to-do", "microsoft-to-do-shutting-down"],
+    "body": """
+<h2>Show your To Do lists in Apple Reminders</h2>
+<ol>
+<li><b>iPhone or iPad:</b> open <b>Settings → Apps → Reminders → Reminders Accounts → Add Account</b> (on older iOS: Settings → Mail → Accounts → Add Account). Choose <b>Outlook.com</b>, or <b>Microsoft Exchange</b> for a work or school account.</li>
+<li>Sign in with the account you use for To Do and turn on <b>Reminders</b>.</li>
+<li>Open Reminders. Your To Do lists appear under that account's name, below your iCloud lists.</li>
+<li><b>Mac:</b> the same in <b>System Settings → Internet Accounts → Add Account</b>, with Reminders switched on for the account.</li>
+</ol>
+<p>Apple describes this as using several accounts in Reminders, kept up to date on every device that uses the same account. <a href="https://support.apple.com/guide/iphone/add-or-remove-accounts-iph8739025dd/ios" rel="noopener">Apple's guide</a>.</p>
+<h2>What this sync does and doesn't do</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Outlook account inside Reminders</th><th scope="col">Lists moved to iCloud</th></tr></thead><tbody>
+<tr><th scope="row">Where the tasks live</th><td>In your Microsoft account. Reminders is a window onto them.</td><td>In your iCloud account.</td></tr>
+<tr><th scope="row">Changes</th><td>Saved to the Microsoft account, so they also show in To Do.</td><td>Stay in Reminders. To Do isn't changed.</td></tr>
+<tr><th scope="row">To Do's steps</th><td>Not shown.</td><td>With MoveMyTodo: written into the notes as a checklist.</td></tr>
+<tr><th scope="row">Subtasks, tags, shared lists</th><td>Apple ties features such as subtasks to iCloud reminders.</td><td>Available.</td></tr>
+<tr><th scope="row">After To Do's service ends</th><td>The lists go away with it.</td><td>Stay.</td></tr>
+</tbody></table></div>
+<p>Checked """ + APPLE_PAGES_CHECKED + """. Microsoft retires the To Do apps on June 30, 2027 and says the To Do service and sync end later, on dates it hasn't announced.</p>
+<h2>Keep the lists: two ways to copy them to iCloud</h2>
+<ul>
+<li><b>On the iPhone, free:</b> in each Outlook list tap <b>⋯ → Select Reminders</b>, select all, tap the folder icon and move them to an iCloud list. Steps, file attachments and some repeat rules don't come through. <a href="/microsoft-to-do-to-apple-reminders/#iphone">Step by step</a>.</li>
+<li><b>On a Mac, with MoveMyTodo:</b> one import file adds an iCloud Reminders list for each To Do list, with notes, due dates, reminder times, flags and steps as a checklist in the notes. <a href="/microsoft-to-do-to-apple-reminders/">Step by step</a>. You can try one list of up to """ + str(FREE_N) + """ tasks for free.</li>
+</ul>
+<p>Either way, download a <a href="/export-microsoft-to-do/">free backup</a> first, so you keep a full copy that depends on neither Microsoft nor Apple.</p>
+<h2>After you've copied them</h2>
+<p>Add new tasks in an iCloud list from then on. When you're sure everything arrived, switch Reminders off for the Outlook account in Settings, so you don't see every list twice.</p>
+"""
+  },
+  {
+    "slug": "apple-reminders-vs-microsoft-to-do",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "Apple Reminders vs To Do",
+    "title": "Apple Reminders vs Microsoft To Do: What You Keep and Lose",
+    "description": "A feature-by-feature comparison of Apple Reminders and Microsoft To Do for people leaving To Do before June 30, 2027: steps, reminders, repeats, sharing, files and devices.",
+    "h1": "Apple Reminders vs Microsoft To Do: what you keep and what you lose",
+    "answer": "Apple Reminders does nearly everything Microsoft To Do does, for free: lists, subtasks, notes, due dates with alert times, repeats, flags, shared lists and photo attachments, plus tags and location alerts that To Do lacks. Its limits are about devices: there's no Android or Windows app, only iCloud.com in a browser. Microsoft To Do retires on June 30, 2027, so the comparison matters mainly for choosing where your lists go next.",
+    "faq": ["ar_vs", "ar_android", "apple", "repeat", "best"],
+    "links": ["microsoft-to-do-to-apple-reminders", "microsoft-to-do-apple-reminders-sync", "google-tasks-vs-microsoft-to-do", "microsoft-to-do-alternatives"],
+    "body": """
+<h2>Feature by feature</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Microsoft To Do</th><th scope="col">Apple Reminders</th></tr></thead><tbody>
+<tr><th scope="row">Future</th><td>Apps retire June 30, 2027.</td><td>No retirement announced. Built into iPhone, iPad and Mac.</td></tr>
+<tr><th scope="row">Price</th><td>Free.</td><td>Free.</td></tr>
+<tr><th scope="row">Lists</th><td>Lists, and groups of lists.</td><td>Lists, and groups of lists.</td></tr>
+<tr><th scope="row">Steps / subtasks</th><td>Steps inside a task.</td><td>Subtasks, with iCloud reminders.</td></tr>
+<tr><th scope="row">Notes and links</th><td>A note on each task.</td><td>Notes and a URL on each reminder.</td></tr>
+<tr><th scope="row">Dates and alerts</th><td>A due date, plus a reminder date and time.</td><td>A date and time with an alert, and alerts when you arrive at or leave a place.</td></tr>
+<tr><th scope="row">Repeating tasks</th><td>Yes.</td><td>Yes.</td></tr>
+<tr><th scope="row">Marking what matters</th><td>Important (a star), and My Day for today's plan.</td><td>Flag and priority, and a Today list. No My Day you fill by hand.</td></tr>
+<tr><th scope="row">Tags</th><td>Categories.</td><td>Tags.</td></tr>
+<tr><th scope="row">Files</th><td>File attachments on tasks.</td><td>Photos and scanned documents.</td></tr>
+<tr><th scope="row">Sharing</th><td>Shared lists by invitation link.</td><td>Shared iCloud lists, and reminders can be assigned to people.</td></tr>
+<tr><th scope="row">Where it runs</th><td>Web, Windows, Mac, iPhone, Android.</td><td>iPhone, iPad, Mac and Apple Watch, and iCloud.com in a browser. No Android or Windows app.</td></tr>
+<tr><th scope="row">Import from the other</th><td>None.</td><td>No import button. <a href="/microsoft-to-do-to-apple-reminders/">MoveMyTodo</a> adds To Do lists on a Mac; on iPhone there's a free route through an Outlook account.</td></tr>
+</tbody></table></div>
+<p class="src">Apple Reminders rows checked """ + APPLE_PAGES_CHECKED + """ against Apple's help pages: <a href="https://support.apple.com/en-us/102484" rel="noopener">Use Reminders on your iPhone, iPad, or iPod touch</a>, <a href="https://support.apple.com/guide/iphone/share-and-collaborate-iph2a8f9121e/ios" rel="noopener">share lists</a>, <a href="https://support.apple.com/guide/icloud/reminders-on-icloudcom-overview-mmc0cd794a/icloud" rel="noopener">Reminders on iCloud.com</a>. Microsoft's retirement facts: <a href=\"""" + MS_SOURCE + """\">Microsoft Support</a>. Both apps change; check their own help before you rely on a detail.</p>
+<h2>Apple Reminders fits if you</h2>
+<ul>
+<li>Use an iPhone, and maybe an iPad, Mac or Apple Watch.</li>
+<li>Share lists with people who also use Apple devices.</li>
+<li>Want Siri, location alerts and nothing to install.</li>
+</ul>
+<h2>Look elsewhere if you</h2>
+<ul>
+<li><b>Use Android or a Windows PC every day.</b> <a href="/google-tasks-vs-microsoft-to-do/">Google Tasks</a>, Todoist or TickTick run there; compare them on <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>.</li>
+<li><b>Share lists with Android users.</b></li>
+<li><b>Use a work Microsoft 365 account</b>: your organisation is pointed to <a href="/microsoft-to-do-to-planner/">Planner</a>.</li>
+</ul>
+<h2>What arrives if you move</h2>
+<p>With <a href="/microsoft-to-do-to-apple-reminders/">MoveMyTodo</a> on a Mac, each To Do list becomes a Reminders list with notes, due dates, reminder times as alerts and Important as a flag. Steps are written into the notes as a checklist, because Apple's scripting interface can't create subtasks, and repeat rules are written into the notes for you to set again. Files and shared-list members stay in the <a href="/export-microsoft-to-do/">free backup</a>. You can try one list of up to """ + str(FREE_N) + """ tasks for free.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-to-excel",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "To Do → Excel",
+    "title": "Microsoft To Do to Excel or Google Sheets: Turn Your Lists into a Spreadsheet",
+    "description": "Download every Microsoft To Do list as one CSV, open it in Excel or Google Sheets, and filter, sort and count your tasks. The 16 columns explained, with fixes for common problems.",
+    "h1": "Microsoft To Do to Excel: turn your lists into a spreadsheet",
+    "answer": "Yes, free, in 4 steps: sign in to MoveMyTodo with your Microsoft account (read-only), click CSV for Excel / Sheets, and open the file in Excel or Google Sheets. You get one row per task and 16 columns, including list, status, due date, reminder, repeats, steps and notes. Microsoft To Do itself has no export button.",
+    "faq": ["excel", "csv_cols", "xl_back", "official", "safe"],
+    "links": ["export-microsoft-to-do", "microsoft-to-do-to-notion", "microsoft-to-do-shutting-down", "microsoft-to-do-alternatives"],
+    "body": """
+<h2>Steps</h2>
+<ol>
+<li>Go to <a href="/#app">MoveMyTodo</a> and click <b>Sign in with Microsoft</b>. Allow read access to your tasks.</li>
+<li>Untick lists you don't need, and choose whether to include completed tasks.</li>
+<li>Click <b>CSV for Excel / Sheets</b>. One file downloads with every list in it.</li>
+<li><b>Excel:</b> double-click the file. <b>Google Sheets:</b> File → Import → Upload, and pick the file.</li>
+</ol>
+<p>The file is made in your browser. Your tasks aren't sent to or stored on MoveMyTodo's servers.</p>
+<h2>The 16 columns</h2>
+<table class="facts"><caption>One row per task</caption>
+<tr><th scope="row">List, Title, Status</th><td>Which list the task is in, its name, and whether it's open or completed.</td></tr>
+<tr><th scope="row">Due date, Reminder, Repeats</th><td>The due day, the reminder time with your time zone, and the repeat rule in words.</td></tr>
+<tr><th scope="row">Important, Start date</th><td>As set in To Do.</td></tr>
+<tr><th scope="row">Steps, Steps done</th><td>All steps in one cell, ticked or not, and a count such as “2 of 5”.</td></tr>
+<tr><th scope="row">Notes, Categories, Links</th><td>As in To Do, with formatting turned into plain text.</td></tr>
+<tr><th scope="row">Has attachments</th><td>Marks tasks with files, so you know which files to save from To Do. The files themselves aren't in the CSV.</td></tr>
+<tr><th scope="row">Created, Completed</th><td>Dates for your own records.</td></tr>
+</table>
+<h2>Useful things to do in the spreadsheet</h2>
+<ul>
+<li><b>See only open tasks.</b> Select the header row, turn on <b>Data → Filter</b>, and in the Status column untick completed.</li>
+<li><b>Sort by due date.</b> Use the filter arrow on Due date and sort oldest to newest.</li>
+<li><b>Count tasks per list.</b> In Excel, <b>Insert → PivotTable</b>, with List as rows and Title as values. In Google Sheets, <b>Insert → Pivot table</b>.</li>
+<li><b>Find what repeats.</b> Filter the Repeats column to non-empty cells; these are the tasks to set up again by hand in a new app.</li>
+<li><b>Keep it as a workbook.</b> A CSV doesn't store filters or column widths. Use <b>File → Save As</b> and choose Excel Workbook (.xlsx).</li>
+</ul>
+<h2>If something looks wrong</h2>
+<ul>
+<li><b>Accents or emoji look garbled.</b> The file is UTF-8 with a marker Excel recognises, so a double-click normally reads it correctly. If you import it through <b>Data → From Text/CSV</b>, pick <b>65001: Unicode (UTF-8)</b> as the file origin.</li>
+<li><b>A cell starts with an apostrophe.</b> Titles that begin with =, +, - or @ get one so Excel treats them as text and not as a formula.</li>
+<li><b>Everything is in one column.</b> Your Excel expects semicolons. Use <b>Data → From Text/CSV</b> and choose Comma as the delimiter.</li>
+</ul>
+<h2>Is a spreadsheet your next to-do app?</h2>
+<p>It works as an archive and for a clear-out before you move: most people carry over far fewer tasks than they have. For daily use, pick an app with reminders, and see <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>. For the other formats (Markdown, JSON, a printable page) and Microsoft's own promised export, see <a href="/export-microsoft-to-do/">How to export Microsoft To Do</a>.</p>
 """
   },
   {

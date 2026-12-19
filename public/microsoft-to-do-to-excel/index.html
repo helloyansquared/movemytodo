@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft To Do to Excel or Google Sheets: Turn Your Lists into a Spreadsheet</title>
+<meta name="title" content="Microsoft To Do to Excel or Google Sheets: Turn Your Lists into a Spreadsheet">
+<meta name="description" content="Download every Microsoft To Do list as one CSV, open it in Excel or Google Sheets, and filter, sort and count your tasks. The 16 columns explained, with fixes for common problems.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://movemytodo.com/microsoft-to-do-to-excel/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="MoveMyTodo"><meta property="og:title" content="Microsoft To Do to Excel or Google Sheets: Turn Your Lists into a Spreadsheet"><meta property="og:description" content="Download every Microsoft To Do list as one CSV, open it in Excel or Google Sheets, and filter, sort and count your tasks. The 16 columns explained, with fixes for common problems.">
+<meta property="og:url" content="https://movemytodo.com/microsoft-to-do-to-excel/"><meta property="og:image" content="https://movemytodo.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MoveMyTodo","item":"https://movemytodo.com/"},{"@type":"ListItem","position":2,"name":"To Do → Excel","item":"https://movemytodo.com/microsoft-to-do-to-excel/"}]},{"@context":"https://schema.org","@type":"TechArticle","headline":"Microsoft To Do to Excel: turn your lists into a spreadsheet","description":"Download every Microsoft To Do list as one CSV, open it in Excel or Google Sheets, and filter, sort and count your tasks. The 16 columns explained, with fixes for common problems.","url":"https://movemytodo.com/microsoft-to-do-to-excel/","inLanguage":"en-US","datePublished":"2026-12-19","dateModified":"2026-12-19","image":"https://movemytodo.com/og.png","author":{"@type":"Person","@id":"https://movemytodo.com/about/#maker","name":"Yan","url":"https://movemytodo.com/about/","jobTitle":"Independent developer, maker of MoveMyTodo","worksFor":{"@id":"https://movemytodo.com/#org"},"sameAs":["https://github.com/helloyansquared/movemytodo"]},"publisher":{"@type":"Organization","@id":"https://movemytodo.com/#org","name":"MoveMyTodo","url":"https://movemytodo.com/","logo":"https://movemytodo.com/logo.png","email":"hello@yansquared.com","sameAs":["https://github.com/helloyansquared/movemytodo"],"founder":{"@id":"https://movemytodo.com/about/#maker"},"parentOrganization":{"@type":"Organization","@id":"https://www.yansquared.com/#org","name":"Yan Squared","url":"https://www.yansquared.com/","sameAs":["https://github.com/helloyansquared"]}},"mainEntityOfPage":"https://movemytodo.com/microsoft-to-do-to-excel/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you export a Microsoft To Do list to Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that opens in Excel or Google Sheets, with one row per task and columns for list, title, status, due date, reminder, repeats, steps and notes."}},{"@type":"Question","name":"What columns are in MoveMyTodo's CSV backup?","acceptedAnswer":{"@type":"Answer","text":"Sixteen: List, Title, Status, Due date, Reminder, Repeats, Important, Start date, Steps, Steps done, Notes, Categories, Links, Has attachments, Created and Completed. There's one row per task, and the file opens in Excel, Google Sheets, Notion or any app that reads CSV."}},{"@type":"Question","name":"Can I import the Excel file back into Microsoft To Do or another app?","acceptedAnswer":{"@type":"Answer","text":"Not into Microsoft To Do, which has no import. Notion imports the CSV as a database, and MoveMyTodo makes Todoist CSV files in Todoist's own format. Google Tasks and Apple Reminders can't import a spreadsheet; MoveMyTodo moves lists to them directly."}},{"@type":"Question","name":"Does Microsoft have an official way to export To Do?","acceptedAnswer":{"@type":"Answer","text":"Not one made for To Do yet. Microsoft says it will provide a way to export To Do data before the apps retire and will add instructions when the details are finalized; as of 6 December 2026 there are none. Its support link titled “Exporting your Microsoft To Do account” now opens the guide “Export your Outlook.com mailbox”, which uses desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) to save an Outlook.com mailbox as a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar; the guide doesn't mention tasks."}},{"@type":"Question","name":"Is it safe to sign in? What can MoveMyTodo see?","acceptedAnswer":{"@type":"Answer","text":"MoveMyTodo asks Microsoft for read-only access to your tasks, so it cannot change or delete anything in To Do. Your tasks are read straight into your browser tab and are never sent to or stored on our servers. Close the tab and they're gone."}}]}]
+</script>
+<style>@font-face{font-family:"Big Shoulders Display";src:url(/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Stencil Display";src:url(/fonts/big-shoulders-stencil-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--kraft:#e9d8b8;--paper:#fbf6ec;--ink:#1f2a44;--soft:#5b6478;--line:#d6c7a8;--tape:#f4c430;--tape2:#e0ad12;--blue:#2453c8;--green:#1e7a4f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.04;text-wrap:balance;text-transform:uppercase}
+.top{background:var(--ink);color:#fff;padding:16px 0 0}.top a{color:#fff;text-decoration:none}
+.wrap{max-width:800px;margin:0 auto;padding:0 max(4vw,18px)}
+.logo{font:800 24px/1 "Big Shoulders Stencil Display","Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.band{background:var(--kraft);border-bottom:3px solid var(--ink);margin-top:16px;padding:18px 0 30px}
+.crumbs{font-size:14px;color:#4a536b;margin:0 0 6px}.crumbs a{color:var(--ink)}
+.band h1{font-size:clamp(34px,5.4vw,54px);margin:4px 0 0}
+main{padding:28px 0 44px}.answer{font-size:19px;line-height:1.6;border-left:5px solid var(--tape);padding:4px 0 4px 16px;margin:0 0 18px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:10px;border:2px solid var(--ink);background:var(--tape);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.meta{font-size:14px;color:var(--soft);margin:16px 0 26px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:36px 0 10px}li{margin:6px 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efe6d3;padding:1px 5px;border-radius:5px}
+pre{background:var(--ink);color:#f6f0de;border-radius:10px;padding:14px;overflow:auto}pre code{background:none;color:inherit;padding:0}
+.facts,.cmp{border-collapse:collapse;width:100%;margin:12px 0;border:2px solid var(--ink);font-size:15.5px;background:#fff}.facts caption{text-align:left;color:var(--soft);font-size:13px;padding-bottom:6px}
+.facts th,.facts td,.cmp th,.cmp td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.facts th{width:30%}.cmp thead th{background:var(--ink);color:#fff}
+details{border-bottom:1.5px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center}details p{margin:2px 0 14px;color:#3c4560}
+.related{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:30px}.related ul{margin:6px 0 0;padding-left:20px}
+footer{background:var(--ink);color:#c9d0e4;font-size:14px;padding:26px 0}footer a{color:#fff}.foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.src{font-size:14px;color:var(--soft)}
+.log{padding-left:20px}.log li{margin:6px 0}.log time{font-weight:600}
+</style>
+<script src="/found.js" defer></script>
+</head>
+<body><!--email_off-->
+<header class="top"><div class="wrap"><a class="logo" href="/">MoveMyTodo</a></div>
+<div class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MoveMyTodo</a> › To Do → Excel</nav>
+  <h1>Microsoft To Do to Excel: turn your lists into a spreadsheet</h1>
+</div></div></header>
+<main class="wrap">
+<p class="answer">Yes, free, in 4 steps: sign in to MoveMyTodo with your Microsoft account (read-only), click CSV for Excel / Sheets, and open the file in Excel or Google Sheets. You get one row per task and 16 columns, including list, status, due date, reminder, repeats, steps and notes. Microsoft To Do itself has no export button.</p>
+<a class="cta" href="/#app">Scan my To Do lists</a>
+<p class="meta">Last updated: <time datetime="2026-12-19">December 19, 2026</time> · Free scan and backup · Read-only sign-in</p>
+
+<h2>Steps</h2>
+<ol>
+<li>Go to <a href="/#app">MoveMyTodo</a> and click <b>Sign in with Microsoft</b>. Allow read access to your tasks.</li>
+<li>Untick lists you don't need, and choose whether to include completed tasks.</li>
+<li>Click <b>CSV for Excel / Sheets</b>. One file downloads with every list in it.</li>
+<li><b>Excel:</b> double-click the file. <b>Google Sheets:</b> File → Import → Upload, and pick the file.</li>
+</ol>
+<p>The file is made in your browser. Your tasks aren't sent to or stored on MoveMyTodo's servers.</p>
+<h2>The 16 columns</h2>
+<table class="facts"><caption>One row per task</caption>
+<tr><th scope="row">List, Title, Status</th><td>Which list the task is in, its name, and whether it's open or completed.</td></tr>
+<tr><th scope="row">Due date, Reminder, Repeats</th><td>The due day, the reminder time with your time zone, and the repeat rule in words.</td></tr>
+<tr><th scope="row">Important, Start date</th><td>As set in To Do.</td></tr>
+<tr><th scope="row">Steps, Steps done</th><td>All steps in one cell, ticked or not, and a count such as “2 of 5”.</td></tr>
+<tr><th scope="row">Notes, Categories, Links</th><td>As in To Do, with formatting turned into plain text.</td></tr>
+<tr><th scope="row">Has attachments</th><td>Marks tasks with files, so you know which files to save from To Do. The files themselves aren't in the CSV.</td></tr>
+<tr><th scope="row">Created, Completed</th><td>Dates for your own records.</td></tr>
+</table>
+<h2>Useful things to do in the spreadsheet</h2>
+<ul>
+<li><b>See only open tasks.</b> Select the header row, turn on <b>Data → Filter</b>, and in the Status column untick completed.</li>
+<li><b>Sort by due date.</b> Use the filter arrow on Due date and sort oldest to newest.</li>
+<li><b>Count tasks per list.</b> In Excel, <b>Insert → PivotTable</b>, with List as rows and Title as values. In Google Sheets, <b>Insert → Pivot table</b>.</li>
+<li><b>Find what repeats.</b> Filter the Repeats column to non-empty cells; these are the tasks to set up again by hand in a new app.</li>
+<li><b>Keep it as a workbook.</b> A CSV doesn't store filters or column widths. Use <b>File → Save As</b> and choose Excel Workbook (.xlsx).</li>
+</ul>
+<h2>If something looks wrong</h2>
+<ul>
+<li><b>Accents or emoji look garbled.</b> The file is UTF-8 with a marker Excel recognises, so a double-click normally reads it correctly. If you import it through <b>Data → From Text/CSV</b>, pick <b>65001: Unicode (UTF-8)</b> as the file origin.</li>
+<li><b>A cell starts with an apostrophe.</b> Titles that begin with =, +, - or @ get one so Excel treats them as text and not as a formula.</li>
+<li><b>Everything is in one column.</b> Your Excel expects semicolons. Use <b>Data → From Text/CSV</b> and choose Comma as the delimiter.</li>
+</ul>
+<h2>Is a spreadsheet your next to-do app?</h2>
+<p>It works as an archive and for a clear-out before you move: most people carry over far fewer tasks than they have. For daily use, pick an app with reminders, and see <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>. For the other formats (Markdown, JSON, a printable page) and Microsoft's own promised export, see <a href="/export-microsoft-to-do/">How to export Microsoft To Do</a>.</p>
+
+<h2>Questions</h2>
+  <details open><summary>Can you export a Microsoft To Do list to Excel?</summary><p>Yes. MoveMyTodo downloads every Microsoft To Do list as a free CSV file that opens in Excel or Google Sheets, with one row per task and columns for list, title, status, due date, reminder, repeats, steps and notes.</p></details>
+  <details open><summary>What columns are in MoveMyTodo's CSV backup?</summary><p>Sixteen: List, Title, Status, Due date, Reminder, Repeats, Important, Start date, Steps, Steps done, Notes, Categories, Links, Has attachments, Created and Completed. There's one row per task, and the file opens in Excel, Google Sheets, Notion or any app that reads CSV.</p></details>
+  <details><summary>Can I import the Excel file back into Microsoft To Do or another app?</summary><p>Not into Microsoft To Do, which has no import. Notion imports the CSV as a database, and MoveMyTodo makes Todoist CSV files in Todoist's own format. Google Tasks and Apple Reminders can't import a spreadsheet; MoveMyTodo moves lists to them directly.</p></details>
+  <details><summary>Does Microsoft have an official way to export To Do?</summary><p>Not one made for To Do yet. Microsoft says it will provide a way to export To Do data before the apps retire and will add instructions when the details are finalized; as of 6 December 2026 there are none. Its support link titled “Exporting your Microsoft To Do account” now opens the guide “Export your Outlook.com mailbox”, which uses desktop Outlook (new or classic Outlook for Windows, or legacy Outlook for Mac) to save an Outlook.com mailbox as a .pst file, or .olm on a Mac. Microsoft says that file holds a copy of your email, contacts and calendar; the guide doesn't mention tasks.</p></details>
+  <details><summary>Is it safe to sign in? What can MoveMyTodo see?</summary><p>MoveMyTodo asks Microsoft for read-only access to your tasks, so it cannot change or delete anything in To Do. Your tasks are read straight into your browser tab and are never sent to or stored on our servers. Close the tab and they're gone.</p></details>
+<aside class="related"><b>Related guides</b><ul><li><a href="/export-microsoft-to-do/">How to export Microsoft To Do (free)</a></li><li><a href="/microsoft-to-do-to-notion/">How to move Microsoft To Do to Notion</a></li><li><a href="/microsoft-to-do-shutting-down/">Microsoft To Do is shutting down: what to do now</a></li><li><a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives, compared by how your tasks get there</a></li><li><a href="/">MoveMyTodo: move Microsoft To Do to Google Tasks or Apple Reminders</a></li></ul></aside>
+</main>
+<footer><div class="wrap"><nav class="foot" aria-label="Guides"><a href="/microsoft-to-do-to-google-tasks/">To Do → Google Tasks</a><a href="/microsoft-to-do-to-apple-reminders/">To Do → Apple Reminders</a><a href="/export-microsoft-to-do/">Export To Do</a><a href="/microsoft-to-do-shutting-down/">To Do shutdown</a><a href="/microsoft-to-do-to-things-3/">To Do → Things 3</a><a href="/microsoft-to-do-alternatives/">To Do alternatives</a><a href="/microsoft-to-do-integrations/">To Do integrations</a><a href="/microsoft-to-do-google-tasks-sync/">To Do ↔ Google Tasks sync</a><a href="/microsoft-to-do-google-calendar/">To Do + Google Calendar</a><a href="/google-tasks-vs-microsoft-to-do/">Google Tasks vs To Do</a><a href="/microsoft-to-do-apple-reminders-sync/">To Do ↔ Apple Reminders sync</a><a href="/apple-reminders-vs-microsoft-to-do/">Apple Reminders vs To Do</a><a href="/microsoft-to-do-to-excel/">To Do → Excel</a><a href="/microsoft-to-do-to-planner/">To Do → Planner</a><a href="/microsoft-to-do-to-todoist/">To Do → Todoist</a><a href="/microsoft-to-do-to-ticktick/">To Do → TickTick</a><a href="/microsoft-to-do-to-notion/">To Do → Notion</a><a href="/microsoft-to-do-to-obsidian/">To Do → Obsidian</a><a href="/new-year/">New year, new to-do app</a><a href="/january-2027/">January 2027 switch plan</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; refunds</a><a href="https://github.com/helloyansquared/movemytodo">Source code on GitHub</a><a href="mailto:hello@yansquared.com">hello@yansquared.com</a></nav>MoveMyTodo is an independent tool by YanSquared. It is not affiliated with, endorsed by or connected to Microsoft, Google, Apple or Cultured Code. Microsoft To Do is a trademark of Microsoft Corporation. Questions: <a href="mailto:hello@yansquared.com">hello@yansquared.com</a> · Last updated: December 19, 2026</div></footer>
+<!--/email_off--></body>
+</html>
