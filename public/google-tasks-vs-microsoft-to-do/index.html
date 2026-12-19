@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Tasks vs Microsoft To Do: What You Keep and Lose</title>
+<meta name="title" content="Google Tasks vs Microsoft To Do: What You Keep and Lose">
+<meta name="description" content="A feature-by-feature comparison of Google Tasks and Microsoft To Do for people leaving To Do before June 30, 2027: steps, reminders, repeats, sharing, files, Gmail and Calendar.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://movemytodo.com/google-tasks-vs-microsoft-to-do/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="MoveMyTodo"><meta property="og:title" content="Google Tasks vs Microsoft To Do: What You Keep and Lose"><meta property="og:description" content="A feature-by-feature comparison of Google Tasks and Microsoft To Do for people leaving To Do before June 30, 2027: steps, reminders, repeats, sharing, files, Gmail and Calendar.">
+<meta property="og:url" content="https://movemytodo.com/google-tasks-vs-microsoft-to-do/"><meta property="og:image" content="https://movemytodo.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MoveMyTodo","item":"https://movemytodo.com/"},{"@type":"ListItem","position":2,"name":"Google Tasks vs To Do","item":"https://movemytodo.com/google-tasks-vs-microsoft-to-do/"}]},{"@context":"https://schema.org","@type":"TechArticle","headline":"Google Tasks vs Microsoft To Do: what you keep and what you lose","description":"A feature-by-feature comparison of Google Tasks and Microsoft To Do for people leaving To Do before June 30, 2027: steps, reminders, repeats, sharing, files, Gmail and Calendar.","url":"https://movemytodo.com/google-tasks-vs-microsoft-to-do/","inLanguage":"en-US","datePublished":"2026-12-19","dateModified":"2026-12-19","image":"https://movemytodo.com/og.png","author":{"@type":"Person","@id":"https://movemytodo.com/about/#maker","name":"Yan","url":"https://movemytodo.com/about/","jobTitle":"Independent developer, maker of MoveMyTodo","worksFor":{"@id":"https://movemytodo.com/#org"},"sameAs":["https://github.com/helloyansquared/movemytodo"]},"publisher":{"@type":"Organization","@id":"https://movemytodo.com/#org","name":"MoveMyTodo","url":"https://movemytodo.com/","logo":"https://movemytodo.com/logo.png","email":"hello@yansquared.com","sameAs":["https://github.com/helloyansquared/movemytodo"],"founder":{"@id":"https://movemytodo.com/about/#maker"},"parentOrganization":{"@type":"Organization","@id":"https://www.yansquared.com/#org","name":"Yan Squared","url":"https://www.yansquared.com/","sameAs":["https://github.com/helloyansquared"]}},"mainEntityOfPage":"https://movemytodo.com/google-tasks-vs-microsoft-to-do/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Google Tasks a good replacement for Microsoft To Do?","acceptedAnswer":{"@type":"Answer","text":"For simple personal lists, yes: it's free, has subtasks, dates, repeating tasks and stars, and it's built into Gmail and Google Calendar. It's a weaker fit if you share lists, attach files, rely on My Day or want a Windows or Mac app."}},{"@type":"Question","name":"What does Google Tasks lack compared with Microsoft To Do?","acceptedAnswer":{"@type":"Answer","text":"My Day, file attachments, shared lists, groups of lists, a separate reminder time and desktop apps for Windows and Mac. A Google Tasks task with subtasks also can't repeat."}},{"@type":"Question","name":"Can I move Microsoft To Do to Google Tasks?","acceptedAnswer":{"@type":"Answer","text":"Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own."}},{"@type":"Question","name":"What happens to repeating tasks and reminders?","acceptedAnswer":{"@type":"Answer","text":"Due dates move everywhere. Google Tasks, Apple Reminders and Things can't receive a repeat rule through an import, so MoveMyTodo writes it into the task's notes, for example “Repeats: Every month on day 1”, and you set it again in the new app."}},{"@type":"Question","name":"What's the best Microsoft To Do alternative?","acceptedAnswer":{"@type":"Answer","text":"It depends on what you need and how much moving you want to do. Todoist and TickTick have their own free importers; Superlist keeps a live sync with To Do; Google Tasks, Apple Reminders and Things 3 are simpler or Apple-only apps without an importer, which is where MoveMyTodo helps. Work and school accounts are pointed to Planner, but tasks aren't copied into it."}}]}]
+</script>
+<style>@font-face{font-family:"Big Shoulders Display";src:url(/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Stencil Display";src:url(/fonts/big-shoulders-stencil-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--kraft:#e9d8b8;--paper:#fbf6ec;--ink:#1f2a44;--soft:#5b6478;--line:#d6c7a8;--tape:#f4c430;--tape2:#e0ad12;--blue:#2453c8;--green:#1e7a4f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.04;text-wrap:balance;text-transform:uppercase}
+.top{background:var(--ink);color:#fff;padding:16px 0 0}.top a{color:#fff;text-decoration:none}
+.wrap{max-width:800px;margin:0 auto;padding:0 max(4vw,18px)}
+.logo{font:800 24px/1 "Big Shoulders Stencil Display","Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.band{background:var(--kraft);border-bottom:3px solid var(--ink);margin-top:16px;padding:18px 0 30px}
+.crumbs{font-size:14px;color:#4a536b;margin:0 0 6px}.crumbs a{color:var(--ink)}
+.band h1{font-size:clamp(34px,5.4vw,54px);margin:4px 0 0}
+main{padding:28px 0 44px}.answer{font-size:19px;line-height:1.6;border-left:5px solid var(--tape);padding:4px 0 4px 16px;margin:0 0 18px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:10px;border:2px solid var(--ink);background:var(--tape);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.meta{font-size:14px;color:var(--soft);margin:16px 0 26px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:36px 0 10px}li{margin:6px 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efe6d3;padding:1px 5px;border-radius:5px}
+pre{background:var(--ink);color:#f6f0de;border-radius:10px;padding:14px;overflow:auto}pre code{background:none;color:inherit;padding:0}
+.facts,.cmp{border-collapse:collapse;width:100%;margin:12px 0;border:2px solid var(--ink);font-size:15.5px;background:#fff}.facts caption{text-align:left;color:var(--soft);font-size:13px;padding-bottom:6px}
+.facts th,.facts td,.cmp th,.cmp td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.facts th{width:30%}.cmp thead th{background:var(--ink);color:#fff}
+details{border-bottom:1.5px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center}details p{margin:2px 0 14px;color:#3c4560}
+.related{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:30px}.related ul{margin:6px 0 0;padding-left:20px}
+footer{background:var(--ink);color:#c9d0e4;font-size:14px;padding:26px 0}footer a{color:#fff}.foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.src{font-size:14px;color:var(--soft)}
+.log{padding-left:20px}.log li{margin:6px 0}.log time{font-weight:600}
+</style>
+<script src="/found.js" defer></script>
+</head>
+<body><!--email_off-->
+<header class="top"><div class="wrap"><a class="logo" href="/">MoveMyTodo</a></div>
+<div class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MoveMyTodo</a> › Google Tasks vs To Do</nav>
+  <h1>Google Tasks vs Microsoft To Do: what you keep and what you lose</h1>
+</div></div></header>
+<main class="wrap">
+<p class="answer">Google Tasks covers the basics of Microsoft To Do for free: lists, subtasks, notes, dates with times, repeating tasks and stars, and it's built into Gmail and Google Calendar. It doesn't have My Day, file attachments, shared lists or desktop apps. Microsoft To Do retires on June 30, 2027, so the comparison matters mainly for choosing where your lists go next.</p>
+<a class="cta" href="/#app">Scan my To Do lists</a>
+<p class="meta">Last updated: <time datetime="2026-12-19">December 19, 2026</time> · Free scan and backup · Read-only sign-in</p>
+
+<h2>Feature by feature</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Microsoft To Do</th><th scope="col">Google Tasks</th></tr></thead><tbody>
+<tr><th scope="row">Future</th><td>Apps retire June 30, 2027.</td><td>No retirement announced.</td></tr>
+<tr><th scope="row">Price</th><td>Free.</td><td>Free.</td></tr>
+<tr><th scope="row">Lists</th><td>Lists, and groups of lists.</td><td>Lists. No groups.</td></tr>
+<tr><th scope="row">Steps / subtasks</th><td>Steps inside a task.</td><td>Subtasks, one level.</td></tr>
+<tr><th scope="row">Notes</th><td>A note on each task.</td><td>Details on each task.</td></tr>
+<tr><th scope="row">Dates</th><td>A due date, plus a separate reminder date and time.</td><td>A date and time, and a deadline. No separate reminder.</td></tr>
+<tr><th scope="row">Repeating tasks</th><td>Yes.</td><td>Yes, but a task with subtasks can't repeat.</td></tr>
+<tr><th scope="row">Marking what matters</th><td>Important (a star), and My Day for today's plan.</td><td>Starred tasks. No My Day.</td></tr>
+<tr><th scope="row">Files</th><td>File attachments on tasks.</td><td>No file attachments.</td></tr>
+<tr><th scope="row">Sharing</th><td>Shared lists by invitation link.</td><td>No shared lists. Individual tasks can be assigned in a Google Chat space, or in Google Docs on eligible Workspace plans.</td></tr>
+<tr><th scope="row">Email</th><td>Flagged Outlook emails become tasks.</td><td><b>Add to Tasks</b> on a Gmail message, with a link back to it.</td></tr>
+<tr><th scope="row">Calendar</th><td>No Google Calendar integration.</td><td>Tasks with a date show in Google Calendar.</td></tr>
+<tr><th scope="row">Where it runs</th><td>Web, Windows, Mac, iPhone, Android.</td><td>Web (tasks.google.com, and the side panel of Gmail, Calendar and Docs), Android, iPhone and iPad. No Windows or Mac app.</td></tr>
+<tr><th scope="row">Import from the other</th><td>None.</td><td>None. <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> writes To Do lists into Google Tasks.</td></tr>
+</tbody></table></div>
+<p class="src">Google Tasks rows checked 19 December 2026 against Google's help pages: <a href="https://support.google.com/tasks/answer/7675838" rel="noopener">Add or edit a task</a>, <a href="https://support.google.com/tasks/answer/12132599" rel="noopener">repeating tasks</a>, <a href="https://support.google.com/tasks/answer/11549608" rel="noopener">shared tasks</a>. Microsoft's retirement facts: <a href="https://support.microsoft.com/en-us/planner/to-do-to-planner">Microsoft Support</a>. Both apps change; check their own help before you rely on a detail.</p>
+<h2>Google Tasks fits if you</h2>
+<ul>
+<li>Already live in Gmail, Google Calendar or Android.</li>
+<li>Keep simple lists: shopping, errands, follow-ups, a few dated tasks.</li>
+<li>Want something free with nothing to set up.</li>
+</ul>
+<h2>Look elsewhere if you</h2>
+<ul>
+<li><b>Share lists</b> with family or a team. Compare Todoist, TickTick and Apple Reminders on <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>.</li>
+<li><b>Attach files</b> to tasks, or plan your day with My Day.</li>
+<li><b>Need a desktop app</b> on Windows or Mac.</li>
+<li><b>Use a work Microsoft 365 account</b>: your organisation is pointed to <a href="/microsoft-to-do-to-planner/">Planner</a>.</li>
+</ul>
+<h2>What arrives if you move</h2>
+<p>With <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a>, each To Do list becomes a Google Tasks list, steps become subtasks, and notes, due dates and completed tasks come along. Reminder times and repeat rules are written into each task's notes, because Google's Tasks API can't set them. Files, shared-list members and list groups have no place in Google Tasks, so they stay in the <a href="/export-microsoft-to-do/">free backup</a>. You can try one list of up to 25 tasks for free.</p>
+
+<h2>Questions</h2>
+  <details open><summary>Is Google Tasks a good replacement for Microsoft To Do?</summary><p>For simple personal lists, yes: it's free, has subtasks, dates, repeating tasks and stars, and it's built into Gmail and Google Calendar. It's a weaker fit if you share lists, attach files, rely on My Day or want a Windows or Mac app.</p></details>
+  <details open><summary>What does Google Tasks lack compared with Microsoft To Do?</summary><p>My Day, file attachments, shared lists, groups of lists, a separate reminder time and desktop apps for Windows and Mac. A Google Tasks task with subtasks also can't repeat.</p></details>
+  <details><summary>Can I move Microsoft To Do to Google Tasks?</summary><p>Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own.</p></details>
+  <details><summary>What happens to repeating tasks and reminders?</summary><p>Due dates move everywhere. Google Tasks, Apple Reminders and Things can't receive a repeat rule through an import, so MoveMyTodo writes it into the task's notes, for example “Repeats: Every month on day 1”, and you set it again in the new app.</p></details>
+  <details><summary>What's the best Microsoft To Do alternative?</summary><p>It depends on what you need and how much moving you want to do. Todoist and TickTick have their own free importers; Superlist keeps a live sync with To Do; Google Tasks, Apple Reminders and Things 3 are simpler or Apple-only apps without an importer, which is where MoveMyTodo helps. Work and school accounts are pointed to Planner, but tasks aren't copied into it.</p></details>
+<aside class="related"><b>Related guides</b><ul><li><a href="/microsoft-to-do-to-google-tasks/">How to move Microsoft To Do to Google Tasks</a></li><li><a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives, compared by how your tasks get there</a></li><li><a href="/microsoft-to-do-google-tasks-sync/">Can you sync Microsoft To Do with Google Tasks or Gmail?</a></li><li><a href="/microsoft-to-do-google-calendar/">Microsoft To Do and Google Calendar: how to get tasks onto your calendar</a></li><li><a href="/">MoveMyTodo: move Microsoft To Do to Google Tasks or Apple Reminders</a></li></ul></aside>
+</main>
+<footer><div class="wrap"><nav class="foot" aria-label="Guides"><a href="/microsoft-to-do-to-google-tasks/">To Do → Google Tasks</a><a href="/microsoft-to-do-to-apple-reminders/">To Do → Apple Reminders</a><a href="/export-microsoft-to-do/">Export To Do</a><a href="/microsoft-to-do-shutting-down/">To Do shutdown</a><a href="/microsoft-to-do-to-things-3/">To Do → Things 3</a><a href="/microsoft-to-do-alternatives/">To Do alternatives</a><a href="/microsoft-to-do-integrations/">To Do integrations</a><a href="/microsoft-to-do-google-tasks-sync/">To Do ↔ Google Tasks sync</a><a href="/microsoft-to-do-google-calendar/">To Do + Google Calendar</a><a href="/google-tasks-vs-microsoft-to-do/">Google Tasks vs To Do</a><a href="/microsoft-to-do-to-planner/">To Do → Planner</a><a href="/microsoft-to-do-to-todoist/">To Do → Todoist</a><a href="/microsoft-to-do-to-ticktick/">To Do → TickTick</a><a href="/microsoft-to-do-to-notion/">To Do → Notion</a><a href="/microsoft-to-do-to-obsidian/">To Do → Obsidian</a><a href="/new-year/">New year, new to-do app</a><a href="/january-2027/">January 2027 switch plan</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; refunds</a><a href="https://github.com/helloyansquared/movemytodo">Source code on GitHub</a><a href="mailto:hello@yansquared.com">hello@yansquared.com</a></nav>MoveMyTodo is an independent tool by YanSquared. It is not affiliated with, endorsed by or connected to Microsoft, Google, Apple or Cultured Code. Microsoft To Do is a trademark of Microsoft Corporation. Questions: <a href="mailto:hello@yansquared.com">hello@yansquared.com</a> · Last updated: December 19, 2026</div></footer>
+<!--/email_off--></body>
+</html>

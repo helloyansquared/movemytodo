@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync Microsoft To Do with Google Tasks or Gmail: What Works</title>
+<meta name="title" content="Sync Microsoft To Do with Google Tasks or Gmail: What Works">
+<meta name="description" content="Microsoft To Do has no built-in sync with Google Tasks or Gmail. What Zapier and Power Automate can and can&#x27;t copy, and how to move every list to Google Tasks once.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://movemytodo.com/microsoft-to-do-google-tasks-sync/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="MoveMyTodo"><meta property="og:title" content="Sync Microsoft To Do with Google Tasks or Gmail: What Works"><meta property="og:description" content="Microsoft To Do has no built-in sync with Google Tasks or Gmail. What Zapier and Power Automate can and can&#x27;t copy, and how to move every list to Google Tasks once.">
+<meta property="og:url" content="https://movemytodo.com/microsoft-to-do-google-tasks-sync/"><meta property="og:image" content="https://movemytodo.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MoveMyTodo","item":"https://movemytodo.com/"},{"@type":"ListItem","position":2,"name":"To Do ↔ Google Tasks sync","item":"https://movemytodo.com/microsoft-to-do-google-tasks-sync/"}]},{"@context":"https://schema.org","@type":"TechArticle","headline":"Can you sync Microsoft To Do with Google Tasks or Gmail?","description":"Microsoft To Do has no built-in sync with Google Tasks or Gmail. What Zapier and Power Automate can and can't copy, and how to move every list to Google Tasks once.","url":"https://movemytodo.com/microsoft-to-do-google-tasks-sync/","inLanguage":"en-US","datePublished":"2026-12-19","dateModified":"2026-12-19","image":"https://movemytodo.com/og.png","author":{"@type":"Person","@id":"https://movemytodo.com/about/#maker","name":"Yan","url":"https://movemytodo.com/about/","jobTitle":"Independent developer, maker of MoveMyTodo","worksFor":{"@id":"https://movemytodo.com/#org"},"sameAs":["https://github.com/helloyansquared/movemytodo"]},"publisher":{"@type":"Organization","@id":"https://movemytodo.com/#org","name":"MoveMyTodo","url":"https://movemytodo.com/","logo":"https://movemytodo.com/logo.png","email":"hello@yansquared.com","sameAs":["https://github.com/helloyansquared/movemytodo"],"founder":{"@id":"https://movemytodo.com/about/#maker"},"parentOrganization":{"@type":"Organization","@id":"https://www.yansquared.com/#org","name":"Yan Squared","url":"https://www.yansquared.com/","sameAs":["https://github.com/helloyansquared"]}},"mainEntityOfPage":"https://movemytodo.com/microsoft-to-do-google-tasks-sync/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Microsoft To Do sync with Google Tasks?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Neither app has a built-in sync or an import for the other. Zapier and Power Automate can copy each new To Do task into Google Tasks from the day you switch them on, but not the lists you already have, and they depend on Microsoft's To Do API. To bring everything across, move your lists once with MoveMyTodo."}},{"@type":"Question","name":"Can I turn a Gmail email into a Microsoft To Do task?","acceptedAnswer":{"@type":"Answer","text":"Only with an automation service such as Zapier or Power Automate; Gmail has no button for Microsoft To Do. Gmail's own button is Add to Tasks, which creates a Google Tasks task linked to the email. In Outlook, flagging an email adds it to To Do's Flagged email list."}},{"@type":"Question","name":"Can Zapier or IFTTT move my existing Microsoft To Do lists to Google Tasks?","acceptedAnswer":{"@type":"Answer","text":"Not as a one-time move. Automation services such as Zapier and IFTTT run when a trigger fires, for example when a new task is created after you switch the automation on. That suits keeping two apps in step from then on, but it doesn't copy the lists, steps and notes you already have. To bring existing lists across once, use a tool that reads every list, such as MoveMyTodo, and keep the free backup either way."}},{"@type":"Question","name":"Can I move Microsoft To Do to Google Tasks?","acceptedAnswer":{"@type":"Answer","text":"Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own."}},{"@type":"Question","name":"Will my Microsoft To Do integrations keep working after June 30, 2027?","acceptedAnswer":{"@type":"Answer","text":"Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft says that flow moves to Planner but hasn't said how. Plan to rebuild each integration in your new app."}}]}]
+</script>
+<style>@font-face{font-family:"Big Shoulders Display";src:url(/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Stencil Display";src:url(/fonts/big-shoulders-stencil-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/fonts/public-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--kraft:#e9d8b8;--paper:#fbf6ec;--ink:#1f2a44;--soft:#5b6478;--line:#d6c7a8;--tape:#f4c430;--tape2:#e0ad12;--blue:#2453c8;--green:#1e7a4f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.04;text-wrap:balance;text-transform:uppercase}
+.top{background:var(--ink);color:#fff;padding:16px 0 0}.top a{color:#fff;text-decoration:none}
+.wrap{max-width:800px;margin:0 auto;padding:0 max(4vw,18px)}
+.logo{font:800 24px/1 "Big Shoulders Stencil Display","Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.band{background:var(--kraft);border-bottom:3px solid var(--ink);margin-top:16px;padding:18px 0 30px}
+.crumbs{font-size:14px;color:#4a536b;margin:0 0 6px}.crumbs a{color:var(--ink)}
+.band h1{font-size:clamp(34px,5.4vw,54px);margin:4px 0 0}
+main{padding:28px 0 44px}.answer{font-size:19px;line-height:1.6;border-left:5px solid var(--tape);padding:4px 0 4px 16px;margin:0 0 18px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:10px;border:2px solid var(--ink);background:var(--tape);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.meta{font-size:14px;color:var(--soft);margin:16px 0 26px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:36px 0 10px}li{margin:6px 0}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efe6d3;padding:1px 5px;border-radius:5px}
+pre{background:var(--ink);color:#f6f0de;border-radius:10px;padding:14px;overflow:auto}pre code{background:none;color:inherit;padding:0}
+.facts,.cmp{border-collapse:collapse;width:100%;margin:12px 0;border:2px solid var(--ink);font-size:15.5px;background:#fff}.facts caption{text-align:left;color:var(--soft);font-size:13px;padding-bottom:6px}
+.facts th,.facts td,.cmp th,.cmp td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.facts th{width:30%}.cmp thead th{background:var(--ink);color:#fff}
+details{border-bottom:1.5px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center}details p{margin:2px 0 14px;color:#3c4560}
+.related{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin-top:30px}.related ul{margin:6px 0 0;padding-left:20px}
+footer{background:var(--ink);color:#c9d0e4;font-size:14px;padding:26px 0}footer a{color:#fff}.foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.src{font-size:14px;color:var(--soft)}
+.log{padding-left:20px}.log li{margin:6px 0}.log time{font-weight:600}
+</style>
+<script src="/found.js" defer></script>
+</head>
+<body><!--email_off-->
+<header class="top"><div class="wrap"><a class="logo" href="/">MoveMyTodo</a></div>
+<div class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MoveMyTodo</a> › To Do ↔ Google Tasks sync</nav>
+  <h1>Can you sync Microsoft To Do with Google Tasks or Gmail?</h1>
+</div></div></header>
+<main class="wrap">
+<p class="answer">Not directly: Microsoft To Do has no built-in sync with Google Tasks or Gmail, and neither app can import the other's lists. Automation services such as Zapier and Power Automate can copy each new task across from the day you switch them on, but they don't bring over the lists you already have. Because the To Do apps retire on June 30, 2027, most people are better served by moving every list to Google Tasks once.</p>
+<a class="cta" href="/#app">Scan my To Do lists</a>
+<p class="meta">Last updated: <time datetime="2026-12-19">December 19, 2026</time> · Free scan and backup · Read-only sign-in</p>
+
+<h2>Three ways to connect them, compared</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Method</th><th scope="col">What it copies</th><th scope="col">What it leaves out</th></tr></thead><tbody>
+<tr><th scope="row">Zapier</th><td>A new, updated or completed To Do task can create a task in Google Tasks, from the moment the automation is on. <a href="https://zapier.com/apps/microsoft-todo/integrations" rel="noopener">Zapier's page</a>.</td><td>Lists, steps and notes you already have. It runs on Microsoft's To Do API, which Microsoft says retires later on a date it hasn't announced.</td></tr>
+<tr><th scope="row">Power Automate</th><td>Microsoft's own To Do connectors can start a flow from a task or create a task, for example from an email. <a href="https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-power-automate" rel="noopener">Microsoft's help</a>.</td><td>The same: only what happens after the flow is switched on, and only while the To Do API works.</td></tr>
+<tr><th scope="row">A one-time move</th><td><a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> writes every To Do list into Google Tasks: lists, steps as subtasks, notes, due dates and completed tasks.</td><td>It isn't a sync. Tasks you add to To Do afterwards stay in To Do, and reminder times and repeat rules are written into the notes for you to set again.</td></tr>
+</tbody></table></div>
+<p>Checked 19 December 2026 against each service's own page. Services change their connectors; check the service's own page before you rely on one.</p>
+<h2>What about Gmail?</h2>
+<p>Gmail and Microsoft To Do don't talk to each other. Only Outlook email reaches To Do by itself: flagging an Outlook message puts it in To Do's Flagged email list. To turn a Gmail message into a To Do task you need an automation, and it has the limits in the table above.</p>
+<p>Google Tasks is the list that lives inside Gmail. Open the side panel and choose <b>Add to Tasks</b> on an email, and the task keeps a link back to that message. <a href="https://support.google.com/tasks/answer/7675838" rel="noopener">Google's help</a>.</p>
+<h2>If you want both apps for a while</h2>
+<ol>
+<li>Download a <a href="/export-microsoft-to-do/">free backup</a> of every To Do list first.</li>
+<li><a href="/microsoft-to-do-to-google-tasks/">Move your lists to Google Tasks</a>. You can try one list of up to 25 tasks for free.</li>
+<li>From that day, add new tasks in Google Tasks only. Nothing copies them back to To Do, so one place stays complete.</li>
+<li>Keep To Do for a week or two to compare, then stop opening it.</li>
+</ol>
+<h2>Why a one-time move fits better than a sync</h2>
+<p>A sync is worth setting up when both apps will be around for years. The To Do apps stop on June 30, 2027, on the web, Windows, Mac, iPhone and Android, so anything that keeps To Do in step with Google Tasks has an end date. Moving once takes a few minutes, and Gmail and Google Calendar then show your tasks without any setup.</p>
+
+<h2>Questions</h2>
+  <details open><summary>Can Microsoft To Do sync with Google Tasks?</summary><p>Not by itself. Neither app has a built-in sync or an import for the other. Zapier and Power Automate can copy each new To Do task into Google Tasks from the day you switch them on, but not the lists you already have, and they depend on Microsoft's To Do API. To bring everything across, move your lists once with MoveMyTodo.</p></details>
+  <details open><summary>Can I turn a Gmail email into a Microsoft To Do task?</summary><p>Only with an automation service such as Zapier or Power Automate; Gmail has no button for Microsoft To Do. Gmail's own button is Add to Tasks, which creates a Google Tasks task linked to the email. In Outlook, flagging an email adds it to To Do's Flagged email list.</p></details>
+  <details><summary>Can Zapier or IFTTT move my existing Microsoft To Do lists to Google Tasks?</summary><p>Not as a one-time move. Automation services such as Zapier and IFTTT run when a trigger fires, for example when a new task is created after you switch the automation on. That suits keeping two apps in step from then on, but it doesn't copy the lists, steps and notes you already have. To bring existing lists across once, use a tool that reads every list, such as MoveMyTodo, and keep the free backup either way.</p></details>
+  <details><summary>Can I move Microsoft To Do to Google Tasks?</summary><p>Yes. MoveMyTodo signs in to Google Tasks with your permission and creates a list for each To Do list, with steps as subtasks, notes, due dates and completed tasks. Google Tasks has no import button of its own.</p></details>
+  <details><summary>Will my Microsoft To Do integrations keep working after June 30, 2027?</summary><p>Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft says that flow moves to Planner but hasn't said how. Plan to rebuild each integration in your new app.</p></details>
+<aside class="related"><b>Related guides</b><ul><li><a href="/microsoft-to-do-to-google-tasks/">How to move Microsoft To Do to Google Tasks</a></li><li><a href="/google-tasks-vs-microsoft-to-do/">Google Tasks vs Microsoft To Do: what you keep and what you lose</a></li><li><a href="/microsoft-to-do-google-calendar/">Microsoft To Do and Google Calendar: how to get tasks onto your calendar</a></li><li><a href="/microsoft-to-do-integrations/">Microsoft To Do integrations: what connects today, and what to use after June 2027</a></li><li><a href="/">MoveMyTodo: move Microsoft To Do to Google Tasks or Apple Reminders</a></li></ul></aside>
+</main>
+<footer><div class="wrap"><nav class="foot" aria-label="Guides"><a href="/microsoft-to-do-to-google-tasks/">To Do → Google Tasks</a><a href="/microsoft-to-do-to-apple-reminders/">To Do → Apple Reminders</a><a href="/export-microsoft-to-do/">Export To Do</a><a href="/microsoft-to-do-shutting-down/">To Do shutdown</a><a href="/microsoft-to-do-to-things-3/">To Do → Things 3</a><a href="/microsoft-to-do-alternatives/">To Do alternatives</a><a href="/microsoft-to-do-integrations/">To Do integrations</a><a href="/microsoft-to-do-google-tasks-sync/">To Do ↔ Google Tasks sync</a><a href="/microsoft-to-do-google-calendar/">To Do + Google Calendar</a><a href="/google-tasks-vs-microsoft-to-do/">Google Tasks vs To Do</a><a href="/microsoft-to-do-to-planner/">To Do → Planner</a><a href="/microsoft-to-do-to-todoist/">To Do → Todoist</a><a href="/microsoft-to-do-to-ticktick/">To Do → TickTick</a><a href="/microsoft-to-do-to-notion/">To Do → Notion</a><a href="/microsoft-to-do-to-obsidian/">To Do → Obsidian</a><a href="/new-year/">New year, new to-do app</a><a href="/january-2027/">January 2027 switch plan</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms &amp; refunds</a><a href="https://github.com/helloyansquared/movemytodo">Source code on GitHub</a><a href="mailto:hello@yansquared.com">hello@yansquared.com</a></nav>MoveMyTodo is an independent tool by YanSquared. It is not affiliated with, endorsed by or connected to Microsoft, Google, Apple or Cultured Code. Microsoft To Do is a trademark of Microsoft Corporation. Questions: <a href="mailto:hello@yansquared.com">hello@yansquared.com</a> · Last updated: December 19, 2026</div></footer>
+<!--/email_off--></body>
+</html>

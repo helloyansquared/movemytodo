@@ -14,6 +14,7 @@ CHECKED = "6 December 2026"   # Microsoft retirement facts, Microsoft export sta
 APPS_CHECKED = "26 November 2026"
 # Notion Help (CSV import) and TickTick Help (Microsoft To Do import) facts on the Notion and TickTick guides.
 GUIDES_CHECKED = "14 December 2026"
+GOOGLE_PAGES_CHECKED = "19 December 2026"   # Google Tasks help (add or edit a task, repeating tasks, shared tasks), Zapier and Power Automate To Do pages
 INTEGRATIONS_CHECKED = "18 December 2026"   # Zapier and Power Automate To Do connector pages, Google Tasks help, Microsoft retirement guidance
 TICKTICK_HELP_BACKUP = "https://help.ticktick.com/articles/7055781405648748544"   # "Data Backup and Import"
 TICKTICK_HELP_IMPORT = "https://help.ticktick.com/articles/7055781474263367680"   # "Import from Other Apps"
@@ -145,6 +146,16 @@ QA = {
                    "Not natively. Microsoft To Do has no built-in connection to Google Tasks, Gmail or Google Calendar. Automation services can link them: Zapier has Microsoft To Do triggers and actions, and Power Automate has To Do connectors. They copy tasks as they're created or changed, not the lists you already have. If you move to Google Tasks, Gmail and Google Calendar show your tasks in their side panel without any setup."),
     "int_after": ("Will my Microsoft To Do integrations keep working after June 30, 2027?",
                   "Not for long, and Microsoft hasn't given a date. The To Do apps retire on June 30, 2027. Microsoft says the To Do service, its Graph API and sync retire later, on dates it hasn't announced, and integrations such as Zapier and Power Automate run on that API. Flagged Outlook emails appear in To Do today; Microsoft says that flow moves to Planner but hasn't said how. Plan to rebuild each integration in your new app."),
+    "gt_sync": ("Can Microsoft To Do sync with Google Tasks?",
+                "Not by itself. Neither app has a built-in sync or an import for the other. Zapier and Power Automate can copy each new To Do task into Google Tasks from the day you switch them on, but not the lists you already have, and they depend on Microsoft's To Do API. To bring everything across, move your lists once with MoveMyTodo."),
+    "gt_gmail": ("Can I turn a Gmail email into a Microsoft To Do task?",
+                 "Only with an automation service such as Zapier or Power Automate; Gmail has no button for Microsoft To Do. Gmail's own button is Add to Tasks, which creates a Google Tasks task linked to the email. In Outlook, flagging an email adds it to To Do's Flagged email list."),
+    "gcal": ("Can I see Microsoft To Do tasks in Google Calendar?",
+             "Not natively. Microsoft To Do has no Google Calendar integration, so its due dates don't appear there. An automation can create a calendar event for each new task, but an event isn't a task you can tick off. If you move your lists to Google Tasks, every task with a date shows in Google Calendar on that day."),
+    "gt_vs": ("Is Google Tasks a good replacement for Microsoft To Do?",
+              "For simple personal lists, yes: it's free, has subtasks, dates, repeating tasks and stars, and it's built into Gmail and Google Calendar. It's a weaker fit if you share lists, attach files, rely on My Day or want a Windows or Mac app."),
+    "gt_missing": ("What does Google Tasks lack compared with Microsoft To Do?",
+                   "My Day, file attachments, shared lists, groups of lists, a separate reminder time and desktop apps for Windows and Mac. A Google Tasks task with subtasks also can't repeat."),
     "after": ("What if I wait until after June 30, 2027?",
               "The apps will be gone, and Microsoft hasn't promised how long the export or API will keep working after that. Back up now; it takes a minute and costs nothing."),
 }
@@ -402,6 +413,123 @@ PAGES = [
 </ul>
 <h2>Keep in mind</h2>
 <p>The To Do apps retire on June 30, 2027. Microsoft says the To Do service, Graph API and sync continue after that, on retirement dates it will announce later. Any integration that depends on them could stop with little notice, so rebuild them in your new app before you need them.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-google-tasks-sync",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "To Do ↔ Google Tasks sync",
+    "title": "Sync Microsoft To Do with Google Tasks or Gmail: What Works",
+    "description": "Microsoft To Do has no built-in sync with Google Tasks or Gmail. What Zapier and Power Automate can and can't copy, and how to move every list to Google Tasks once.",
+    "h1": "Can you sync Microsoft To Do with Google Tasks or Gmail?",
+    "answer": "Not directly: Microsoft To Do has no built-in sync with Google Tasks or Gmail, and neither app can import the other's lists. Automation services such as Zapier and Power Automate can copy each new task across from the day you switch them on, but they don't bring over the lists you already have. Because the To Do apps retire on June 30, 2027, most people are better served by moving every list to Google Tasks once.",
+    "faq": ["gt_sync", "gt_gmail", "zapier", "google", "int_after"],
+    "links": ["microsoft-to-do-to-google-tasks", "google-tasks-vs-microsoft-to-do", "microsoft-to-do-google-calendar", "microsoft-to-do-integrations"],
+    "body": """
+<h2>Three ways to connect them, compared</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Method</th><th scope="col">What it copies</th><th scope="col">What it leaves out</th></tr></thead><tbody>
+<tr><th scope="row">Zapier</th><td>A new, updated or completed To Do task can create a task in Google Tasks, from the moment the automation is on. <a href="https://zapier.com/apps/microsoft-todo/integrations" rel="noopener">Zapier's page</a>.</td><td>Lists, steps and notes you already have. It runs on Microsoft's To Do API, which Microsoft says retires later on a date it hasn't announced.</td></tr>
+<tr><th scope="row">Power Automate</th><td>Microsoft's own To Do connectors can start a flow from a task or create a task, for example from an email. <a href="https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-power-automate" rel="noopener">Microsoft's help</a>.</td><td>The same: only what happens after the flow is switched on, and only while the To Do API works.</td></tr>
+<tr><th scope="row">A one-time move</th><td><a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> writes every To Do list into Google Tasks: lists, steps as subtasks, notes, due dates and completed tasks.</td><td>It isn't a sync. Tasks you add to To Do afterwards stay in To Do, and reminder times and repeat rules are written into the notes for you to set again.</td></tr>
+</tbody></table></div>
+<p>Checked """ + GOOGLE_PAGES_CHECKED + """ against each service's own page. Services change their connectors; check the service's own page before you rely on one.</p>
+<h2>What about Gmail?</h2>
+<p>Gmail and Microsoft To Do don't talk to each other. Only Outlook email reaches To Do by itself: flagging an Outlook message puts it in To Do's Flagged email list. To turn a Gmail message into a To Do task you need an automation, and it has the limits in the table above.</p>
+<p>Google Tasks is the list that lives inside Gmail. Open the side panel and choose <b>Add to Tasks</b> on an email, and the task keeps a link back to that message. <a href="https://support.google.com/tasks/answer/7675838" rel="noopener">Google's help</a>.</p>
+<h2>If you want both apps for a while</h2>
+<ol>
+<li>Download a <a href="/export-microsoft-to-do/">free backup</a> of every To Do list first.</li>
+<li><a href="/microsoft-to-do-to-google-tasks/">Move your lists to Google Tasks</a>. You can try one list of up to """ + str(FREE_N) + """ tasks for free.</li>
+<li>From that day, add new tasks in Google Tasks only. Nothing copies them back to To Do, so one place stays complete.</li>
+<li>Keep To Do for a week or two to compare, then stop opening it.</li>
+</ol>
+<h2>Why a one-time move fits better than a sync</h2>
+<p>A sync is worth setting up when both apps will be around for years. The To Do apps stop on June 30, 2027, on the web, Windows, Mac, iPhone and Android, so anything that keeps To Do in step with Google Tasks has an end date. Moving once takes a few minutes, and Gmail and Google Calendar then show your tasks without any setup.</p>
+"""
+  },
+  {
+    "slug": "microsoft-to-do-google-calendar",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "To Do + Google Calendar",
+    "title": "Microsoft To Do and Google Calendar: How to See Tasks on Your Calendar",
+    "description": "Microsoft To Do due dates don't show in Google Calendar and there's no built-in integration. The options today, and how tasks appear on your calendar after a move to Google Tasks.",
+    "h1": "Microsoft To Do and Google Calendar: how to get tasks onto your calendar",
+    "answer": "Microsoft To Do has no Google Calendar integration, so To Do due dates don't appear in Google Calendar. An automation service can create a calendar event for each new task, but it doesn't cover the tasks you already have. The lasting way is to move your lists to Google Tasks: Google Calendar shows every task that has a date on that day, with nothing to set up.",
+    "faq": ["gcal", "int_google", "repeat", "int_after"],
+    "links": ["microsoft-to-do-to-google-tasks", "microsoft-to-do-google-tasks-sync", "google-tasks-vs-microsoft-to-do", "microsoft-to-do-integrations"],
+    "body": """
+<h2>Your options today</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Option</th><th scope="col">What you get</th><th scope="col">Limits</th></tr></thead><tbody>
+<tr><th scope="row">Nothing extra</th><td>To Do tasks stay in To Do. Google Calendar shows none of them.</td><td>You check two apps.</td></tr>
+<tr><th scope="row">Zapier or Power Automate</th><td>A new To Do task can create a Google Calendar event.</td><td>It's an event, not a task: ticking it off in one place doesn't tick it off in the other. Existing tasks aren't copied, and it depends on the To Do API, which Microsoft says retires later.</td></tr>
+<tr><th scope="row">Move to Google Tasks</th><td>Tasks with a date appear in Google Calendar on that day, and you can tick them off from the calendar.</td><td>A one-time move, not a sync with To Do.</td></tr>
+</tbody></table></div>
+<p>Checked """ + GOOGLE_PAGES_CHECKED + """.</p>
+<h2>How tasks show in Google Calendar after a move</h2>
+<ul>
+<li>Google says tasks with a date also appear on your calendar. A task with a time sits at that time; a task with only a date, or a deadline, sits in the all-day row. <a href="https://support.google.com/tasks/answer/7675838" rel="noopener">Google's help</a>.</li>
+<li>In Google Calendar on a computer, tick <b>Tasks</b> under My calendars to show or hide them.</li>
+<li>Tasks moved by MoveMyTodo arrive with their due <i>date</i>. Google's Tasks API stores a date and not a time, so the reminder time is written into the task's notes (“Reminder: 2026-12-03 09:00”). Add a time in Google Calendar or Google Tasks for the tasks that need one.</li>
+<li>Repeating tasks arrive once, with the rule in the notes (“Repeats: Every month on day 1”). Set <b>Repeat</b> again in Google Tasks; Google notes that a task with subtasks can't repeat.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Download a <a href="/export-microsoft-to-do/">free backup</a> of your To Do lists.</li>
+<li>Follow <a href="/microsoft-to-do-to-google-tasks/">Move Microsoft To Do to Google Tasks</a>, with the same Google account you use for Calendar.</li>
+<li>Open <a href="https://calendar.google.com/">Google Calendar</a> and check a day where you know a task is due.</li>
+<li>Add times and repeats back to the few tasks that need them.</li>
+</ol>
+<h2>Do you use Outlook's calendar instead?</h2>
+<p>Then Google Calendar isn't the question. Microsoft points work and school accounts to Planner, and existing To Do tasks aren't copied there: see <a href="/microsoft-to-do-to-planner/">what moves to Planner</a>.</p>
+"""
+  },
+  {
+    "slug": "google-tasks-vs-microsoft-to-do",
+    "updated": "2026-12-19",
+    "published": "2026-12-19",
+    "crumb": "Google Tasks vs To Do",
+    "title": "Google Tasks vs Microsoft To Do: What You Keep and Lose",
+    "description": "A feature-by-feature comparison of Google Tasks and Microsoft To Do for people leaving To Do before June 30, 2027: steps, reminders, repeats, sharing, files, Gmail and Calendar.",
+    "h1": "Google Tasks vs Microsoft To Do: what you keep and what you lose",
+    "answer": "Google Tasks covers the basics of Microsoft To Do for free: lists, subtasks, notes, dates with times, repeating tasks and stars, and it's built into Gmail and Google Calendar. It doesn't have My Day, file attachments, shared lists or desktop apps. Microsoft To Do retires on June 30, 2027, so the comparison matters mainly for choosing where your lists go next.",
+    "faq": ["gt_vs", "gt_missing", "google", "repeat", "best"],
+    "links": ["microsoft-to-do-to-google-tasks", "microsoft-to-do-alternatives", "microsoft-to-do-google-tasks-sync", "microsoft-to-do-google-calendar"],
+    "body": """
+<h2>Feature by feature</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Microsoft To Do</th><th scope="col">Google Tasks</th></tr></thead><tbody>
+<tr><th scope="row">Future</th><td>Apps retire June 30, 2027.</td><td>No retirement announced.</td></tr>
+<tr><th scope="row">Price</th><td>Free.</td><td>Free.</td></tr>
+<tr><th scope="row">Lists</th><td>Lists, and groups of lists.</td><td>Lists. No groups.</td></tr>
+<tr><th scope="row">Steps / subtasks</th><td>Steps inside a task.</td><td>Subtasks, one level.</td></tr>
+<tr><th scope="row">Notes</th><td>A note on each task.</td><td>Details on each task.</td></tr>
+<tr><th scope="row">Dates</th><td>A due date, plus a separate reminder date and time.</td><td>A date and time, and a deadline. No separate reminder.</td></tr>
+<tr><th scope="row">Repeating tasks</th><td>Yes.</td><td>Yes, but a task with subtasks can't repeat.</td></tr>
+<tr><th scope="row">Marking what matters</th><td>Important (a star), and My Day for today's plan.</td><td>Starred tasks. No My Day.</td></tr>
+<tr><th scope="row">Files</th><td>File attachments on tasks.</td><td>No file attachments.</td></tr>
+<tr><th scope="row">Sharing</th><td>Shared lists by invitation link.</td><td>No shared lists. Individual tasks can be assigned in a Google Chat space, or in Google Docs on eligible Workspace plans.</td></tr>
+<tr><th scope="row">Email</th><td>Flagged Outlook emails become tasks.</td><td><b>Add to Tasks</b> on a Gmail message, with a link back to it.</td></tr>
+<tr><th scope="row">Calendar</th><td>No Google Calendar integration.</td><td>Tasks with a date show in Google Calendar.</td></tr>
+<tr><th scope="row">Where it runs</th><td>Web, Windows, Mac, iPhone, Android.</td><td>Web (tasks.google.com, and the side panel of Gmail, Calendar and Docs), Android, iPhone and iPad. No Windows or Mac app.</td></tr>
+<tr><th scope="row">Import from the other</th><td>None.</td><td>None. <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a> writes To Do lists into Google Tasks.</td></tr>
+</tbody></table></div>
+<p class="src">Google Tasks rows checked """ + GOOGLE_PAGES_CHECKED + """ against Google's help pages: <a href="https://support.google.com/tasks/answer/7675838" rel="noopener">Add or edit a task</a>, <a href="https://support.google.com/tasks/answer/12132599" rel="noopener">repeating tasks</a>, <a href="https://support.google.com/tasks/answer/11549608" rel="noopener">shared tasks</a>. Microsoft's retirement facts: <a href=\"""" + MS_SOURCE + """\">Microsoft Support</a>. Both apps change; check their own help before you rely on a detail.</p>
+<h2>Google Tasks fits if you</h2>
+<ul>
+<li>Already live in Gmail, Google Calendar or Android.</li>
+<li>Keep simple lists: shopping, errands, follow-ups, a few dated tasks.</li>
+<li>Want something free with nothing to set up.</li>
+</ul>
+<h2>Look elsewhere if you</h2>
+<ul>
+<li><b>Share lists</b> with family or a team. Compare Todoist, TickTick and Apple Reminders on <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives</a>.</li>
+<li><b>Attach files</b> to tasks, or plan your day with My Day.</li>
+<li><b>Need a desktop app</b> on Windows or Mac.</li>
+<li><b>Use a work Microsoft 365 account</b>: your organisation is pointed to <a href="/microsoft-to-do-to-planner/">Planner</a>.</li>
+</ul>
+<h2>What arrives if you move</h2>
+<p>With <a href="/microsoft-to-do-to-google-tasks/">MoveMyTodo</a>, each To Do list becomes a Google Tasks list, steps become subtasks, and notes, due dates and completed tasks come along. Reminder times and repeat rules are written into each task's notes, because Google's Tasks API can't set them. Files, shared-list members and list groups have no place in Google Tasks, so they stay in the <a href="/export-microsoft-to-do/">free backup</a>. You can try one list of up to """ + str(FREE_N) + """ tasks for free.</p>
 """
   },
   {
